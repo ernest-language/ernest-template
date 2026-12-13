@@ -8,23 +8,18 @@ What the program is, in a sentence a stranger can read, and what it does. Then o
 
 ## Building
 
-It needs [Ernest](https://ernest-lang.org) on your `PATH`, of the release `package.conf` names or a later one, and, in a checkout, git; `make release` needs `sha256sum` too. Before Ernest's 1.0 a later release may refuse the program, and the program is then brought to that release. An older `ern` stops `make` with a line that names both releases. One before 0.11.0 stops it with `ern: no job unpack`. `ERN=path/to/ern make` names another `ern`, and its directory stands first on `PATH` for everything the build starts. A test or an example that runs `ern` by its name then runs that one, if the file is called `ern`.
+It needs [Ernest](https://ernest-lang.org) on your `PATH`: the release this repository's `package.conf` names, or a later one. A checkout needs git too, and `make release` needs `sha256sum`. Before Ernest's 1.0 a later release may refuse the program, and the program is then brought to that release. An older `ern` stops `make` with a line that names both releases. One before 0.11.0 stops it with `ern: no job unpack`. `ERN=path/to/ern make` names another `ern`, and its directory stands first on `PATH` for everything the build starts.
 
 Where only root may write, as under `/usr/local`, `make` runs first as yourself, and `sudo env PATH="$PATH" make install` after it, so that nothing in the checkout is compiled again and its files stay yours. `make uninstall` runs as `sudo env PATH="$PATH" make uninstall`. `env PATH="$PATH"` gives root your `ern` and `erl`, which its own `PATH` may lack. Where you built with `ERN=path/to/ern`, each `sudo` line ends with the same `ERN=path/to/ern`.
 
 ```
 make            # builds: lib/ filled, each package and then the program compiled
-make test       # in a checkout: the layout, every module's tests, test/ and the examples where they exist,
-                # a dependent's build of the program, then the documents and the design's citations,
-                # refusing any paragraph past 150 words, any sentence of
-                # a first reader's page past 35, any comment or
-                # text a user reads that names the project's history,
-                # any command whose description stands without its #,
-                # and any Ernest block of the README that no module holds
+make test       # in a checkout: every module's tests, test/ and the examples where they exist,
+                # a dependent's build of the program, and the check of the documents
 make examples   # each program of examples/ built and run, what it writes under build/examples/
-make run        # runs the program through its launcher with the arguments RUN_ARGS names, none by default
+make run        # runs the program through its launcher with the arguments RUN_ARGS names
 make doc        # the module pages under build/doc/, and the manual pages under build/man/man3/
-make release    # the archive, build/<name>-<version>.tar.gz, and its checksum beside it;
+make release    # make test, then the archive, build/<name>-<version>.tar.gz, and its checksum beside it;
                 # needs a released ern, and every file it carries committed
 make install    # builds, then installs under PREFIX, /usr/local by default, from a
                 # checkout or an unpacked archive: make install PREFIX=/home/me/opt/local
@@ -34,7 +29,7 @@ make uninstall  # removes from PREFIX what make install put there, then share/do
 
 A package the program loads is an entry of `package.conf`, its name, version, URL and digest, as the report's §11.9 says. `make lib` runs `ern unpack`, which unpacks each package from its archive under `lib/`, `lib/<package>-<version>.tar.gz`, and says which archive to download where one is not there. It then builds each Erlang application `ERL_DEPS` names, a git submodule under `erl/`, by its own `make`. `make` builds each package before the program.
 
-Everything the program loads beyond the standard library and Ernest's own libraries is a package under `lib/` or an Erlang application under `erl/`. `--libs-dir erl` puts each application's `ebin` on the load path of the tests and of the launcher, where there is one. A repository with an `erl/` is cloned with `--recursive`. `make examples` runs each program of `examples/` with one argument, the path it writes. That path is `build/examples/<program>` followed by the Makefile's `EXAMPLE_SUFFIX`. `make doc` writes the module pages, CommonMark, under `build/doc/`, and the manual pages, roff, under `build/man/`; a library's archive carries the module pages under `docs/modules/` and the manual pages under `docs/man/man3/`, which `man -M` reads. `make format` lays the modules out. `make clean` removes what the build wrote and each package `ern unpack` wrote beside its archive, and leaves the archives, a link under `lib/` and what each Erlang application built.
+Everything the program loads beyond the standard library and Ernest's own libraries is a package under `lib/` or an Erlang application under `erl/`. `--libs-dir erl` puts each application's `ebin` on the load path of the tests and of the launcher, where there is one. A repository with an `erl/` is cloned with `--recursive`. `make examples` runs each program of `examples/` with one argument, the path it writes. That path is `build/examples/<program>` followed by the Makefile's `EXAMPLE_SUFFIX`. `make doc` writes the module pages, CommonMark, under `build/doc/`, and the manual pages, roff, under `build/man/`; a library's archive carries the module pages under `docs/modules/` and the manual pages under `docs/man/man3/`, which `man -M` reads. `make format` lays the modules out. `make clean` removes what the build wrote, and each package `ern unpack` wrote beside its archive. It leaves the archives, a package linked under `lib/` by hand, and what each Erlang application built.
 
 ## Running
 
@@ -44,7 +39,7 @@ Everything the program loads beyond the standard library and Ernest's own librar
 
 `src/<name>.ern` is the entry module, or a library's root module, and [`docs/design.md`](docs/design.md) the program's design; in the repository, `docs/README.md` says what each other document is.
 
-The tests live in the modules they test, which `make test` runs. `test/`, where it exists, holds tests run end to end, modules of tests that run the program with the checkout as their working directory. `tools/` holds the checker of the documents, and `make test` runs both.
+The tests live in the modules they test, which `make test` runs. `test/`, where it exists, holds tests run end to end, modules of tests that run the program with the checkout as their working directory, and `make test` runs them too. `tools/` holds the checker of the documents, which `make test` runs last.
 
 ## License
 
