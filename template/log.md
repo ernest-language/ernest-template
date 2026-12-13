@@ -784,3 +784,13 @@ The template's one line of `language_feedback.md` was joagre/ernest#71, which 0.
 ## A run waited on by its end, 2026-12-13
 
 The template's issue #36, from Ernest's session. In Ernest's repository on 2026-12-08, an agent waited for a run with a `pgrep -f` loop on the run's command line, and the loop's own shell held that text, so the pattern matched after the run had ended and the agent waited three hours. `docs/agents.md` already has a dead agent's processes killed by their process numbers, never by a pattern. `CLAUDE.md`'s *The work* now says the same of a wait, in Ernest's words, as *The repositories keep the same rules* has it.
+
+## A first reader's sentences, 2026-12-13
+
+The template's issue #35, from Ernest's session. Ernest decided on principle 1 that a first reader reads each sentence once (Ernest's item 266, 2026-12-10). A cold reader marked each sentence it read twice, and Ernest's pages held 142 sentences past 35 words, which were rewritten and are held at 35 by a test. The template takes the rule whole, as *The repositories keep the same rules* has it.
+
+`docs/writing.md` is the template's own, cut from Ernest's page of that name, which is not installed. Its voice, its sentences, its pages and its rereading are Ernest's; its reader and its four kinds of document are the template's. `CLAUDE.md` has a session read it before it writes a document, an agent's brief names it, and a copy takes it whole. K, the cold reader, now marks every sentence it read twice, since a reader finds what a count does not.
+
+`tools/docs.ern` lists each sentence of a first reader's page past 35 words: the README, the documents under `examples/` and `deploy/`, and a library's doc blocks, from which `make doc` writes the module pages. A library is a repository where git tracks nothing under `bin/`, since the checker does not know the program's name. A sentence ends at a stop of prose that whitespace follows, after any closing mark, so a version, a file name and a code span end none. The checker reads a paragraph's inlines itself, since `Markdown.text` makes a code span plain text, and lists a sentence at its paragraph's line, since a parsed block gives no line for a sentence. Its rule is the template's own, and Ernest's `words.ern` is not copied.
+
+The template's README held 15 such sentences of 60, rewritten in the same commit, and the README's step 6 became a list. Each copy's `make test` lists its own when it takes the tag. Building the check found §2.2 silent on what of a `///` line a doc block takes, now a line of `docs/language_feedback.md`.

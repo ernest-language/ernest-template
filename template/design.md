@@ -62,11 +62,13 @@ What changes from Ernest's is what the report shaped. The normative document is 
 
 Dropped: the soundness paragraph, the cold reading and the fixed section numbers, and Ernest's reviews, replaced by `release.md`'s readers and `full_review.md`'s four.
 
-`tools/docs.ern` keeps the project's history out of what a user and a reader of the code see, holds a paragraph to 150 words, and holds the log to its form: the tool says so when one is broken, and the file states neither.
+`tools/docs.ern` keeps the project's history out of what a user and a reader of the code see, holds a paragraph to 150 words and a first reader's sentence to 35, and holds the log to its form: the tool says so when one is broken, and the file states neither.
 
 A copy takes the file whole but for its title and the sentence under it, which says what the program is, so no row and no rule differs between the copies.
 
 `docs/agents.md` is cut from Ernest's page of that name: what a brief holds, where an agent's report goes, what is checked before agents start and after they end, and the model each job gets. `CLAUDE.md` keeps what goes to an agent, and has a session read the page before it starts its first. A copy takes the page whole.
+
+`docs/writing.md` is cut from Ernest's page of that name, which is not installed, so a copy's session cannot read Ernest's. Its voice, its sentences, its pages and its rereading are Ernest's, and its reader and its four kinds of document are the template's. `CLAUDE.md` has a session read it before it writes a document, and an agent's brief names it. A copy takes the page whole.
 
 ## 6. The release
 

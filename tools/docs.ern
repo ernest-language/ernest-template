@@ -58,6 +58,19 @@
 // are left out. A paragraph of a list item is a paragraph of its own; a
 // heading block, a table, an HTML block and a code block are none.
 //
+// Every sentence of a first reader's page past 35 words is listed on
+// standard error for its writer to cut at its joint, and the program ends
+// with status 1. A first reader's pages are README.md, the tracked documents
+// under examples/ and deploy/, and, in a library, the doc blocks of the
+// modules under src/, which `make doc` makes its pages from. A library is a
+// repository where git tracks no file under bin/, since an application's
+// launcher stands there. A sentence ends at a `.`, `?` or `!` outside a code
+// span, after any closing quote, parenthesis or bracket, where whitespace or
+// the paragraph's end follows. A colon, a semicolon and a dash end none, and
+// nor does a stop inside a word, a version's or a file name's. Its words are
+// counted as its paragraph's, and a doc block's last line is left out where
+// it is `since` and a version.
+//
 // A command in a code block, an Ernest block aside, gives its description
 // after `#`, so that the block pastes as shell: a line that begins with make,
 // or with ern or a launcher under bin/ and a word, after any sudo and words
@@ -119,9 +132,14 @@
 //     make test    runs it, as ern run tools/build/docs.erc
 //
 
-// A paragraph past the measure: its file, the number of the line it begins
-// on, the count of its words, and its first characters.
-type Paragraph = Paragraph(file : String, lineNumber : Int, count : Int, beginning : String)
+// A paragraph or a sentence past its measure: its file, the number of the
+// line it begins on, a sentence's its paragraph's, the count of its words,
+// and its first characters.
+type Passage = Passage(file : String, lineNumber : Int, count : Int, beginning : String)
+
+// A character of a paragraph's text: a stop of its prose, `.`, `?` or `!`,
+// which may end a sentence, or another, a code span's stop among them.
+type Letter = Stop(Char) | Plain(Char)
 
 // What git tracks, as a backticked path is held to it: the tops, the
 // directories at the top that hold a tracked file and the copy's, each once
@@ -213,15 +231,24 @@ let logCeiling : Int = 262144
 
 let measure : Int = 150
 
+let sentenceMeasure : Int = 35
+
+// The marks that may close a sentence after its stop: a closing quote, a
+// parenthesis or a bracket.
+let closingMarks : List(Char) = ['"', '\'', ')', ']', '\u{201d}', '\u{2019}']
+
 // The time git's listing and a file's reading are given, which no other
 // party bounds.
 let ms : Int = 5000
 
-// The bytes of a paragraph's beginning shown, its last character whole.
+// The bytes of a passage's beginning shown, its last character whole.
 let shownBytes : Int = 60
 
-let notice : String =
+let paragraphNotice : String =
     "paragraphs past \{measure} words, which no reader takes in whole; split each at its turn:"
+
+let sentenceNotice : String =
+    "a first reader's sentences past \{sentenceMeasure} words; cut each at its joint:"
 
 let nothingTracked : String = "docs: git tracks no file here; git add the repository's files first"
 
@@ -232,12 +259,9 @@ export fn main() : Unit = {
         List.map(List.filter(names, fn(name) = String.endsWith(name, ".ern")),
                  fn(module) = #(module, String.lines(readText(module))));
     let long = findLongParagraphs(files);
-    if List.isEmpty(long) then
-        Unit
-    else {
-        Io.printlnError(notice);
-        List.forEach(long, fn(paragraph) = Io.printlnError(shown(paragraph)))
-    };
+    let longSentences = findLongSentences(names, files, modules);
+    printLong(long, paragraphNotice);
+    printLong(longSentences, sentenceNotice);
     let failures =
         findMissing(files, heldOf(names))
             <> findBareDescriptions(files)
@@ -246,8 +270,21 @@ export fn main() : Unit = {
             <> findHistory(files, modules)
             <> findLog(names);
     List.forEach(failures, Io.printlnError);
-    if List.isEmpty(failures) && List.isEmpty(long) then Unit else Os.exit(1)
+    if List.isEmpty(failures) && List.isEmpty(long) && List.isEmpty(longSentences) then
+        Unit
+    else
+        Os.exit(1)
 }
+
+// The passages past their measure on standard error, under the notice,
+// where there are any.
+fn printLong(passages : List(Passage), notice : String) : Unit =
+    if List.isEmpty(passages) then
+        Unit
+    else {
+        Io.printlnError(notice);
+        List.forEach(passages, fn(passage) = Io.printlnError(shown(passage)))
+    }
 
 //
 // The repository
@@ -494,7 +531,7 @@ fn isPath(piece : String, tops : List(String)) : Bool =
 //
 
 // The paragraphs past the measure of the files that state what holds now.
-fn findLongParagraphs(files : List(String)) : List(Paragraph) =
+fn findLongParagraphs(files : List(String)) : List(Passage) =
     List.flatMap(List.filter(files, isCurrent), fn(file) = paragraphsOf(file, readText(file)))
 
 // Whether a file states what holds now, and so has its paragraphs measured
@@ -505,16 +542,16 @@ fn isCurrent(file : String) : Bool =
 // The paragraphs of the text past the measure, each counted by the words of
 // its text and shown from its first line as written; a paragraph of a list
 // item or a block quote is one too.
-fn paragraphsOf(file : String, text : String) : List(Paragraph) = {
+fn paragraphsOf(file : String, text : String) : List(Passage) = {
     let lines = String.lines(text);
     List.filterMap(Markdown.located(text), fn(#(lineNumber, block)) = match block {
         Markdown.Paragraph(inlines) -> {
             let count = List.size(String.words(Markdown.text(inlines)));
             if count > measure then
-                Some(Paragraph(=file,
-                               =lineNumber,
-                               =count,
-                               beginning = beginning(lineAt(lines, lineNumber))))
+                Some(Passage(=file,
+                             =lineNumber,
+                             =count,
+                             beginning = beginning(lineAt(lines, lineNumber))))
             else
                 None
         }
@@ -533,9 +570,167 @@ fn beginning(line : String) : String = {
     text
 }
 
-fn shown(paragraph : Paragraph) : String = {
-    let place = placeOf(paragraph.file, paragraph.lineNumber);
-    "\{place}\{paragraph.count} words  \{paragraph.beginning}"
+fn shown(passage : Passage) : String = {
+    let place = placeOf(passage.file, passage.lineNumber);
+    "\{place}\{passage.count} words  \{passage.beginning}"
+}
+
+//
+// The sentences
+//
+
+// The sentences past their measure of a first reader's pages: README.md,
+// the documents under examples/ and deploy/, and, in a library, the doc
+// blocks of the modules under src/.
+fn findLongSentences(names : List(String),
+                     files : List(String),
+                     modules : List(FileLines)) : List(Passage) = {
+    let sources = if isLibrary(names) then
+        List.filter(modules, fn(#(module, _)) = String.startsWith(module, "src/"))
+    else
+        [];
+    List.flatMap(List.filter(files, isFirstReadersPage),
+                 fn(file) = longSentencesOf(file, Markdown.located(readText(file))))
+        <> List.flatMap(sources, fn(#(module, lines)) = longSentencesOf(module, docBlocksOf(lines)))
+}
+
+// Whether a document is a first reader's page: README.md, or one under
+// examples/ or deploy/.
+fn isFirstReadersPage(file : String) : Bool =
+    file == readme || String.startsWith(file, "examples/") || String.startsWith(file, "deploy/")
+
+// Whether the repository is a library: git tracks no file under bin/, where
+// an application's launcher stands.
+fn isLibrary(names : List(String)) : Bool =
+    !List.any(names, fn(name) = String.startsWith(name, "bin/"))
+
+// The sentences of the blocks' paragraphs past their measure, each at its
+// paragraph's line, since a paragraph's inlines tell no line of their own.
+fn longSentencesOf(file : String, blocks : List(#(Int, Markdown.Block))) : List(Passage) =
+    List.flatMap(blocks, fn(#(lineNumber, block)) = match block {
+        Markdown.Paragraph(inlines) ->
+            List.filterMap(sentencesIn(lettersOf(inlines)),
+                           fn(sentence) = longSentence(file, lineNumber, sentence))
+      | _ ->
+            []
+    })
+
+fn longSentence(file : String, lineNumber : Int, sentence : String) : Option(Passage) = {
+    let count = List.size(String.words(sentence));
+    if count > sentenceMeasure then
+        Some(Passage(=file, =lineNumber, =count, beginning = beginning(String.trim(sentence))))
+    else
+        None
+}
+
+// The letters of the inlines' text, as Markdown.text reads it: a code
+// span's text as it stands, what emphasis and strong emphasis hold, a link's
+// text without its URL, and a space for a hard line break.
+fn lettersOf(inlines : List(Markdown.Inline)) : List(Letter) =
+    List.flatMap(inlines, fn(inline) = match inline {
+        Markdown.Text(text) -> List.map(String.toList(text), proseLetter)
+      | Markdown.CodeSpan(text) -> List.map(String.toList(text), fn(char) = Plain(char))
+      | Markdown.Emphasis(inner) -> lettersOf(inner)
+      | Markdown.Strong(inner) -> lettersOf(inner)
+      | Markdown.Link(=text) -> lettersOf(text)
+      | Markdown.Break -> [Plain(' ')]
+    })
+
+fn proseLetter(char : Char) : Letter =
+    if char == '.' || char == '?' || char == '!' then Stop(char) else Plain(char)
+
+// The sentences of the letters, in order: each ends at a stop of prose, with
+// the closing marks after it, where whitespace or the letters' end follows
+// them, and the last runs to the letters' end. The letters of a sentence
+// not yet ended are carried in reverse.
+fn sentencesIn(letters : List(Letter)) : List(String) =
+    sentencesFrom(letters, [])
+
+fn sentencesFrom(letters : List(Letter), acc : List(Char)) : List(String) =
+    match letters {
+        Stop(char) :: rest -> {
+            let #(marks, beyond) = List.splitWhile(rest, isClosing);
+            if endsSentence(beyond) then {
+                let ended = List.reverse(List.reverse(List.map(marks, charOf)) <> (char :: acc));
+                String.fromList(ended) :: sentencesFrom(beyond, [])
+            } else
+                sentencesFrom(rest, char :: acc)
+        }
+      | Plain(char) :: rest ->
+            sentencesFrom(rest, char :: acc)
+      | [] ->
+            if List.isEmpty(acc) then [] else [String.fromList(List.reverse(acc))]
+    }
+
+// Whether the letters after a stop and its closing marks end its sentence:
+// none follow, or whitespace does.
+fn endsSentence(beyond : List(Letter)) : Bool =
+    match beyond {
+        Plain(char) :: _ -> Char.isSpace(char)
+      | Stop(_) :: _ -> false
+      | [] -> true
+    }
+
+fn isClosing(letter : Letter) : Bool =
+    match letter {
+        Plain(char) -> List.contains(closingMarks, char)
+      | Stop(_) -> false
+    }
+
+fn charOf(letter : Letter) : Char =
+    match letter {
+        Stop(char) -> char
+      | Plain(char) -> char
+    }
+
+// The blocks of the module's doc blocks, each with the number of its first
+// line in the module. A doc block is a run of doc lines, its text theirs
+// after "///" and a space, its last line left out where it is `since` and a
+// version.
+fn docBlocksOf(lines : List(String)) : List(#(Int, Markdown.Block)) =
+    List.flatMap(docTextsOf(numberedFrom(1, List.map(lines, docLineOf))),
+                 fn(#(lineNumber, text)) =
+                     List.map(Markdown.located(text),
+                              fn(#(line, block)) = #(lineNumber + line - 1, block)))
+
+// The text of each run of doc lines, with the number of its first line.
+fn docTextsOf(lines : List(#(Int, Option(String)))) : List(#(Int, String)) = {
+    let #(_, rest) = List.splitWhile(lines, fn(#(_, text)) = Option.isNone(text));
+    let #(block, beyond) = List.splitWhile(rest, fn(#(_, text)) = Option.isSome(text));
+    match block {
+        #(lineNumber, _) :: _ ->
+            #(lineNumber, docText(List.filterMap(block, fn(#(_, text)) = text)))
+                :: docTextsOf(beyond)
+      | [] ->
+            []
+    }
+}
+
+// A doc block's text, its last line left out where it is `since` and a
+// version, as `since 0.2.0`.
+fn docText(texts : List(String)) : String = {
+    let kept = match List.last(texts) {
+        Some(last) when isSince(last) -> List.take(texts, List.size(texts) - 1)
+      | _ -> texts
+    };
+    String.join(kept, "\n")
+}
+
+fn isSince(text : String) : Bool =
+    match String.words(text) {
+        "since" :: version :: [] -> beginsWithDigit(version)
+      | _ -> false
+    }
+
+// The text of a doc line, "///" that no fourth "/" follows on a line of its
+// own, after the "///" and a space, or `None` where the line is no doc line.
+fn docLineOf(line : String) : Option(String) = {
+    let trimmed = String.trimStart(line);
+    if String.startsWith(trimmed, "////") then
+        None
+    else
+        Option.map(String.stripPrefix(trimmed, "///"),
+                   fn(text) = Option.withDefault(String.stripPrefix(text, " "), text))
 }
 
 //
@@ -1393,7 +1588,7 @@ fn languageOf(info : String) : String =
     }
 
 // The lines, the first of the number given, each with its number.
-fn numberedFrom(lineNumber : Int, lines : List(String)) : List(#(Int, String)) =
+fn numberedFrom(lineNumber : Int, lines : List(a)) : List(#(Int, a)) =
     List.map(List.indexed(lines), fn(#(index, line)) = #(lineNumber + index, line))
 
 //
@@ -1468,6 +1663,80 @@ let showsTheBeginning = Test.Case(name = "shows a paragraph's first bytes", run 
     let letters = String.repeat("a", 59);
     let line = "\{letters}§ \{pastMeasure}";
     Test.equal(List.map(paragraphsOf("f.md", line), shown), ["f.md:1: 152 words  \{letters}"])
+})
+
+// The sentences of a text's paragraphs, each trimmed.
+fn sentencesOfText(text : String) : List(String) =
+    List.flatMap(Markdown.parse(text), fn(block) = match block {
+        Markdown.Paragraph(inlines) -> List.map(sentencesIn(lettersOf(inlines)), String.trim)
+      | _ -> []
+    })
+
+// A sentence ends at a stop of prose that whitespace or the paragraph's end
+// follows, after any closing mark; a stop in a version, a file name or a
+// code span ends none, nor do a colon, a semicolon and a dash.
+let splitsSentences = Test.Case(name = "splits a paragraph into its sentences", run = fn() = {
+    let text =
+        "Rise to 0.14.0 in docs.ern now. A `x. y` span holds. It ends (here.) Then \"so.\" "
+            <> "Next: one; two - three \u{2014} four? Yes!\nLast";
+    Test.equal(sentencesOfText(text),
+               ["Rise to 0.14.0 in docs.ern now.",
+                "A x. y span holds.",
+                "It ends (here.)",
+                "Then \"so.\"",
+                "Next: one; two - three \u{2014} four?",
+                "Yes!",
+                "Last"])
+})
+
+// Emphasis, strong emphasis and a link are read as their text, the link's
+// URL aside, and a stop at their end ends a sentence.
+let readsMarkedSentences = Test.Case(name = "reads a sentence through its marks", run = fn() = {
+    Test.equal(sentencesOfText("*Marked.* And **[a link.](https://x.org/a.b)** Then"),
+               ["Marked.", "And a link.", "Then"])
+})
+
+let words35 : String = String.trim(String.repeat("word ", 35))
+
+// A sentence of 36 words is listed at its paragraph's line, and one of 35 is
+// not, though its paragraph holds 71.
+let listsLongSentences = Test.Case(name = "lists a sentence past its measure", run = fn() = {
+    let text = "intro\n\n\{words35}. \{words35} more.\n\n\{words35} again?\n";
+    Test.equal(List.map(longSentencesOf("f.md", Markdown.located(text)), shown),
+               ["f.md:3: 36 words  word word word word word word word word word word word word ",
+                "f.md:5: 36 words  word word word word word word word word word word word word "])
+})
+
+// A doc block's sentences are read at its lines in the module, its last line
+// left out where it is `since` and a version; an ordinary comment is no doc
+// block, "////" among them.
+let readsDocBlocks = Test.Case(name = "reads the sentences of a module's doc blocks", run = fn() = {
+    let module =
+        "//// \{words35} more.\n"
+            <> "// \{words35} more.\n"
+            <> "fn a() = 1\n\n"
+            <> "/// \{words35}\n"
+            <> "/// since 0.2.0\n"
+            <> "fn b() = 1\n\n"
+            <> "/// One.\n"
+            <> "///\n"
+            <> "///  \{words35} more.\n"
+            <> "fn c() = 1\n";
+    Test.equal(List.map(longSentencesOf("src/m.ern", docBlocksOf(String.lines(module))),
+                        fn(passage) = #(passage.lineNumber, passage.count)),
+               [#(11, 36)])
+})
+
+// A first reader's pages are README.md and the documents under examples/
+// and deploy/; a library is a repository where git tracks nothing under
+// bin/.
+let readsFirstReadersPages = Test.Case(name = "reads a first reader's pages", run = fn() = {
+    let files =
+        ["README.md", "docs/design.md", "examples/README.md", "deploy/x.md", "src/README.md"];
+    Test.equal(#(List.filter(files, isFirstReadersPage),
+                 isLibrary(["bin/name", "src/a.ern"]),
+                 isLibrary(["src/a.ern", "binary/x"])),
+               #(["README.md", "examples/README.md", "deploy/x.md"], false, true))
 })
 
 // A backticked path under a top is found outside code, with its block's

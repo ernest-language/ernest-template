@@ -33,7 +33,7 @@ Each fact has one owner, and every other document points at it.
 - An untracked file the session did not write is the user's. Do not edit it, commit it or build on it.
 - A commit names its paths, `git commit -F message -- path...`, and leaves the index as the user left it. Its message opens with a line of at most 70 characters that says what changed; after a blank line its body says it in full and points to the log for why. It carries no attribution line.
 - Push only when the user says so.
-- This file, `docs/agents.md`, `docs/build.md`, `docs/full_review.md`, `docs/release.md`, `tools/docs.ern`, the Makefile and the launcher are the template's, `ernest-template`'s, and change there. A copy takes each again whole: this file but for its title and the sentence under it, the review but for the readers the copy added, the release but for the steps the copy added, the Makefile but for its variables and the targets the copy added, and the launcher under the program's name. A rule found here goes to the template first, by its issue tracker.
+- This file, `docs/agents.md`, `docs/build.md`, `docs/full_review.md`, `docs/release.md`, `docs/writing.md`, `tools/docs.ern`, the Makefile and the launcher are the template's, `ernest-template`'s, and change there. A copy takes each again whole: this file but for its title and the sentence under it, the review but for the readers the copy added, the release but for the steps the copy added, the Makefile but for its variables and the targets the copy added, and the launcher under the program's name. A rule found here goes to the template first, by its issue tracker.
 
 ## Who decides
 
@@ -91,6 +91,7 @@ These are taste.
 |---|---|
 | Starting an agent | [`docs/agents.md`](docs/agents.md) |
 | Writing Ernest | Ernest's `guide/style.md`, installed as `share/doc/ernest/guide/style.md` beside `ern` |
+| Writing a document | [`docs/writing.md`](docs/writing.md) |
 | Building, testing, running | [`README.md`](README.md)'s *Building*, its *Running* where there is one, and [`docs/build.md`](docs/build.md) |
 | A release | [`docs/release.md`](docs/release.md) |
 | A review of the whole repository | [`docs/full_review.md`](docs/full_review.md) |
