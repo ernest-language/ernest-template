@@ -798,3 +798,13 @@ The template's README held 15 such sentences of 60, rewritten in the same commit
 ## A doc line's text carried to Ernest, 2026-12-13
 
 *A first reader's sentences* found §2.2 silent on what of a `///` line a doc block takes. Ernest's session, asked first, read §2.2, §11.4, §11.6, Appendix E.0's rule 6 and the guide and found each silent: Ernest's lexer drops the one space after `///`, which matters only where CommonMark counts columns from a line's start. It agreed that the line is worth an issue and worded the rule it would state. The line is carried as joagre/ernest#73 by the Feedback form, with that wording as its ask, and the verdict comes on the issue.
+
+## A copy's cold reader on the template's README, 2026-12-13
+
+The template's issue #37, from ernest-http's release review on v0.14.0: its cold reader, K, who builds and uses the library as the README says, found four things in the template's words and one in the Makefile. ernest-http checked each fix before it was built and gave the wording of three.
+
+The archive and the installation leave out `assets/social.png`, the social preview, which in ernest-http's archive was half its bytes. GitHub takes the preview from the repository's settings, so nothing reads it there. The icon stays, since it is small and Ernest's site copies it.
+
+The README's paragraph on how `make test` reads the project's history went. It is a contributor's rule, which the reader read three times without finding what a user does with it. The opening comment of `tools/docs.ern` owns it, and `docs/build.md`'s *Test* now points there. Moving the paragraph whole was weighed and not taken, since it would state the rule twice.
+
+Five sentences the reader read twice are rewritten by `docs/writing.md`. The sentence on an older `ern` names no job, which `docs/build.md` owns. The sentence on a file not called `ern` says what it limits, a test or an example that runs `ern` by its name. The install sentence names no application's `PREFIX`, so it reads right in a library's README. The `make release` line says what it needs of a user, and the examples sentence is cut in two. `docs/build.md`'s list of what stays in the repository gains `docs/writing.md`, which #35 left out.
