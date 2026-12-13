@@ -56,6 +56,7 @@ Each fact has one owner, and every other document points at it.
 - **Nothing is left for its size or its difficulty.** What is left is what no first user meets, and it has its line in the known issues.
 - **The log is searched before a finding is argued**, for the decision the finding may sharpen or reverse.
 - **Work in proportion.** Read the code before running anything. What the reading shows to be deterministic is verified once, and only what is intermittent is run again. The checks an item gets are sized to what it changes.
+- **A run is waited on by its process number or its end, never by a pattern**, which matches the waiting shell too.
 - **A published specification or a general-purpose engine is a library's work.** A program that finds itself writing one stops, and the user decides whether it becomes a library, a dependency or an ask of Ernest.
 - **`make test` runs before a commit.** Commit only after it passes, on make's own exit status. A new file is made known with `git add -N` before the check runs, since the checks read what git tracks.
 - **Every section of the design has a test** whose comment names it, `// design §2: ...`. A test lives in the module it tests, and `test/` holds only modules of tests that run the program end to end.
