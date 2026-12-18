@@ -376,7 +376,8 @@ erlang = { if test -n "$(ERL_DEPS)" && test -d erl; then \
 # Its refusals come first, before make test runs, under make -j too:
 # outside a checkout, where tools/ or .git does not stand, before
 # anything else; a development build of ern, whose version text has -dev or
-# +commit after the version (report §11.7); a tracked file changed and not
+# +commit after the version (report §11.7); a PATH that finds no sha256sum,
+# which writes the archive's checksum; a tracked file changed and not
 # committed, or a file the archive would carry that git does not track,
 # ignored or not: one under src/, whose module ern build would compile, a
 # document of DOCS, package.conf, VERSION, the Makefile, the launcher, and
@@ -403,6 +404,8 @@ release:
 	        "and this is ern $${version#ern }"; \
 	    exit 1 ;; \
 	esac
+	@command -v sha256sum >/dev/null || \
+	    { echo "make release writes the archive's checksum with sha256sum, which is not on PATH"; exit 1; }
 	@changed=$$($(GIT) status --porcelain --untracked-files=no) && \
 	untracked=$$($(GIT) ls-files --others -- src $(DOCS) Makefile VERSION package.conf \
 	    bin/$(NAME) $(if $(ERL_DEPS),,ebin priv)) || exit 1; \

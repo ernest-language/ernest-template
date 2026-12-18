@@ -840,3 +840,7 @@ The template's issue #43, finding 2, from the same reader. A tree of `git archiv
 ## Make release runs no make doc, 2026-12-19
 
 The template's issue #43, finding 3, from the same reader. The Makefile's head said that `make release` runs `make test` and `make doc`, and so did the comment above the target and `docs/build.md`'s *The archive*. It runs `make test` alone: a library's recipe writes its pages into the stage by `ern doc`, and an application's writes none. The three now name `make test` alone, and the head's library line, which names the pages, stays the one place that speaks of them. ernest-httpd checked the correction before it was made.
+
+## Make release where sha256sum is not found, 2026-12-19
+
+The template's issue #43, finding 4, from the same reader. `make release` wrote the archive's checksum last, by `sha256sum`, so where `PATH` did not find it the release failed after every test, and left an empty `.sha256` beside the archive and `stage/` behind. It now refuses first, in its own words, after the check for a development build of `ern` and before the check of committed files. A fallback to `shasum -a 256` was not taken, since it would be a second way to write the checksum, and the README promises one tool. ernest-httpd checked the fix before it was built.
