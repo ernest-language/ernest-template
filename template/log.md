@@ -844,3 +844,7 @@ The template's issue #43, finding 3, from the same reader. The Makefile's head s
 ## Make release where sha256sum is not found, 2026-12-19
 
 The template's issue #43, finding 4, from the same reader. `make release` wrote the archive's checksum last, by `sha256sum`, so where `PATH` did not find it the release failed after every test, and left an empty `.sha256` beside the archive and `stage/` behind. It now refuses first, in its own words, after the check for a development build of `ern` and before the check of committed files. A fallback to `shasum -a 256` was not taken, since it would be a second way to write the checksum, and the README promises one tool. ernest-httpd checked the fix before it was built.
+
+## What git is needed for, 2026-12-19
+
+The template's issue #43, finding 5, from the same reader. The README's *Building* said that a checkout needs git, and not for what: `make`, `make doc` and the other targets ask no git, while `make test`, `make install` and `make release` do, as the four findings before it have them refuse. The sentence now names the three, in the words ernest-httpd's README already had, which it checked against its own Makefile.
