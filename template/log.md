@@ -848,3 +848,7 @@ The template's issue #43, finding 4, from the same reader. `make release` wrote 
 ## What git is needed for, 2026-12-19
 
 The template's issue #43, finding 5, from the same reader. The README's *Building* said that a checkout needs git, and not for what: `make`, `make doc` and the other targets ask no git, while `make test`, `make install` and `make release` do, as the four findings before it have them refuse. The sentence now names the three, in the words ernest-httpd's README already had, which it checked against its own Makefile.
+
+## A doc line's text, answered, 2026-12-19
+
+Ernest 0.14.1 answers joagre/ernest#73: §2.2 now says that a doc block's text is its lines joined by line feeds, each the text after its `///` without one space directly after it and without a carriage return at its end. That is how Ernest's lexer read it already, so `tools/docs.ern`'s reading stands. The line goes, and `docs/language_feedback.md` with it, since the template's stands while it holds lines (`template/design.md` §3). §2.2 was read in Ernest 0.14.2, installed from its release archive beside 0.14.0, and the template's `make test` passes on it. The floor stays 0.14.0, the least release the template builds with.
