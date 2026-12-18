@@ -27,8 +27,8 @@
 #   make format   lays every module out
 #   make release  in a checkout: the archive, build/NAME-VERSION.tar.gz, staged
 #                 in stage/NAME-VERSION/, and its checksum beside it: its
-#                 refusals first, then make test and make doc, then those
-#                 that need erl/ built
+#                 refusals first, then make test, then those that need erl/
+#                 built
 #                 a library: the archive also carries the module pages under
 #                 docs/modules/ and the manual pages under docs/man/man3/
 #   make install  builds, then installs under PREFIX, /usr/local by default,
@@ -373,8 +373,8 @@ erlang = { if test -n "$(ERL_DEPS)" && test -d erl; then \
 # test runs: emptied first, and removed once the archive is written, with
 # stage/ where nothing else stands in it.
 #
-# Its refusals come first, before make test and make doc run, under make -j
-# too: outside a checkout, where tools/ or .git does not stand, before
+# Its refusals come first, before make test runs, under make -j too:
+# outside a checkout, where tools/ or .git does not stand, before
 # anything else; a development build of ern, whose version text has -dev or
 # +commit after the version (report §11.7); a tracked file changed and not
 # committed, or a file the archive would carry that git does not track,

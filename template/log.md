@@ -836,3 +836,7 @@ The template's issue #43, finding 1, from the cold reader of ernest-httpd's rele
 ## Make test and make release where .git does not stand, 2026-12-19
 
 The template's issue #43, finding 2, from the same reader. A tree of `git archive` has `tools/` and no `.git`, and GitHub's "Source code" download is such a tree, so a first user meets it. There `make test` and `make release` ran every test and only then failed with the checker's `docs: git ls-files failed`. Both now refuse first, in their own words, where `tools/` or `.git` does not stand, through one fragment, `checkout`. `tools/` is asked first, so an unpacked archive is told what it was told before, and `release` no longer wraps its check of committed files in `if test -e .git`, which is now always true there. Rewording the comments alone was not taken, since a source download would still run every test before its refusal. ernest-httpd checked the fix before it was built.
+
+## Make release runs no make doc, 2026-12-19
+
+The template's issue #43, finding 3, from the same reader. The Makefile's head said that `make release` runs `make test` and `make doc`, and so did the comment above the target and `docs/build.md`'s *The archive*. It runs `make test` alone: a library's recipe writes its pages into the stage by `ern doc`, and an application's writes none. The three now name `make test` alone, and the head's library line, which names the pages, stays the one place that speaks of them. ernest-httpd checked the correction before it was made.
