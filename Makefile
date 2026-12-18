@@ -152,8 +152,19 @@ lib:
 build: lib
 	$(ERN) build src
 
+# A directory that is no checkout refused by make $(1) in its own words,
+# before anything of its own runs. It is refused where tools/ does not
+# stand, which an archive does not carry, and then where .git does not stand,
+# as in a tree of git archive. tools/ is asked first, so that an unpacked
+# archive, which has neither, is told of tools/.
+checkout = test -d tools || \
+	{ echo "make $(1) runs in a checkout of the repository; this directory has no tools/"; exit 1; }; \
+	test -e .git || \
+	{ echo "make $(1) runs in a checkout of the repository; this directory has no .git"; exit 1; }
+
 # It runs in a checkout alone, since the checker of the documents stands
-# under tools/, which an archive does not carry. A dependent of the program
+# under tools/, which an archive does not carry, and reads what git tracks;
+# it refuses where tools/ or .git does not stand. A dependent of the program
 # is built too, in a directory of mktemp's removed however the step ends: a
 # package.conf that names the program and the release the program's own
 # names, lib/NAME linked to the checkout, and one empty module, so that a
@@ -167,8 +178,7 @@ build: lib
 # absolute path. The documents come last, since one may name what the
 # examples wrote.
 test: all
-	@test -d tools || \
-	    { echo "make test runs in a checkout of the repository; this directory has no tools/"; exit 1; }
+	@$(call checkout,test)
 	$(strip $(ERN) format --check src tools $(wildcard test) $(if $(EXAMPLES),examples))
 	$(strip $(ERN) test $(RUN_LIBS) build)
 	$(ERN) build --source-root tools --build-root tools/build tools
@@ -364,10 +374,10 @@ erlang = { if test -n "$(ERL_DEPS)" && test -d erl; then \
 # stage/ where nothing else stands in it.
 #
 # Its refusals come first, before make test and make doc run, under make -j
-# too: outside a checkout, where tools/ does not stand, before anything else;
-# a development build of ern, whose version text has -dev or +commit after
-# the version (report §11.7); in a checkout, a tracked file changed and
-# not committed, or a file the archive would carry that git does not track,
+# too: outside a checkout, where tools/ or .git does not stand, before
+# anything else; a development build of ern, whose version text has -dev or
+# +commit after the version (report §11.7); a tracked file changed and not
+# committed, or a file the archive would carry that git does not track,
 # ignored or not: one under src/, whose module ern build would compile, a
 # document of DOCS, package.conf, VERSION, the Makefile, the launcher, and
 # the ebin/ and priv/ at the top where ERL_DEPS is empty; another
@@ -386,25 +396,21 @@ erlang = { if test -n "$(ERL_DEPS)" && test -d erl; then \
 # docs/man/man3/, one directory, where man -M docs/man finds them. An
 # application's archive carries neither.
 release:
-	@test -d tools || \
-	    { echo "make release runs in a checkout of the repository;" \
-	        "this directory has no tools/"; exit 1; }
+	@$(call checkout,release)
 	@version=$$($(ERN) --version) || exit 1; \
 	case $$version in *-dev|*+*) \
 	    echo "a release is not made with a development build of ern," \
 	        "and this is ern $${version#ern }"; \
 	    exit 1 ;; \
 	esac
-	@if test -e .git; then \
-	    changed=$$($(GIT) status --porcelain --untracked-files=no) && \
-	    untracked=$$($(GIT) ls-files --others -- src $(DOCS) Makefile VERSION package.conf \
-	        bin/$(NAME) $(if $(ERL_DEPS),,ebin priv)) || exit 1; \
-	    if test -n "$$changed$$untracked"; then \
-	        echo "a release is made from committed files alone, and these are not:"; \
-	        test -z "$$changed" || printf '%s\n' "$$changed" | cut -c4-; \
-	        test -z "$$untracked" || printf '%s\n' "$$untracked"; \
-	        exit 1; \
-	    fi; \
+	@changed=$$($(GIT) status --porcelain --untracked-files=no) && \
+	untracked=$$($(GIT) ls-files --others -- src $(DOCS) Makefile VERSION package.conf \
+	    bin/$(NAME) $(if $(ERL_DEPS),,ebin priv)) || exit 1; \
+	if test -n "$$changed$$untracked"; then \
+	    echo "a release is made from committed files alone, and these are not:"; \
+	    test -z "$$changed" || printf '%s\n' "$$changed" | cut -c4-; \
+	    test -z "$$untracked" || printf '%s\n' "$$untracked"; \
+	    exit 1; \
 	fi
 	@$(privs)
 	@$(MAKE) --no-print-directory test
