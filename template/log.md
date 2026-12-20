@@ -974,3 +974,7 @@ The template's issue #56, from the cold reader of ernest-libsodium's release 0.1
 ## When the host warns of a NIF that did not load, 2026-12-20
 
 The template's issue #57, from ernest-libsodium taking v0.15.2. The NIF paragraph said the host warns at the program's start, as Ernest's session ran it and as ernest-matrix saw: there a foreign function calls the NIF's own Erlang module, which the host loads with the unit that calls it. libsodium's foreign functions call other modules of its binding, which load the NIF's module at their first call, so the warning comes there. The sentence now names no moment, "The host warns that the NIF did not load, and the first call that reaches the C faults", which holds for both; a copy may say when its own warning comes.
+
+## The template moves to ernest-language, 2026-12-20
+
+Ernest and the template moved to the GitHub organization ernest-language on the user's word, their issues, releases and tags with them, and GitHub redirects every old address. The README's link to the template and the template's own security link in `.github/ISSUE_TEMPLATE/config.yml` now name `ernest-language/ernest-template`, and the checkout's remote does too. The log's earlier links to `joagre/ernest` stay as written, since the redirect serves them and the log is history. `joagre/ernest-template` is never made again, which would end the redirect. The copies stay under joagre, and take the README's link at the next tag.
