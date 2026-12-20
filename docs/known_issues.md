@@ -8,3 +8,9 @@ The lines stand under headings by what meets them, and a new line goes in its fa
 
 - **`tools/docs.ern` reads a table directly under a paragraph's line as the paragraph's text.** Ernest's `Markdown` begins a table only after a blank line or another block (report Appendix G.2), where GitHub draws one, so the table's words count toward the paragraph's 150 and, on a first reader's page, its last sentence's 35, and a path in it is reported at the paragraph's first line.
 - **The template's `make test` passes a path the template has and a copy lacks.** A file a copy takes whole that names the entry module or the launcher by the template's name, `template/`, or another path a copy renames or removes, passes here and is refused at the copy's first `make test`. None names one: `tools/docs.ern` names `template/log.md` as a string, not a backticked path, only to leave it out of the paths it checks, which in a copy leaves nothing out. `template/release.md`'s fourth step runs a copy's first `make test` before each tag, so a copy that takes a tag does not meet it; a copy made from `main` between a push and its tag can.
+
+## What `make release` carries
+
+- **A port program or any other executable under `priv/` is carried with its debug information.** `release` strips each `.so` alone, so a NIF loses its debug information and such a file keeps it. A path of the checkout that such a file names is refused as a NIF's is.
+- **A `CC` given on make's command line reaches each Erlang application's make without the map.** Make passes it down over the environment's, so what the application builds names the checkout's paths, and `release` refuses them.
+- **A checkout at a path short enough to stand in a compiled file by chance, such as `/b`, is refused for a path it does not carry.** `release` refuses a file of the stage's `ebin/` or `priv/` that holds the path's bytes anywhere, and a short path can stand in a file's code or data.
