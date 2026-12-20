@@ -8,14 +8,14 @@ What the program is, in a sentence a stranger can read, and what it does. Then o
 
 ## Building
 
-It needs [Ernest](https://ernest-lang.org) on your `PATH`: the release this repository's `package.conf` names, or a later one. In a checkout, `make test`, `make install` and `make release` need git too, and `make release` needs `sha256sum`, and `strip` where `ERL_PRIV` names anything. Before Ernest's 1.0 a later release may refuse the program, and the program is then brought to that release. An older `ern` stops `make` with a line that names both releases: from 0.14.0 at its first step, and from 0.11.0 to 0.13.0 only once the Erlang applications under `erl/` are built. One before 0.11.0 stops it with `ern: no job unpack`. `ERN=path/to/ern make` names another `ern`, and its directory stands first on `PATH` for everything the build starts.
+It needs [Ernest](https://ernest-lang.org) on your `PATH`: the release this repository's `package.conf` names, or a later one. In a checkout, `make test`, `make install` and `make release` need git too, and `make release` needs `sha256sum`. Before Ernest's 1.0 a later release may refuse the program, and the program is then brought to that release. An older `ern` stops `make` with a line that names both releases: one from 0.14.0 on at its first step, and one from 0.11.0 to 0.13.0 only once the Erlang applications under `erl/` are built. One before 0.11.0 stops it with `ern: no job unpack`. `ERN=path/to/ern make` names another `ern`, and its directory stands first on `PATH` for everything the build starts.
 
 Where only root may write, as under `/usr/local`, `make` runs first as yourself, and `sudo env PATH="$PATH" make install` after it, so that nothing in the checkout is compiled again and its files stay yours. `make uninstall` runs as `sudo env PATH="$PATH" make uninstall`. `env PATH="$PATH"` gives root your `ern` and `erl`, which its own `PATH` may lack. Where you built with `ERN=path/to/ern`, each `sudo` line ends with the same `ERN=path/to/ern`.
 
 ```
 make            # builds: lib/ filled, each package and then the program compiled
-make test       # in a checkout: every module's tests, test/ and the examples where they exist,
-                # a dependent's build of the program, and the check of the documents
+make test       # in a checkout: the layout, every module's tests, test/ and the examples
+                # where they exist, a dependent's build of the program, and the check of the documents
 make examples   # each program of examples/ built and run, what it writes under build/examples/
 make run        # runs the program through its launcher with the arguments RUN_ARGS names
 make doc        # the module pages under build/doc/, and the manual pages under build/man/man3/
@@ -58,7 +58,7 @@ NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE
 
 2. Write `src/<name>.ern`, the module `Name`, with its first test: a program's `main` is its entry point, and a library's module exports what it offers. Every module stands at `src/<name>.ern` or under `src/<name>/`, so that the archive can be a dependency, as `docs/build.md` says. A test cites the design's section it holds in the comment above it, `// design §1: …`, and every section is cited.
 3. Say what the program does above and in `docs/design.md`, and begin `docs/plan.md`. `docs/log.md`'s first entry names the template's tag, the newest under *Tags* on its GitHub page, which the files `CLAUDE.md` calls the template's are refreshed from.
-4. Set `LICENSE`, 0BSD as the template has it, with its year and holder, or another, with the README's sentence to match. Set the entries of `package.conf` and the Makefile's `ERL_DEPS` and `ERL_PRIV` as the program needs them. `VERSION` stays `0.0.0` until the first release sets it.
+4. Set `LICENSE`, 0BSD as the template has it, with its year and holder, or another, with the README's sentence to match. Set the entries of `package.conf` and the Makefile's `ERL_DEPS` and `ERL_PRIV` as the program needs them, and where `ERL_PRIV` names anything, *Building* says that `make release` needs `sha256sum` and `strip`. `VERSION` stays `0.0.0` until the first release sets it.
 
    An Erlang application the program stands on is a submodule under `erl/` of the application's name, read-only and pinned, never a copy. The program's own Erlang, a module its `foreign fn`s name, is the application of the program's name, `erl/<name>/`, tracked with the program. It holds its modules under `src/`, and a `Makefile` whose default target compiles them into its `ebin/`, which `.gitignore` names. `ERL_DEPS` names it as it names any other. Only the application of the program's name, a submodule or the program's own, carries a `priv/`: another is a package of its own. The archive carries what `ERL_PRIV` names of that `priv/`, `.` for all of it. `THIRD_PARTY_LICENSES` appears with the first borrowed file, and `ACKNOWLEDGMENTS.md` with the first name.
 

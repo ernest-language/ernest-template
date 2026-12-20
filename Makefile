@@ -406,23 +406,23 @@ stripped = erl -noshell -eval \
 # test runs: emptied first, and removed once the archive is written, with
 # stage/ where nothing else stands in it.
 #
-# Its refusals come first, before make test runs, under make -j too:
-# outside a checkout, where tools/ or .git does not stand, before
-# anything else; a development build of ern, whose version text has -dev or
-# +commit after the version (report §11.7); a PATH that finds no sha256sum,
-# which writes the archive's checksum, and then, where ERL_PRIV names
-# anything, one that finds no strip; a tracked file changed and not
-# committed, or a file the archive would carry that git does not track,
-# ignored or not: one under src/, whose module ern build would compile, a
-# document of DOCS, package.conf, VERSION, the Makefile, the launcher, and
-# the ebin/ and priv/ at the top where ERL_DEPS is empty; another
-# application's priv/ under erl/; and a path ERL_PRIV names that leaves
-# priv/, absolute or through a .. component, or that holds a name that
-# begins with a dot. Once make test has built erl/, and before the stage is
-# written, it refuses an empty ERL_PRIV where erl/NAME has a priv/, one that
-# names a path where it has none or where ERL_DEPS names no application
-# NAME, ERL_DEPS empty among them, and a path it names that the build did
-# not make.
+# Its refusals come first, before make test runs, under make -j too: outside a
+# checkout, where tools/ or .git does not stand, before anything else; a
+# development build of ern, whose version text has -dev or +commit after the
+# version (report §11.7); a PATH that finds no sha256sum, which writes the
+# archive's checksum, and then, where ERL_PRIV names anything, one that finds
+# no strip; a checkout where git does not list the files it tracks, by listed;
+# a tracked file changed and not committed, or a file the archive would carry
+# that git does not track, ignored or not: one under src/, whose module ern
+# build would compile, a document of DOCS, package.conf, VERSION, the
+# Makefile, the launcher, and the ebin/ and priv/ at the top where ERL_DEPS is
+# empty; another application's priv/ under erl/; and a path ERL_PRIV names
+# that leaves priv/, absolute or through a .. component, or that holds a name
+# that begins with a dot. Once make test has built erl/, and before the stage
+# is written, it refuses an empty ERL_PRIV where erl/NAME has a priv/, one
+# that names a path where it has none or where ERL_DEPS names no application
+# NAME, ERL_DEPS empty among them, and a path it names that the build did not
+# make.
 #
 # Where ERL_DEPS names an application, stripped strips each .beam of the
 # stage's ebin/ to what the loader reads and the module's attributes, by
@@ -451,6 +451,7 @@ release:
 	@test -z "$(strip $(ERL_PRIV))" || command -v strip >/dev/null || \
 	    { echo "make release strips the debug information from each .so of priv/ with strip," \
 	        "which is not on PATH"; exit 1; }
+	@$(call listed,release)
 	@changed=$$($(GIT) status --porcelain --untracked-files=no) && \
 	untracked=$$($(GIT) ls-files --others -- src $(DOCS) Makefile VERSION package.conf \
 	    bin/$(NAME) $(if $(ERL_DEPS),,ebin priv)) || exit 1; \
@@ -522,11 +523,11 @@ prefixed = test -z "$(PREFIX_GIVEN)" || \
 	    "of the ern that runs: PREFIX is not taken"; exit 1; }
 
 # Where .git stands, git asked for the files it tracks, which DOCS and
-# SOURCES read, and make install refused where git does not answer, before
-# anything under PREFIX or in the installation is written, the shell's or
-# git's words standing above its line.
+# SOURCES read, and make $(1) refused where git does not answer, before
+# anything is staged or written, the shell's or git's words standing above
+# its line.
 listed = test ! -e .git || $(GIT) ls-files >/dev/null || \
-	{ echo "make install in a checkout asks git which files it tracks, and git did not answer"; exit 1; }
+	{ echo "make $(1) in a checkout asks git which files it tracks, and git did not answer"; exit 1; }
 
 # What make builds, installed: an installation already there replaced
 # whole, so that no module of an older one is left. Before anything under
@@ -558,7 +559,7 @@ listed = test ! -e .git || $(GIT) ls-files >/dev/null || \
 install: $(if $(PREFIX_GIVEN),,all)
 ifeq ($(LIBRARY),yes)
 	@$(prefixed)
-	@$(listed)
+	@$(call listed,install)
 	@$(privs)
 	@$(carried)
 	@if test -e .git; then \
@@ -574,7 +575,7 @@ ifeq ($(LIBRARY),yes)
 	    echo "$(ERN) install ." && $(ERN) install .; \
 	fi
 else
-	@$(listed)
+	@$(call listed,install)
 	@test -f build/$(NAME).erc || \
 	    { echo "build/$(NAME).erc is not there: make builds it from src/$(NAME).ern"; exit 1; }
 	@if test -e $(TREE) || test -L $(TREE); then \
