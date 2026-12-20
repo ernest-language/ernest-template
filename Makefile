@@ -145,19 +145,25 @@ all: lib build
 # erl/ stands; an unpacked archive has neither, and holds their modules in its
 # own ebin/. Each is built with CC in its make's environment, make's compiler
 # with -ffile-prefix-map=CURDIR=., so that the C it builds names no path of
-# the checkout. An application whose own make sets CC keeps its own. Where
-# ERL_DEPS names an application and erl/ stands, the applications are then
-# laid out at the top by erlang, as a package holds them, so that a checkout
-# linked under another program's lib/ loads them (report §11.9). Before
-# anything there is written, privs and carried refuse another application's
-# priv/ and ERL_PRIV as make release does, and ebin/ and priv/ are emptied, so
-# that no module removed under erl/ stays. Elsewhere, as in an unpacked
-# archive, nothing at the top is removed or written.
+# the checkout. An application whose own make sets CC keeps its own. An
+# application with no Makefile is refused, naming git submodule update --init
+# in a checkout, and elsewhere, as in GitHub's download of a tag, which leaves
+# a submodule empty, git clone --recursive. Where ERL_DEPS names an
+# application and erl/ stands, the applications are then laid out at the top
+# by erlang, as a package holds them, so that a checkout linked under another
+# program's lib/ loads them (report §11.9). Before anything there is written,
+# privs and carried refuse another application's priv/ and ERL_PRIV as make
+# release does, and ebin/ and priv/ are emptied, so that no module removed
+# under erl/ stays. Elsewhere, as in an unpacked archive, nothing at the top
+# is removed or written.
 lib:
 	$(ERN) unpack
 	@test ! -e .git && test ! -d erl || for app in $(ERL_DEPS); do \
-	    test -f erl/$$app/Makefile || \
-	        { echo "erl/$$app is empty: git submodule update --init"; exit 1; }; \
+	    test -f erl/$$app/Makefile || { \
+	        if test -e .git; then echo "erl/$$app is empty: git submodule update --init"; \
+	        else echo "erl/$$app is empty, and this directory has no .git:" \
+	            "clone the repository with git clone --recursive"; fi; \
+	        exit 1; }; \
 	    CC="$(CC) -ffile-prefix-map=$(CURDIR)=." $(MAKE) -C erl/$$app || exit 1; \
 	done
 	@if test -n "$(ERL_DEPS)" && test -d erl; then \
