@@ -52,7 +52,8 @@ NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE
 1. Set the Makefile's `NAME` to the program's name, one lowercase word or words joined by `_`. Replace `NAME` and `<name>` with it in `CLAUDE.md`, and `<name>` in this file, and rename `bin/name` and `src/name.ern` to it. This file's `NAME`, its title and its license's line, is the name a user writes, and its first sentence writes it so: a library's namespace, `Http`, and a program's command, its name. A library has no launcher, and removes `bin/name`, *Running* and the `make run` line. It writes its `make install` and `make uninstall` lines so:
 
    ```
-   make install    # builds, then enters the library and its manual pages into the installation of the ern that runs, by ern install
+   make install    # builds, then enters the library, its manual pages and its license notices
+                   # into the installation of the ern that runs, by ern install
    make uninstall  # takes the library and its pages out of that installation, by ern uninstall
    ```
 

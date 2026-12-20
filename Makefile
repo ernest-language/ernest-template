@@ -43,9 +43,9 @@
 #                 packages and the program's Erlang in lib/NAME/, of its
 #                 priv/ what ERL_PRIV names, and the documents in
 #                 share/doc/NAME/
-#                 a library: builds, then enters the package and its manual
-#                 pages into the installation of the ern that runs, by ern
-#                 install, and takes no PREFIX
+#                 a library: builds, then enters the package, its manual
+#                 pages and its license notices into the installation of the
+#                 ern that runs, by ern install, and takes no PREFIX
 #   make uninstall  removes from PREFIX what make install put there, and then
 #                 share/doc, share, lib and bin under it, each where it is
 #                 empty

@@ -944,3 +944,7 @@ The README said an older `ern` stops `make`, which holds for every target that b
 ## An empty application where .git does not stand, 2026-12-20
 
 ernest-matrix's 0.3.0 round, after v0.15.2. GitHub's download of a tag holds `tools/` and an empty directory for each submodule under `erl/`, and no `.git`. There `make`, `make test` and `make install` stopped at `make lib` with "erl/matrix is empty: git submodule update --init", which git refuses outside a repository, and `make test`'s own refusal of a tree without `.git` comes only after `make lib`. Where `.git` does not stand the refusal now names `git clone --recursive`. Refusing every tree without `.git` was not taken, since a copy whose `erl/` holds only its own application downloads it whole and builds.
+
+## A library's notices named in its install line, 2026-12-20
+
+The README's `make install` line for a library, and the Makefile's head, said the library and its manual pages enter the installation; since Ernest 0.15.0 its license notices do too (*The floor rises to 0.15.0*). ernest-epx found it in its release 0.6.0's review, and both now name them.
