@@ -137,9 +137,10 @@ all: lib build
 
 # ern unpack refuses an ern earlier than the release package.conf names, from
 # 0.14.0 on, and names each archive that is not under lib/, and the URL to
-# download it from where package.conf gives one (report §11.9). The Erlang
-# applications are built in a checkout, where .git stands, and wherever erl/
-# stands; an unpacked archive has neither, and holds their modules in its
+# download it from where package.conf gives one; from 0.14.1 on it makes lib/
+# where package.conf names a package and lib/ is not there (report §11.9). The
+# Erlang applications are built in a checkout, where .git stands, and wherever
+# erl/ stands; an unpacked archive has neither, and holds their modules in its
 # own ebin/. Each is built with two variables in its make's environment: CC,
 # make's compiler with -ffile-prefix-map=CURDIR=., and ERL_COMPILER_OPTIONS,
 # deterministic, so that what it builds names no path of the checkout. An
@@ -152,7 +153,6 @@ all: lib build
 # under erl/ stays. Elsewhere, as in an unpacked archive, nothing at the top
 # is removed or written.
 lib:
-	@mkdir -p lib
 	$(ERN) unpack
 	@test ! -e .git && test ! -d erl || for app in $(ERL_DEPS); do \
 	    test -f erl/$$app/Makefile || \
