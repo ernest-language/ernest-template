@@ -531,13 +531,15 @@ listed = test ! -e .git || $(GIT) ls-files >/dev/null || \
 #
 # A library's install builds it too, then enters it into the installation of
 # the ern that runs, by ern install (report §11.9). It refuses a PREFIX given
-# first, then a checkout where git does not list the files it tracks, and
-# then another application's priv/ and ERL_PRIV as make release does. From a
+# first, then a checkout where git does not list the files it tracks, and then
+# another application's priv/ and ERL_PRIV as make release does. From a
 # checkout it gives ern install a tree staged in stage/NAME-VERSION/ as make
 # release stages one: package.conf, VERSION, the sources of SOURCES and the
-# program's Erlang, emptied first and removed however the step ends, with
-# stage/ where nothing else stands in it. From an unpacked archive it gives
-# the archive's own directory, which holds those at its top.
+# program's Erlang, with LICENSE and THIRD_PARTY_LICENSES where each exists,
+# which ern install copies with the package (report §11.9), emptied first and
+# removed however the step ends, with stage/ where nothing else stands in it.
+# From an unpacked archive it gives the archive's own directory, which holds
+# those at its top.
 install: $(if $(PREFIX_GIVEN),,all)
 ifeq ($(LIBRARY),yes)
 	@$(prefixed)
@@ -548,7 +550,8 @@ ifeq ($(LIBRARY),yes)
 	    trap 'rm -rf stage/$(NAME)-$(VERSION); rmdir stage 2>/dev/null' EXIT; \
 	    trap 'exit 1' HUP INT TERM; \
 	    rm -rf stage/$(NAME)-$(VERSION) && mkdir -p stage/$(NAME)-$(VERSION) && \
-	    tar chf - $(SOURCES) VERSION package.conf | tar xf - -C stage/$(NAME)-$(VERSION) && \
+	    tar chf - $(SOURCES) VERSION package.conf $(wildcard LICENSE THIRD_PARTY_LICENSES) | \
+	        tar xf - -C stage/$(NAME)-$(VERSION) && \
 	    $(call erlang,stage/$(NAME)-$(VERSION)) && \
 	    echo "$(ERN) install stage/$(NAME)-$(VERSION)" && \
 	    $(ERN) install stage/$(NAME)-$(VERSION); \
