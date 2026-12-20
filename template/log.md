@@ -948,3 +948,9 @@ ernest-matrix's 0.3.0 round, after v0.15.2. GitHub's download of a tag holds `to
 ## A library's notices named in its install line, 2026-12-20
 
 The README's `make install` line for a library, and the Makefile's head, said the library and its manual pages enter the installation; since Ernest 0.15.0 its license notices do too (*The floor rises to 0.15.0*). ernest-epx found it in its release 0.6.0's review, and both now name them.
+
+## A root package's priv/ found beside its beam, 2026-12-20
+
+ernest-epx's release 0.6.0 review found that since v0.14.6, which lays the program's Erlang at the checkout's top, a run there without `--libs-dir erl` loads the application from the top's `ebin/`. In a clone named `ernest-epx` the host names it `ernest`, `code:priv_dir(epx)` answers `{error, bad_name}`, its on_load fails, and the run faults after 56 lines of the host's reports, where before v0.14.6 it faulted in one line for the module it lacked. Ernest's session read §11.9, which promises that naming: the host takes the root package's directory's name, up to its first `-`, for the application's. So it is no defect of Ernest's.
+
+The README's step 4 now has an application of the program's own fall back, where `code:priv_dir` answers `{error, bad_name}`, to the `priv/` beside its module's `ebin/`, the host's idiom for a NIF, which holds at any directory name, under `lib/<name>` and installed. An application the program stands on as a submodule cannot be changed by the copy, and `docs/known_issues.md` gains the hand run for it, since every target passes `--libs-dir erl`. Naming the checkout after the application was not taken, since a clone's name is the user's.
