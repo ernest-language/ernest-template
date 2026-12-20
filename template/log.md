@@ -964,3 +964,9 @@ Not taken: that the host warns again at the first call that reaches the C. It do
 ## Make test refuses before its build, 2026-12-20
 
 ernest-httpd's release 0.6.0 review. *Make test and make release where .git does not stand* had both refuse first, but `test` named `all` as a prerequisite, so make built before its recipe refused. In GitHub's source download, whose `lib/` is empty, `make test` sent the user to download a package for a run it then refused, and `v0.15.2`'s git refusal waited on the build too. `test` now names no prerequisite: its two refusals run first, and then `all` as a make of its own, as `release` runs `test`, so that they come first under `make -j` too. A failure of the build is now reported by the inner make and again by `test`, as one under `release` already was.
+
+## Libsodium's cold reader on 0.1.0, 2026-12-20
+
+The template's issue #56, from the cold reader of ernest-libsodium's release 0.1.0, filed on v0.15.1. Two of its eight findings were already answered: `strip` named by `ERL_PRIV` (*Matrix's cold reader on 0.3.0*), and the archive named by its own digest, now in the reader's own words. Two were libsodium's own sentences, whose template sources are mended here.
+
+*Building*'s table now lists `make lib`, `make format` and `make clean`, which its text names. The older-ern sentence then says "each target below that builds the program", leaving out exactly the targets that run no `ern build`; 7313d74's "above" was wrong besides, since the table follows it. `man -M` gets its directory, `build/man` after `make doc` and `docs/man` in a library's unpacked archive, each tried. The `sudo` sentence is an instruction, and "a dependent", read twice by two readers, leaves the README. `make lib`'s sentence names no Makefile variable and no submodule, since the program's own application is none. A program with no `test/` leaves it out of the README until its first test there.
