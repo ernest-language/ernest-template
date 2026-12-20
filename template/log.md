@@ -884,3 +884,7 @@ The template's issue #48, from ernest-libsodium's full review. An `ern` from 0.1
 ## Three names of the checker, 2026-12-20
 
 The template's issue #47, from ernest-libsodium's full review of `tools/docs.ern`. In `naming`, `place` was bound twice in one block, first a finding's place and then the opening of a finding's line: the opening is now `opening`, since the guide binds a name again only for the same value changed. The issue's one-line form does not compile, since a hole takes a name or a field alone, so `place` stays bound first. `measure` is `paragraphMeasure`, beside `sentenceMeasure`, and the paragraph notice's text is split where the longer name took it past its line. `indentation` moves after its one caller, `commandStep`, under *The commands*, since a module reads top-down. No behavior or message changes.
+
+## The proposals line taken from Ernest's, 2026-12-20
+
+The template's issue #49, from ernest-libsodium's full review, whose documents reader found `CLAUDE.md`'s line on `docs/proposals/`, "what is designed and not decided", false of a copy that keeps 24 decided proposals. The issue asked that a decided proposal be kept for its reasons, which the log points to. Ernest's session read that as a second owner of the why, which is the log's, and its own line says "what is designed and not built". `CLAUDE.md` and `docs/README.md` take that line whole, as the template takes a rule Ernest holds. Nothing is written of a built proposal: it goes on the user's word, as in Ernest's repository, once the log holds its reasons. A refused one stays.
