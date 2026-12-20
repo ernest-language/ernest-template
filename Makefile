@@ -183,24 +183,30 @@ checkout = test -d tools || \
 	test -e .git || \
 	{ echo "make $(1) runs in a checkout of the repository; this directory has no .git"; exit 1; }
 
-# It runs in a checkout alone, since the checker of the documents stands
-# under tools/, which an archive does not carry, and reads what git tracks;
-# it refuses where tools/ or .git does not stand. A dependent of the program
-# is built too, in a directory of mktemp's removed however the step ends: a
-# package.conf that names the program and the release the program's own
-# names, lib/NAME linked to the checkout, and one empty module, so that a
-# module of the program that a dependent's ern build refuses, one outside
-# src/NAME.ern and src/NAME/, fails make test in ern's words (report §11.9).
-# Since a dependent names every package the program does, its package.conf
-# names too each directory under lib/ that holds a package.conf, a link put
-# there by hand among them, by its name and its VERSION, after the program's
-# entry, and its lib/ links each to the checkout's; an archive and the lock
-# are passed over. The build runs in the dependent, which takes ERN by its
-# absolute path. The documents come last, since one may name what the
-# examples wrote.
+# It runs in a checkout alone, since the checker of the documents stands under
+# tools/, which an archive does not carry, and reads what git tracks; it
+# refuses where tools/ or .git does not stand, and by listed where git does
+# not answer. A module not in the layout is named by ern format --check, and
+# make format then named, which lays it out; one that does not parse is left
+# to ern's words. A dependent of the program is built too, in a directory of
+# mktemp's removed however the step ends: a package.conf that names the
+# program and the release the program's own names, lib/NAME linked to the
+# checkout, and one empty module, so that a module of the program that a
+# dependent's ern build refuses, one outside src/NAME.ern and src/NAME/, fails
+# make test in ern's words (report §11.9). Since a dependent names every
+# package the program does, its package.conf names too each directory under
+# lib/ that holds a package.conf, a link put there by hand among them, by its
+# name and its VERSION, after the program's entry, and its lib/ links each to
+# the checkout's; an archive and the lock are passed over. The build runs in
+# the dependent, which takes ERN by its absolute path. The documents come
+# last, since one may name what the examples wrote.
 test: all
 	@$(call checkout,test)
-	$(strip $(ERN) format --check src tools $(wildcard test) $(if $(EXAMPLES),examples))
+	@$(call listed,test)
+	@unlaid=$$($(strip $(ERN) format --check src tools $(wildcard test) $(if $(EXAMPLES),examples))); \
+	status=$$?; \
+	test -z "$$unlaid" || { printf '%s\n' "$$unlaid"; echo "make format lays out each module named above"; }; \
+	exit $$status
 	$(strip $(ERN) test $(RUN_LIBS) build)
 	$(ERN) build --source-root tools --build-root tools/build tools
 	$(ERN) test tools/build
@@ -524,8 +530,8 @@ prefixed = test -z "$(PREFIX_GIVEN)" || \
 
 # Where .git stands, git asked for the files it tracks, which DOCS and
 # SOURCES read, and make $(1) refused where git does not answer, before
-# anything is staged or written, the shell's or git's words standing above
-# its line.
+# anything is tested, staged or written, the shell's or git's words standing
+# above its line.
 listed = test ! -e .git || $(GIT) ls-files >/dev/null || \
 	{ echo "make $(1) in a checkout asks git which files it tracks, and git did not answer"; exit 1; }
 
