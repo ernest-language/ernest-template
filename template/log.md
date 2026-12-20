@@ -923,8 +923,12 @@ ernest-epx found that v0.14.8's `make lib` broke a copy's second build. #53 had 
 
 ## Matrix's cold reader on 0.3.0, 2026-12-20
 
-The cold reader of ernest-matrix's release 0.3.0 read its README against the template's words, and ernest-matrix sent eight findings. Four are answered here; the other four are on the NIF paragraph and wait for their own entry.
+The cold reader of ernest-matrix's release 0.3.0 read its README against the template's words, and ernest-matrix sent eight findings. Four are on the Makefile and the README's *Building*, and four on the NIF paragraph.
 
 `make release` with no git on `PATH` ended in the shell's `git: not found`, where `make install` refuses the same case in its own sentence (*Make install where git does not answer*). `listed` now takes the target's name, and `make release` runs it after its `sha256sum` and `strip` refusals. `make test` there already stops in the checker's words.
 
 In the README, the `make test` line names the layout again, which the Makefile's head names and which `make test` checks first. The sentence on an older `ern` read "from 0.14.0" as "0.14.0 and later", and now reads "one from 0.14.0 on", which stays true when the floor rises. *Building* named `strip` "where `ERL_PRIV` names anything", a variable the README never explains; the template's README names `sha256sum` alone, and step 4 of *Beginning from the template* has a copy whose `ERL_PRIV` names anything name `strip` too. The copies were not asked, on the user's word.
+
+The NIF paragraph, the other four findings, is rewritten, Ernest's session checking each fact against 0.15.0; the copies were not asked, on the user's word. "Ernest does not check it" had no clear antecedent, and now names `ern unpack` and `ern install` in a sentence of its own, since a filled first sentence would pass the checker's 35 words. One sentence held both a machine the NIF does not load on and a processor without an instruction set it uses, which overlap for an x86-64 without SSE3. The instruction set now has its own placeholder, `<instructions>`, and its own sentence first, so that "any other machine" leaves it out.
+
+"The NIF's module" read as the Ernest module, and is now §9.6's "the first call that reaches the C"; Ernest's session ran it, and added the host's warning at the program's start, which says why the NIF did not load. A one-processor C now says the library runs on no other processor. The last sentence names the archive in a dependent's `package.conf` by that archive's digest, at 34 words filled.
