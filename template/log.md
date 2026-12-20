@@ -880,3 +880,7 @@ Not taken: `CC` on make's command line, which overrides an application's own, ep
 ## When an older ern stops make, 2026-12-20
 
 The template's issue #48, from ernest-libsodium's full review. An `ern` from 0.11.0 to 0.13.0 says nothing of the manifest's release at `ern unpack`, so `make` stops at `ern build`, after the Erlang applications under `erl/` are built: a minute of C in ernest-libsodium's fresh clone. The README now says when each older `ern` stops, as `docs/build.md`'s *The least release* does, and still names no job (*Three copies' cold readers on v0.14.1*). Not taken: a check in `lib` that compares `ern --version` with `package.conf`'s `ernest`, which would write in shell a comparison Ernest's own jobs make. The gap closes as the releases before 0.14.0 leave use.
+
+## Three names of the checker, 2026-12-20
+
+The template's issue #47, from ernest-libsodium's full review of `tools/docs.ern`. In `naming`, `place` was bound twice in one block, first a finding's place and then the opening of a finding's line: the opening is now `opening`, since the guide binds a name again only for the same value changed. The issue's one-line form does not compile, since a hole takes a name or a field alone, so `place` stays bound first. `measure` is `paragraphMeasure`, beside `sentenceMeasure`, and the paragraph notice's text is split where the longer name took it past its line. `indentation` moves after its one caller, `commandStep`, under *The commands*, since a module reads top-down. No behavior or message changes.
