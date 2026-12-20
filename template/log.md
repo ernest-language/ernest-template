@@ -898,3 +898,7 @@ A document a copy adds had no owner's line in `CLAUDE.md`, which a copy takes wh
 ## The template's documents marked, 2026-12-20
 
 The template's issue #51, from ernest-libsodium's full review. `docs/agents.md`, `docs/build.md` and `docs/writing.md` said in their opening that they are the template's, and `docs/release.md` and `docs/full_review.md` did not, though `CLAUDE.md`'s *What is the user's* names both; a session that opened either could not tell that a change goes to the template first. Each now says so, but for the steps or the readers a copy adds, and `docs/README.md` marks all five. It gains a line for `LICENSE`, which it lacked, and lines for `THIRD_PARTY_LICENSES` and `ACKNOWLEDGMENTS.md`, which `template/design.md` §3 names and the archive carries, each from when it first appears. Ernest's files mark no document as anyone's, so the form is the template's own.
+
+## The documents reader reads the license, 2026-12-20
+
+The template's issue #52, from ernest-libsodium's full review. D read every tracked Markdown document, so no reader's area held `LICENSE` or a copy's `THIRD_PARTY_LICENSES`, whose claims a reader can check against the build, and a wrong or stale notice is a fault the archive ships. D now reads every tracked document but the log and the proposals, Markdown or plain text, `LICENSE` and a copy's notices among them, against the design and the code as it reads a page. Ernest's own documents reader has the same gap, which its session takes to Ernest's user.
