@@ -4,7 +4,7 @@ How the Makefile, the launcher, the archive and the installation are arranged, t
 
 ## The Makefile
 
-One Makefile at the top. The variables an application edits stand first, and the rest is the same in every application, its targets among it: `all`, `lib`, `build`, `test`, `examples`, `run`, `doc`, `format`, `release`, `install`, `uninstall` and `clean`, beside any a copy adds of its own. There is no light run and no full run, since an application's whole suite runs in seconds, and where one day it does not, that is a defect of the tests to measure.
+One Makefile at the top. The variables an application edits stand first, and the rest is the same in every application, its targets among it, which the Makefile's head lists, beside any a copy adds of its own. There is no light run and no full run, since an application's whole suite runs in seconds, and where one day it does not, that is a defect of the tests to measure.
 
 **The load path.** The libraries of Ernest's own stand on every job's load path by the toolchain's own rule (§11.1, §11.2). The packages `package.conf` names stand under `lib/`, which is the manifest's alone, and every job started in the package, or given it by `--package-dir`, puts them on the load path (§11.9). The Makefile writes no package's path.
 
@@ -14,7 +14,7 @@ In a checkout the program's Erlang applications stand under `erl/`, each built t
 
 **The build.** `all` fills `lib/` by `ern unpack` and builds each Erlang application `ERL_DEPS` names by its own `make`, in a checkout and wherever `erl/` stands, with two variables in that make's environment: `CC`, the compiler make names with `-ffile-prefix-map=<checkout>=.`, and `ERL_COMPILER_OPTIONS`, `deterministic`, so that what it builds names no path of the checkout. An application whose own make sets `CC` keeps its own. `all` then lays the applications out at the top, refusing first another application's `priv/` and `ERL_PRIV` as `release` does, and then runs `ern build src`. That builds each package's `src/` into its own `build/` with the consumer's own `ern`, and then the program's `src/`. `build` follows `lib`, under `make -j` too.
 
-**The least release.** `package.conf`'s `ernest` is the least release the program is written for. An earlier `ern` is refused in its own words: from 0.14.0 by every job that reads `package.conf`, `ern unpack` first under `make`, and before it by `ern build` alone (§11.9). Until Ernest's 1.0 a later release may refuse the program, until the program rises to it. A development build passes where its three numbers do, since the applications are written against Ernest's unreleased builds to drive the language.
+**The least release.** `package.conf`'s `ernest` is the least release the program is written for. An earlier `ern` is refused in its own words: from 0.14.0 by every job that reads `package.conf`, `ern unpack` first under `make`, and before it by `ern build` alone (§11.9). A development build passes where its three numbers do, since the applications are written against Ernest's unreleased builds to drive the language.
 
 **The pages.** `doc` writes the module pages, CommonMark, under `build/doc/` with their listing, `build/doc/_index.md`, and then the manual pages, roff, in one directory, `build/man/man3/`, where `man -M build/man` finds them, by `ern doc`'s `--doc-root` (§11.4).
 

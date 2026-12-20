@@ -26,6 +26,7 @@ Each fact has one owner, and every other document points at it.
 - **`language_feedback.md`**, under `docs/` from its first line: what writing Ernest felt against the principles, a line each, kept as *The work* says.
 - **`findings.md`**, under `docs/` while a review's findings are open: the findings, a line each until it is done, dropped or planned.
 - **`docs/proposals/`**: what is designed and not built. Nothing in it is authoritative.
+- **A document a copy adds**: what [`docs/README.md`](docs/README.md) says it holds.
 
 ## What is the user's
 

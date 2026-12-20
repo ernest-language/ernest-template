@@ -888,3 +888,9 @@ The template's issue #47, from ernest-libsodium's full review of `tools/docs.ern
 ## The proposals line taken from Ernest's, 2026-12-20
 
 The template's issue #49, from ernest-libsodium's full review, whose documents reader found `CLAUDE.md`'s line on `docs/proposals/`, "what is designed and not decided", false of a copy that keeps 24 decided proposals. The issue asked that a decided proposal be kept for its reasons, which the log points to. Ernest's session read that as a second owner of the why, which is the log's, and its own line says "what is designed and not built". `CLAUDE.md` and `docs/README.md` take that line whole, as the template takes a rule Ernest holds. Nothing is written of a built proposal: it goes on the user's word, as in Ernest's repository, once the log holds its reasons. A refused one stays.
+
+## Three facts given one owner, 2026-12-20
+
+The template's issue #50, from ernest-libsodium's full review, whose documents reader found three facts of the template's files held twice or by no owner. `docs/build.md`'s *The Makefile* listed the targets' names again, beside the README's *Building* and the Makefile's head, and now points to the head. Its *The least release* restated that a later release may refuse the program before Ernest's 1.0, which `CLAUDE.md`'s *The work* and the README hold, and the sentence went.
+
+A document a copy adds had no owner's line in `CLAUDE.md`, which a copy takes whole, so *Where a fact lives* gains one line every copy shares: what `docs/README.md` says it holds. Not taken: lines each copy adds to *Where a fact lives*, which would make the copies' rules differ (`template/design.md` §5). Ernest's own file has no such line and reaches a copy's documents through the last row of *Read when the job starts*; its session agreed to the shared line.
