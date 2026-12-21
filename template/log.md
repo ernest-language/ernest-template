@@ -978,3 +978,7 @@ The template's issue #57, from ernest-libsodium taking v0.15.2. The NIF paragrap
 ## The template moves to ernest-language, 2026-12-20
 
 Ernest and the template moved to the GitHub organization ernest-language on the user's word, their issues, releases and tags with them, and GitHub redirects every old address. The README's link to the template and the template's own security link in `.github/ISSUE_TEMPLATE/config.yml` now name `ernest-language/ernest-template`, and the checkout's remote does too. The log's earlier links to `joagre/ernest` stay as written, since the redirect serves them and the log is history. `joagre/ernest-template` is never made again, which would end the redirect. The copies stay under joagre, and take the README's link at the next tag.
+
+## A pointer to #106, 2026-12-21
+
+The README's *Building* states a gap of Ernest's, that `make format` lays the modules out with an older `ern`, which ernest-http filed as ernest-language/ernest#106. `CLAUDE.md` has a gap of Ernest's be a line of `docs/language_feedback.md`, so the template keeps a pointer line to an issue another repository filed, which `template/release.md`'s third step reads against Ernest's release notes. Ernest's session agreed, and said that #106 is planned for 0.16.0, from which `ern format` refuses an older `ern` itself: the clause stays true while every `ern` older than the floor predates 0.16.0, and goes once the floor passes it.
