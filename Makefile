@@ -195,18 +195,31 @@ checkout = test -d tools || \
 # not answer, before its build, which then runs as a make of its own, so that
 # the refusals come first under make -j too. A module not in the layout is
 # named by ern format --check, and make format then named, which lays it out;
-# one that does not parse is left to ern's words. A dependent of the program
-# is built too, in a directory of mktemp's removed however the step ends: a
-# package.conf that names the program and the release the program's own names,
-# lib/NAME linked to the checkout, and one empty module, so that a module of
-# the program that a dependent's ern build refuses, one outside src/NAME.ern
-# and src/NAME/, fails make test in ern's words (report §11.9). Since a
-# dependent names every package the program does, its package.conf names too
-# each directory under lib/ that holds a package.conf, a link put there by
-# hand among them, by its name and its VERSION, after the program's entry, and
-# its lib/ links each to the checkout's; an archive and the lock are passed
-# over. The build runs in the dependent, which takes ERN by its absolute path.
-# The documents come last, since one may name what the examples wrote.
+# one that does not parse is left to ern's words. The documents come last,
+# since one may name what the examples wrote.
+#
+# A dependent of the program is built too, in a directory of mktemp's removed
+# however the step ends: a package.conf that names the program and the
+# release the program's own names, lib/NAME linked to the checkout, and one
+# module, so that a module of the program that a dependent's ern build
+# refuses, one outside src/NAME.ern and src/NAME/, fails make test in ern's
+# words (report §11.9). Since a dependent names every package the program
+# does, its package.conf names too each directory under lib/ that holds a
+# package.conf, a link put there by hand among them, by its name and its
+# VERSION, after the program's entry, and its lib/ links each to the
+# checkout's; an archive and the lock are passed over. Each ern job of the
+# step runs in the dependent, which takes ERN by its absolute path.
+#
+# Where ERL_DEPS names an application, ern run runs the dependent too. Its
+# module holds, for each .beam of each application's ebin, the modules lib
+# lays out in the top ebin/, a foreign fn that calls the module's
+# module_info/0, and a main that calls each. So a module that a dependent
+# cannot load through lib/NAME fails make test in the words of the run's
+# fault (report §12.3): one absent from the top ebin/, or a NIF's module
+# whose library is not laid out in the top priv/. The run takes no
+# --libs-dir, since the ebin of each application under erl/ would then stand
+# before lib/NAME/ebin and load in its place (report §11.2). Elsewhere the
+# module is empty, and the dependent is only built.
 test:
 	@$(call checkout,test)
 	@$(call listed,test)
@@ -223,7 +236,7 @@ test:
 	    $(ERN) test --load-path build $(RUN_LIBS) test/build; \
 	fi
 	@if test -n "$(EXAMPLES)"; then $(MAKE) --no-print-directory examples; fi
-	@echo "a dependent's build of $(NAME)"
+	@echo "a dependent's build$(if $(strip $(ERL_DEPS)), and run) of $(NAME)"
 	@dependent=$$(mktemp -d) || exit 1; \
 	trap 'rm -rf "$$dependent"' EXIT; trap 'exit 1' HUP INT TERM; \
 	mkdir "$$dependent/src" "$$dependent/lib" && \
@@ -239,8 +252,18 @@ test:
 	printf '{"ernest": "%s", "packages": [%s]}\n' \
 	    "$$(sed -n 's/.*"ernest" *: *"\([^"]*\)".*/\1/p' package.conf)" "$$entries" \
 	    > "$$dependent/package.conf" && \
-	: > "$$dependent/src/$(NAME)_dependent.ern" && \
-	cd "$$dependent" && $(if $(findstring /,$(ERN)),$(abspath $(ERN)),$(ERN)) build src
+	{ calls=; count=0; \
+	for beam in $(patsubst %,erl/%/ebin/*.beam,$(ERL_DEPS)); do \
+	    test -f "$$beam" || continue; \
+	    count=$$((count + 1)); calls="$$calls let _ = load$$count();"; \
+	    printf 'foreign fn load%s() : Foreign.Term = "%s:module_info/0"\n' \
+	        $$count "$$(basename "$$beam" .beam)"; \
+	done; \
+	$(if $(strip $(ERL_DEPS)),printf 'export fn main() : Unit = {%s Unit }\n' "$$calls";) \
+	} > "$$dependent/src/$(NAME)_dependent.ern" && \
+	ern=$(if $(findstring /,$(ERN)),$(abspath $(ERN)),$(ERN)) && \
+	cd "$$dependent" && $$ern build src \
+	    $(if $(strip $(ERL_DEPS)),&& $$ern run build/$(NAME)_dependent.erc)
 	$(ERN) run tools/build/docs.erc
 
 # Each program of examples/ built with the program on its load path, then run
