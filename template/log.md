@@ -986,3 +986,7 @@ The README's *Building* states a gap of Ernest's, that `make format` lays the mo
 ## The known issues read at each tag, 2026-12-21
 
 Ernest's release review now reads its `docs/known_issues.md` at every minor, since its lines had piled up unread between full reviews (Ernest's log, *The Known Issues Read at Each Minor*). A copy's release already reads its file at every release, by `docs/release.md`'s step, but the template's own tag steps read none, so the lines a copy removes, the template's own, were read only by a full review. `template/release.md` now reads the file before the tag: every line at a minor, and at a patch the lines whose code the tag changed, as a copy's release does.
+
+## The older-ern sentence bound by the floor, 2026-12-21
+
+ernest-epx's cold reader of its release 0.6.0 read the sentence twice, the third reader to do so: "One from 0.14.0 on" took in 0.15.0, the floor itself, and the sentence promised that every older `ern` names both releases, then gave one before 0.11.0 whose `ern: no job unpack` names neither. epx bounded its own range by number, "0.14.0 to 0.14.2", which goes stale when the floor rises. The template bounds it by the floor instead, "One from 0.14.0 but older than that release", and promises both releases only of the two kinds that name them. "make's first step" goes, since `ern unpack` is named.
