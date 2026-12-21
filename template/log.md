@@ -982,3 +982,7 @@ Ernest and the template moved to the GitHub organization ernest-language on the 
 ## A pointer to #106, 2026-12-21
 
 The README's *Building* states a gap of Ernest's, that `make format` lays the modules out with an older `ern`, which ernest-http filed as ernest-language/ernest#106. `CLAUDE.md` has a gap of Ernest's be a line of `docs/language_feedback.md`, so the template keeps a pointer line to an issue another repository filed, which `template/release.md`'s third step reads against Ernest's release notes. Ernest's session agreed, and said that #106 is planned for 0.16.0, from which `ern format` refuses an older `ern` itself: the clause stays true while every `ern` older than the floor predates 0.16.0, and goes once the floor passes it.
+
+## The known issues read at each tag, 2026-12-21
+
+Ernest's release review now reads its `docs/known_issues.md` at every minor, since its lines had piled up unread between full reviews (Ernest's log, *The Known Issues Read at Each Minor*). A copy's release already reads its file at every release, by `docs/release.md`'s step, but the template's own tag steps read none, so the lines a copy removes, the template's own, were read only by a full review. `template/release.md` now reads the file before the tag: every line at a minor, and at a patch the lines whose code the tag changed, as a copy's release does.
