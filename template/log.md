@@ -1046,3 +1046,11 @@ The sentences now stand as a paragraph of their own, which names the floor as th
 ## The rest of #60, 2026-12-23
 
 The template's issue #60, findings 2, 4, 5 and 6, from ernest-http's release review. `make format` named `tools`, which an archive does not carry, so it failed there. It now names `$(wildcard tools test)`, as it named `test`, and works wherever the README offers it, since an archive carries `src` a reader may edit. The one-module form of `docs/release.md`'s site sentence ended "for the release it names", whose "it" read three ways. It now names the page again, as the other form does. *Building*'s last paragraph said again what the table says of `make format` and `make clean`, so it keeps only what the table lacks. The table's `make test` line names "the check of the layout", as it names "the check of the documents". Ernest's session read each against Ernest's own README and Makefile.
+
+## The older-ern paragraph read once again, 2026-12-23
+
+The template's issue #61, from ernest-http's release round on v0.16.1. Its cold reader tried each claim of *Building*'s older-`ern` paragraph with `ern` 0.12.0 to 0.16.0, and each held, but three sentences were read twice. "One from 0.14.0 on" read as taking in 0.16.0 and later, and "in `make lib` too" left unsaid that 0.11.0 to 0.13.0 pass `make lib`. The `make format` sentence did not say that it fails. The sentence on a later release stood among sentences on older ones.
+
+Each sentence now names its `ern` again, "an older `ern`", so that "older" carries the floor the paragraph's first sentence names. The one from 0.14.0 on stops `make lib` at `ern unpack`, and the one from 0.11.0 to 0.13.0 passes it. `make format` under an `ern` before 0.16.0 leaves a module it does not read as it stands, writes the error, and fails, since `ern format` exits with status 1 where a module does not parse (report §11.6). The later-release sentence goes back to the first paragraph, now that no "that release" follows it. Ernest's session checked each claim against each release's report.
+
+The reader noted too that `make clean` in an unpacked archive removes the archive's `build/`. That is no defect. The `build/` holds only the compiled modules the release's `ern` wrote, and `make` writes them again from `src/` with the user's `ern`, which needs its own.
