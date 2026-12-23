@@ -1058,3 +1058,13 @@ The reader noted too that `make clean` in an unpacked archive removes the archiv
 ## The dependent's run and 0.16.0's refusal, 2026-12-23
 
 The template's issue #63, finding 1, from ernest-epx's release review. The Makefile and `docs/build.md`'s *Test* said that the dependent's run takes no `--libs-dir`, since `erl/`'s applications would then stand before `lib/<name>/ebin` and load in its place. Since 0.16.0, `ern run` refuses a run where a `--libs-dir` directory and a named package hold one application, as `erl/epx` and `lib/epx` do (report §11.9, ernest-language/ernest#118). The reader proposed that refusal as the whole reason. It covers only an application named as a package the dependent names. One of another name under `erl/` is not refused, and its `ebin` still stands before `lib/<name>/ebin` (§11.2). Both reasons now stand, each where it holds.
+
+## The small lines of #62 to #65, 2026-12-23
+
+The template's issues #62 to #65, from the release reviews of ernest-httpd 0.7.0, ernest-epx 0.7.0, ernest-libsodium 0.2.0 and ernest-matrix 0.4.0. `docs/known_issues.md`'s run by hand now faults after the host's warning, not its reports. Since 0.16.0 the host writes a failed `on_load`'s warning once, and no report of the process that ran it (report §11, ernest-language/ernest#113); ernest-matrix ran it so.
+
+The table's `make release` line says "in a checkout:", as `make test`'s does, since it refuses an unpacked archive (#65). It needs "an ern from a release, not a development build", where "a released ern" was read twice, since it refuses an `ern` whose version ends in `-dev` or `+` and a commit (#63, #64).
+
+Step 4's NIF paragraph said that the archive builds without a word, and then that the host warns, which read as a contradiction (#65). It now names `ern unpack`, `ern build` and `ern install` as silent, and the warning as the run's. Its last sentence names the program as the one whose `package.conf` names the archive (#64). *The documents* links `CHANGES.md`, in the words of `docs/release.md`'s *The note* (#63).
+
+`docs/release.md`'s site sentence ended "for the release the page names", which three readers read twice (#62, #64, #65). It is now two sentences, as ernest-httpd 0.7.0 wrote its own: each page names its release, and `make doc` writes the checkout's. #62's line that a new program's page may answer 404 for a while was not taken. The step already says that the site may trail a release, and when the site builds a page is Ernest's to say.

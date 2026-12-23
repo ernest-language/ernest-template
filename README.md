@@ -24,8 +24,9 @@ make examples   # each program of examples/ built and run, what it writes under 
 make run        # runs the program through its launcher with the arguments RUN_ARGS names
 make doc        # the module pages under build/doc/, and the manual pages under build/man/man3/
 make format     # lays every module out, as make test checks
-make release    # make test, then the archive, build/<name>-<version>.tar.gz, and its checksum beside it;
-                # needs a released ern, and every file it carries committed
+make release    # in a checkout: make test, then the archive, build/<name>-<version>.tar.gz, and its
+                # checksum beside it; needs an ern from a release, not a development build, and every
+                # file it carries committed
 make install    # builds, then installs under PREFIX, /usr/local by default, from a
                 # checkout or an unpacked archive: make install PREFIX=/home/me/opt/local
 make uninstall  # removes from PREFIX what make install put there, then share/doc, share,
@@ -45,7 +46,7 @@ Everything the program loads beyond the standard library and Ernest's own librar
 
 ## The documents
 
-`src/<name>.ern` is the entry module, or a library's root module, and [`docs/design.md`](docs/design.md) the program's design; in the repository, `docs/README.md` says what each other document is.
+`src/<name>.ern` is the entry module, or a library's root module, and [`docs/design.md`](docs/design.md) the program's design; in the repository, `docs/README.md` says what each other document is. [`CHANGES.md`](CHANGES.md) says what each release changes, and what a program or an operator of the release before changes.
 
 The tests live in the modules they test, which `make test` runs. `test/`, where it exists, holds tests run end to end, modules of tests that run the program with the checkout as their working directory, and `make test` runs them too. `tools/` holds the checker of the documents, which `make test` runs last.
 
@@ -75,7 +76,7 @@ NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE
 
    A library whose `ERL_PRIV` names a NIF writes the paragraph below where its README names its archive, or in *Building* where it names none, its facts filled in. The clause on libraries stands only where the NIF links more than the C library. The clause `with <instructions>` and the sentence on `<processor>` without them stand only where the C is compiled for an instruction set beyond the processor's base, as SSE3 on x86-64. A C that builds on one processor alone says so in a sentence before the last: The C builds on `<processor>` alone, so `<library>` runs on no other processor.
 
-   > The archive's NIF loads on `<system>` on `<processor>` with `<instructions>`, with `<C library>` `<version>` or later and `<libraries>`, on Debian and Ubuntu the packages `<packages>`. Neither `ern unpack` nor `ern install` checks the machine. On `<processor>` without `<instructions>`, the NIF loads, and the node ends when the NIF first runs an instruction of `<instructions>`. On any other machine the archive unpacks and builds without a word. The host warns that the NIF did not load, and the first call that reaches the C faults. Where the C builds, `make install` in a checkout enters the library into the installation, or `make release` there writes an archive for that machine, which a program's `package.conf` names by that archive's digest.
+   > The archive's NIF loads on `<system>` on `<processor>` with `<instructions>`, with `<C library>` `<version>` or later and `<libraries>`, on Debian and Ubuntu the packages `<packages>`. Neither `ern unpack` nor `ern install` checks the machine. On `<processor>` without `<instructions>`, the NIF loads, and the node ends when the NIF first runs an instruction of `<instructions>`. On any other machine, `ern unpack`, `ern build` and `ern install` succeed without a word. When the program runs, the host warns that the NIF did not load, and the first call that reaches the C faults. Where the C builds, a checkout serves that machine. There `make install` enters the library into the installation, or `make release` writes an archive for that machine, which a program names in its `package.conf` by that archive's own digest.
 5. Turn on private vulnerability reporting in the repository's settings, where `SECURITY.md` sends a reporter, and name the repository in `.github/ISSUE_TEMPLATE/config.yml`, which sends a security hole there.
 6. Remove what is the template's own:
 
