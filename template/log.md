@@ -1030,3 +1030,9 @@ The README's *Building* said that `make format` lays the modules out with an `er
 ## The format check stands alone, 2026-12-23
 
 From Ernest 0.16.0, `ern format --check` writes nothing on standard output, and names each module not in the layout on standard error with the command that lays it out (report §11.6). `make test` captured that output to add the line "make format lays out each module named above", so the capture was always empty and the line never printed. The check is now one recipe line, and `make test` fails on its status in `ern`'s own words. `docs/build.md`'s *Test* says so, where it said that `test` names `make format`.
+
+## Make lib writes the top only where it changes, 2026-12-23
+
+The template's issue #60, finding 1, from ernest-http's release review. `lib` emptied the top `ebin/` and `priv/` and laid the program's Erlang out again at every run. So `sudo make install` after `make` made both root's, and the next `make`, `make test` or `make clean` as the user failed. The README's "its files stay yours" was measured for #27 before `lib` laid the applications out at the top (*An install that needs root*). A narrower promise would still leave the user's next `make` failing, so `lib` changes instead.
+
+`lib` now lays the applications out in a directory of `mktemp`'s. Each of `ebin/` and `priv/` at the top is replaced whole only where its names, its content or a file's owner's execute bit differ, and removed where the layout has none, so a module removed under `erl/` still goes. No other part of a mode is compared, so a tree root wrote counts as the same. A scratch copy with an application and a `priv/` program passes the README's promise: `make install` after `make` writes nothing in the checkout, and a top made unwritable, as root leaves it, passes `make`, `make test` and `make install`. A checkout an earlier `sudo make install` left root's is mended once, by removing its `ebin/` and `priv/` as root.
