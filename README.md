@@ -17,7 +17,7 @@ Where only root may write, as under `/usr/local`, run `make` as yourself first, 
 ```
 make            # builds: lib/ filled, each package and then the program compiled
 make lib        # lib/ filled by ern unpack, and each Erlang application under erl/ built by its own make
-make test       # in a checkout: the layout, every module's tests, test/ and the examples
+make test       # in a checkout: the check of the layout, every module's tests, test/ and the examples
                 # where they exist, a build of a program that depends on this one, and the check
                 # of the documents
 make examples   # each program of examples/ built and run, what it writes under build/examples/
@@ -37,7 +37,7 @@ A package the program loads is an entry of `package.conf`, its name, version, UR
 
 Everything the program loads beyond the standard library and Ernest's own libraries is a package under `lib/` or an Erlang application under `erl/`. `--libs-dir erl` puts each application's `ebin` on the load path of the tests and of the launcher, where there is one. A repository with an `erl/` is cloned with `--recursive`. `make examples` runs each program of `examples/` with one argument, the path it writes. That path is `build/examples/<program>` followed by the Makefile's `EXAMPLE_SUFFIX`.
 
-`make doc` writes the module pages, CommonMark, under `build/doc/`, and the manual pages, roff, under `build/man/`, where `man -M build/man Ernest.<Module>` shows a module's page. A library's archive carries the module pages under `docs/modules/` and the manual pages under `docs/man/man3/`, which `man -M docs/man` reads in the unpacked archive. `make format` lays the modules out. `make clean` removes what the build wrote, and each package `ern unpack` wrote beside its archive. It leaves the archives, a package linked under `lib/` by hand, and what each Erlang application built.
+`make doc` writes the module pages, CommonMark, under `build/doc/`, and the manual pages, roff, under `build/man/`, where `man -M build/man Ernest.<Module>` shows a module's page. A library's archive carries the module pages under `docs/modules/` and the manual pages under `docs/man/man3/`, which `man -M docs/man` reads in the unpacked archive. `make clean` also removes each package `ern unpack` wrote beside its archive, and leaves a package linked under `lib/` by hand and what each Erlang application built.
 
 ## Running
 

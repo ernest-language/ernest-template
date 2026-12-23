@@ -310,7 +310,7 @@ doc: all
 	$(ERN) doc --man --doc-root build/man src
 
 format:
-	$(strip $(ERN) format src tools $(wildcard test) $(if $(EXAMPLES),examples))
+	$(strip $(ERN) format src $(wildcard tools test) $(if $(EXAMPLES),examples))
 
 # What find selects under the directory $(1) copied into the directory $(2)
 # at its path under $(1): a directory made, or merged with one that stands
