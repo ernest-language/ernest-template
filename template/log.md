@@ -1004,3 +1004,9 @@ Building #59, the agent found that `ern build` refuses a `foreign fn` naming a m
 ## The floor rises to 0.16.0, 2026-12-23
 
 Ernest 0.16.0 came out on 2026-12-23, and its session sent the news. `package.conf`'s `ernest` and the defect form's placeholder rise to 0.16.0, since a new minor release is a new floor (*The floor rises to 0.12.0*). A copy needs the floor too: 0.15.0 reads a module's `//!` doc block as a plain comment, and `use` is new in 0.16.0. The template's `make test` passed under 0.16.0 unchanged, on a fresh clone, and `ern format --check` finds its modules already in 0.16.0's layout. The installed `guide/style.md` gains the module's doc block written `//!` and a `use` for a nested module named at more than one site. Neither touches the template's modules, since none has a doc block or names a nested module.
+
+## The site's pages move to /packages/, 2026-12-23
+
+Ernest's site replaces its Projects page with Packages, decided with the user on 2026-12-21 (Ernest's log, *Projects Becomes Packages*). A package's pages move from ernest-lang.org/projects/<repository>/ to ernest-lang.org/packages/<repository>/, and a module's page keeps its path beneath. The old pages are removed, not redirected, and /projects/ keeps one sentence that leads to /packages/. `docs/release.md`'s second step now gives the README sentence with the new address, in both its forms.
+
+The new address answers 404 until Ernest deploys its site on 0.16.0. That deploy follows the last copy's release in the round, since 0.16.0's `ern doc` refuses a 0.15.0 release's `///` module doc. A copy that releases in the round names the new address and accepts the gap, since the old one is removed at the deploy. The template is no longer listed on the site, so its own README names no page there.
