@@ -193,10 +193,9 @@ checkout = test -d tools || \
 # tools/, which an archive does not carry, and reads what git tracks; it
 # refuses where tools/ or .git does not stand, and by listed where git does
 # not answer, before its build, which then runs as a make of its own, so that
-# the refusals come first under make -j too. A module not in the layout is
-# named by ern format --check, and make format then named, which lays it out;
-# one that does not parse is left to ern's words. The documents come last,
-# since one may name what the examples wrote.
+# the refusals come first under make -j too. ern format --check names a
+# module not in the layout, in its own words, with the command that lays it
+# out. The documents come last, since one may name what the examples wrote.
 #
 # A dependent of the program is built too, in a directory of mktemp's removed
 # however the step ends: a package.conf that names the program and the
@@ -227,10 +226,7 @@ test:
 	@$(call checkout,test)
 	@$(call listed,test)
 	@$(MAKE) --no-print-directory all
-	@unlaid=$$($(strip $(ERN) format --check src tools $(wildcard test) $(if $(EXAMPLES),examples))); \
-	status=$$?; \
-	test -z "$$unlaid" || { printf '%s\n' "$$unlaid"; echo "make format lays out each module named above"; }; \
-	exit $$status
+	$(strip $(ERN) format --check src tools $(wildcard test) $(if $(EXAMPLES),examples))
 	$(strip $(ERN) test $(RUN_LIBS) build)
 	$(ERN) build --source-root tools --build-root tools/build tools
 	$(ERN) test tools/build

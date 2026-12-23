@@ -1026,3 +1026,7 @@ Ernest 0.16.0 answers ernest-language/ernest#119: a `foreign fn` names a module 
 ## The format clause bound by version, 2026-12-23
 
 The README's *Building* said that `make format` lays the modules out with an `ern` older than the floor. That held while every older `ern` predated 0.16.0, and would go false at the next floor rise, with no line left to flag it once #106's line went. The clause is now bound by version, as the older-`ern` sentence after it is: `make format` stops too from `ern` 0.16.0 on, and an `ern` before 0.16.0 lays the modules out in its own layout. From 0.16.0, `ern format` refuses a manifest written for a later release, read in the directory it starts in, which for `make format` is the repository's root (report §11.9). Ernest's session checked the clause against §11.9. Its last words say what the reader risks.
+
+## The format check stands alone, 2026-12-23
+
+From Ernest 0.16.0, `ern format --check` writes nothing on standard output, and names each module not in the layout on standard error with the command that lays it out (report §11.6). `make test` captured that output to add the line "make format lays out each module named above", so the capture was always empty and the line never printed. The check is now one recipe line, and `make test` fails on its status in `ern`'s own words. `docs/build.md`'s *Test* says so, where it said that `test` names `make format`.
