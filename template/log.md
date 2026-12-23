@@ -1010,3 +1010,9 @@ Ernest 0.16.0 came out on 2026-12-23, and its session sent the news. `package.co
 Ernest's site replaces its Projects page with Packages, decided with the user on 2026-12-21 (Ernest's log, *Projects Becomes Packages*). A package's pages move from ernest-lang.org/projects/<repository>/ to ernest-lang.org/packages/<repository>/, and a module's page keeps its path beneath. The old pages are removed, not redirected, and /projects/ keeps one sentence that leads to /packages/. `docs/release.md`'s second step now gives the README sentence with the new address, in both its forms.
 
 The new address answers 404 until Ernest deploys its site on 0.16.0. That deploy follows the last copy's release in the round, since 0.16.0's `ern doc` refuses a 0.15.0 release's `///` module doc. A copy that releases in the round names the new address and accepts the gap, since the old one is removed at the deploy. The template is no longer listed on the site, so its own README names no page there.
+
+## The checker reads 0.16.0's doc blocks, 2026-12-23
+
+From Ernest 0.16.0, a module's doc block is its `//!` lines at the head of its file, and a `///` block runs across blank lines and comments until a token (report §2.2). `tools/docs.ern` read only `///` lines, and ended a block at any other line. A library's `//!` block, which `make doc` puts on the module's page, then escaped the 35-word check. A sentence of a `///` block that spanned a blank line or a comment was counted in two parts.
+
+The checker now reads a doc block as a run of doc lines of one kind, past blank lines and comments, up to a line of code or a doc line of the other kind. It reports a long sentence at its paragraph's own line in the module, and leaves `//!` lines out of a test's comment as it does `///` lines. It reads lines and not Ernest's tokens, so a block comment between two `///` runs ends the block, a corner now a line of `docs/known_issues.md`.
