@@ -1000,3 +1000,7 @@ The list is read from `erl/`, the modules `make lib` lays out, not from the top 
 ## A module Erlang quotes, carried to Ernest, 2026-12-21
 
 Building #59, the agent found that `ern build` refuses a `foreign fn` naming a module whose atom Erlang quotes, `Foo` or `'Elixir.Foo'`, in every spelling, as `malformed-implementation`, where the report names an implementation `module:function/arity` and says nothing of such a module. A copy whose Erlang holds one, an Elixir dependency among them, now fails `make test` at the dependent's build. On the user's word it is a line of `docs/language_feedback.md`, carried to Ernest as ernest-language/ernest#119 by its Feedback form, and the corner a line of `docs/known_issues.md` under the repository's own tests, since a copy meets it only by building such a module on purpose.
+
+## The floor rises to 0.16.0, 2026-12-23
+
+Ernest 0.16.0 came out on 2026-12-23, and its session sent the news. `package.conf`'s `ernest` and the defect form's placeholder rise to 0.16.0, since a new minor release is a new floor (*The floor rises to 0.12.0*). A copy needs the floor too: 0.15.0 reads a module's `//!` doc block as a plain comment, and `use` is new in 0.16.0. The template's `make test` passed under 0.16.0 unchanged, on a fresh clone, and `ern format --check` finds its modules already in 0.16.0's layout. The installed `guide/style.md` gains the module's doc block written `//!` and a `use` for a nested module named at more than one site. Neither touches the template's modules, since none has a doc block or names a nested module.
