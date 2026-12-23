@@ -216,7 +216,10 @@ checkout = test -d tools || \
 # module_info/0, and a main that calls each. So a module that a dependent
 # cannot load through lib/NAME fails make test in the words of the run's
 # fault (report §12.3): one absent from the top ebin/, or a NIF's module
-# whose library is not laid out in the top priv/. The run takes no
+# whose library is not laid out in the top priv/. Each foreign fn names its
+# module between single quotes, as Erlang writes any atom, so that one Erlang
+# quotes, Elixir.Foo, is named too: \ and ' escaped as Erlang escapes them,
+# and then \ and " as an Ernest string's (report §8.4, §2.5). The run takes no
 # --libs-dir, since the ebin of each application under erl/ would then stand
 # before lib/NAME/ebin and load in its place (report §11.2). Elsewhere the
 # module is empty, and the dependent is only built.
@@ -256,8 +259,9 @@ test:
 	for beam in $(patsubst %,erl/%/ebin/*.beam,$(ERL_DEPS)); do \
 	    test -f "$$beam" || continue; \
 	    count=$$((count + 1)); calls="$$calls let _ = load$$count();"; \
-	    printf 'foreign fn load%s() : Foreign.Term = "%s:module_info/0"\n' \
-	        $$count "$$(basename "$$beam" .beam)"; \
+	    printf 'foreign fn load%s() : Foreign.Term = "\047%s\047:module_info/0"\n' \
+	        $$count "$$(basename "$$beam" .beam | \
+	            sed -e 's/[\\'\'']/\\&/g' -e 's/[\\"]/\\&/g')"; \
 	done; \
 	$(if $(strip $(ERL_DEPS)),printf 'export fn main() : Unit = {%s Unit }\n' "$$calls";) \
 	} > "$$dependent/src/$(NAME)_dependent.ern" && \
