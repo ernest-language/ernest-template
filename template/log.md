@@ -1100,3 +1100,13 @@ The known issue on an Erlang module whose name holds a line feed or a carriage r
 Ernest 0.16.1, a patch of 0.16.0, answers ernest-language/ernest#141: a `foreign fn` whose module's name holds a control character is refused at its string as `malformed-implementation`, with the help that the host takes no control character in a module's name (report §8.4), where `ern build` ended in an internal error. It answers ernest-language/ernest#145 too: `Markdown.parse` begins a table at a paragraph's line that a delimiter row follows, as GitHub draws it (Appendix G.2). Each was run on the release from its archive, with the issue's own program. Both lines of `docs/language_feedback.md` go, and #140 and #144 stay for 0.17.0.
 
 `docs/known_issues.md`'s line on a table directly under a paragraph's line is now bound to `ern` 0.16.0, since the floor stays 0.16.0 and a user may build with it. Under 0.16.1 the checker reads the table as GitHub does. The template's `make test` passes on a fresh clone under 0.16.1 and under 0.16.0. `package.conf` keeps `"ernest": "0.16.0"`, since a patch is no new floor (report §8.7).
+
+## The session's own edits, and a question that stops the work, 2026-12-26
+
+The template's issue #67, from Ernest's session, holds three rules of Ernest's way of working. Two are taken here, in Ernest's words, as *The repositories keep the same rules* has it.
+
+**The session's own edits.** An agent was briefed for a change of two lines of a document, and its report and its diff read back, where the edit itself took less than the brief. `CLAUDE.md`'s *The work* now gives the session each edit that adds no function and no test. `docs/full_review.md` gave an agent every fix that is code, so it now draws the line at the same place.
+
+**A question stops the work.** In a full review of Ernest's, the session put one question, built on while it waited, and held three more back, since the rule was one question at a time. The user read the wait as questions thrown away. `CLAUDE.md`'s *Who decides* now has a question put when it comes up, and nothing built past it. The two rules hold together as Ernest's session reads them: a second question that comes up while the first waits is put too, and each is argued by itself.
+
+The third rule keeps a reader's line that someone could use out of the repository until its fix is made. It waits for the user, who decides for both repositories whether the push of the fix ends the wait or the release that carries it.

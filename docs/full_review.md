@@ -44,6 +44,6 @@ A copy of the template adds below these the readers its program alone needs, and
 - What a reader found of Ernest's becomes lines of `language_feedback.md`, carried to Ernest as `CLAUDE.md`'s *The work* says.
 - A finding against a file `CLAUDE.md`'s *What is the user's* calls the template's goes to the template, as that section says of a rule.
 - Every other line is sorted before anything is built. A defect is fixed or planned in a milestone; clarity is fixed where it is cheap, and otherwise dropped. A line stands in `findings.md` until it is done, dropped or planned, and the commit messages say which.
-- A fix that is a sentence is the session's, and one that is code or a test an agent's, as `CLAUDE.md`'s *The work* has it. An agent runs the program or the command a finding gives before it makes the fix, and hands back a line whose program does not show the defect.
+- A fix that adds a function or a test is an agent's, and any other the session's, as `CLAUDE.md`'s *The work* has it. An agent runs the program or the command a finding gives before it makes the fix, and hands back a line whose program does not show the defect.
 - A decision among the lines is argued as `CLAUDE.md`'s *Who decides* says. A name a reader lists is decided after the word is searched across the design, the code and the pages, never from its module alone.
 - The log gains an entry for the review: its date and commit, and how many findings took each decision.
