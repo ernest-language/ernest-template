@@ -1110,3 +1110,11 @@ The template's issue #67, from Ernest's session, holds three rules of Ernest's w
 **A question stops the work.** In a full review of Ernest's, the session put one question, built on while it waited, and held three more back, since the rule was one question at a time. The user read the wait as questions thrown away. `CLAUDE.md`'s *Who decides* now has a question put when it comes up, and nothing built past it. The two rules hold together as Ernest's session reads them: a second question that comes up while the first waits is put too, and each is argued by itself.
 
 The third rule keeps a reader's line that someone could use out of the repository until its fix is made. It waits for the user, who decides for both repositories whether the push of the fix ends the wait or the release that carries it.
+
+## A long sentence is read again, 2026-12-26
+
+The template's issue #66, from Ernest's session. *A first reader's sentences* took Ernest's limit of 35 words. On 2026-12-25 Ernest cut 1,070 sentences of its developer documents to it, by its own count. The 605 past 45 words needed the cut. Among the 465 from 36 to 45 words, the limit split conditions from what they limit, which the same rule of `docs/writing.md` calls one idea. So Ernest reads a sentence past 35 words again and fails a test only past 45, and `docs/writing.md` takes the rule in Ernest's words. *A gloss alone is a definition* loses its colon and is two sentences, as Ernest's is.
+
+`tools/docs.ern` fails past 45 words. The issue asked that it also list each sentence past 35, which was not taken. Ernest lists them by `make sentences`, a command of its own. The template's checker runs only in `make test`, where all it lists is a failure, so a sentence read again and rightly kept would be listed on every run. Principle 3 decided: Ernest's compiler refuses or accepts, and "there is no warning" (report §0). A paragraph keeps its one limit, 150 words, for the same reason. The cost is that no tool points out a sentence of 36 to 45 words; the cold reader still marks each sentence read twice. Ernest's session agreed.
+
+No page changes, here or in the copies, since each already holds 35.

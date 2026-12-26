@@ -64,7 +64,7 @@ What changes from Ernest's is what the report shaped. The normative document is 
 
 Dropped: the soundness paragraph, the cold reading and the fixed section numbers, and Ernest's reviews, replaced by `release.md`'s readers and `full_review.md`'s four.
 
-`tools/docs.ern` keeps the project's history out of what a user and a reader of the code see, holds a paragraph to 150 words and a first reader's sentence to 35, and holds the log to its form: the tool says so when one is broken, and the file states neither.
+`tools/docs.ern` keeps the project's history out of what a user and a reader of the code see, holds a paragraph to 150 words and a first reader's sentence to 45, and holds the log to its form: the tool says so when one is broken, and the file states neither.
 
 A copy takes the file whole but for its title and the sentence under it, which says what the program is, so no row and no rule differs between the copies.
 
