@@ -549,7 +549,7 @@ release:
 	    echo "the archive would carry this checkout's path, $(CURDIR), in these files:"; \
 	    printf '%s\n' "$$named" | sort; \
 	    echo "what erl/ built before make lib mapped its paths keeps them:" \
-	        "make release in a fresh clone"; \
+	        "make release in a fresh clone at another, longer path"; \
 	    exit 1; \
 	fi
 	tar -czf build/$(NAME)-$(VERSION).tar.gz -C stage $(NAME)-$(VERSION)
