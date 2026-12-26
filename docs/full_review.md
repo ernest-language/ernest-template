@@ -10,7 +10,7 @@ It does not run while `findings.md` stands, a release's findings or a review's.
 
 ## How it runs
 
-- `make test` passes from a fresh clone before a reader starts: `git clone`, with `--recursive` where there is an `erl/`, each archive `ern unpack` names put under `lib/`, then `make test`, in a directory of its own.
+- `make test` passes from a fresh clone before a reader starts: `git clone`, with `--recursive` where there is a submodule under `erl/`, each archive `ern unpack` names put under `lib/`, then `make test`, in a directory of its own.
 - Each reader is an agent of its own, on the model [`agents.md`](agents.md) gives its kind of reader: C and S read the code, K and D the documents. It is given its brief and the files it reads, and nothing that argues for them, such as the log or another reader's list.
 - A reader is handed `CLAUDE.md` as every agent is. Its brief stands in place of it and says so in one line, and the one rule of it a reader keeps is to leave untracked files alone. The cold reader has read nothing but what its brief names: neither the log, the plan, a proposal, the code nor another reader's list.
 - A reader edits nothing in the repository. It builds and tries the program in a clone of the commit, in a scratch directory of its own, with an `ern` of the release `package.conf` names.

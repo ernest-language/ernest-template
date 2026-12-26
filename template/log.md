@@ -1152,3 +1152,5 @@ ernest-http departed from two of the README's sentences when it took v0.16.3 and
 *The documents* said that `CHANGES.md` says what a program or an operator of the release before changes. A library has no operator, and three of the four library copies had reworded the sentence, each in its own way. It now says what a user of the release before must change, which holds for the author of a program that uses a library and for an application's operator. "Must" also tells it from what the release changes. `docs/release.md` keeps "a program or an operator", since it tells an author what the note covers.
 
 A copy that reworded either sentence may keep its own words.
+
+`docs/full_review.md`'s fresh clone said `--recursive` where there is an `erl/` too, and was left out of v0.16.6. It now names a submodule under `erl/`, as the README does.
