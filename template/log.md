@@ -1142,3 +1142,13 @@ Each line of `docs/known_issues.md` was read for what should be carried to Ernes
 A tag's run of `make release` on a copy whose Erlang holds the checkout's path as a string wrote the archive, where the release should have refused it. `beam_lib:strip_files` compresses each `.beam` it writes. Since v0.15.1 the release strips the modules first and then searches the stage for the path, so the search read compressed bytes and found no path in a module, whatever it held. The search of `priv/`, which `strip` leaves uncompressed, held.
 
 The check now reads each file through `gzip -dcf`, which passes a file that is not compressed as it stands. Four copies were run: a module that names the checkout and a file of `priv/` that does, its name holding a space, are refused, and the same library without the path, and one with no Erlang, are released. The modules of ernest-epx, ernest-http, ernest-libsodium and ernest-matrix, stripped and read so, name no path. Having the strip write its modules uncompressed was not taken, since it would change what every archive carries for the check's sake alone.
+
+## Two sentences of the README true in every copy, 2026-12-26
+
+ernest-http departed from two of the README's sentences when it took v0.16.3 and v0.16.4.
+
+*Building* said that a repository with an `erl/` is cloned with `--recursive`. ernest-http's `erl/` holds its own Erlang, tracked, and no submodule, so the sentence was false there. It now names a repository with a submodule under `erl/`. Having step 4 tell a copy with a submodule to write the sentence was not taken: *Building* is worded to hold for every copy, and a copy would have one more edit to remember.
+
+*The documents* said that `CHANGES.md` says what a program or an operator of the release before changes. A library has no operator, and three of the four library copies had reworded the sentence, each in its own way. It now says what a user of the release before must change, which holds for the author of a program that uses a library and for an application's operator. "Must" also tells it from what the release changes. `docs/release.md` keeps "a program or an operator", since it tells an author what the note covers.
+
+A copy that reworded either sentence may keep its own words.
