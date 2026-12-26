@@ -76,7 +76,7 @@ A copy takes the file whole but for its title and the sentence under it, which s
 
 `docs/release.md` says what a release runs to be ready, the note's contents among it, in the order it runs them. The archive and its checksum are published so that another repository's `package.conf` can name the archive.
 
-`docs/full_review.md` is cut from Ernest's as `CLAUDE.md` is: four readers over the whole repository, a cold one who uses the program, one over all the code, one over the documents, and a security reader where the program takes input from outside. It runs only on the user's word, so a small program pays nothing for it. What a reader finds of Ernest's goes to `language_feedback.md`. A copy adds the readers its program alone needs.
+`docs/full_review.md` is cut from Ernest's as `CLAUDE.md` is: four readers over the whole repository, a cold one who uses the program, one over all the code, one over the documents, and a security reader where the program takes input from outside. It runs only on the user's word, so a small program pays nothing for it. What a reader finds of Ernest's goes to `language_feedback.md`, a security hole aside. A copy adds the readers its program alone needs.
 
 ## 7. What the template asks of Ernest
 

@@ -1118,3 +1118,13 @@ The template's issue #66, from Ernest's session. *A first reader's sentences* to
 `tools/docs.ern` fails past 45 words. The issue asked that it also list each sentence past 35, which was not taken. Ernest lists them by `make sentences`, a command of its own. The template's checker runs only in `make test`, where all it lists is a failure, so a sentence read again and rightly kept would be listed on every run. Principle 3 decided: Ernest's compiler refuses or accepts, and "there is no warning" (report §0). A paragraph keeps its one limit, 150 words, for the same reason. The cost is that no tool points out a sentence of 36 to 45 words; the cold reader still marks each sentence read twice. Ernest's session agreed.
 
 No page changes, here or in the copies, since each already holds 35.
+
+## A hole held until its release, 2026-12-26
+
+The third rule of the template's issue #67. The security readers of a full review of Ernest's found lines that a stranger could use against a released version, and a findings file in a public repository would have published each before its fix. `docs/full_review.md`'s *The findings* put every reader's whole list in that file. It now holds such a line outside the repository until its fix is made.
+
+**The release, not the push.** As filed, the rule let a line be said once its fix was pushed. A fix pushed between releases shows the hole while users run the last release, with nothing to upgrade to. So the commit of the fix is pushed only with the release that carries it. The cost is that every commit after it on `main` stays local until then. How soon that release comes is the user's to say each time.
+
+**What the rule covers.** The issue named the security reader's lines. A copy's release runs the cold reader and the code reader alone, and the code reader can find a hole too, so the rule names a reader's line. It names a build's finding beside it, since a build of Ernest's found one. Ernest's own faults stand beside the host's, since `docs/language_feedback.md` is as public. A hole in a file of the template's goes by the template's private route, since that bullet sent it to the issue tracker.
+
+**The sentence in `CLAUDE.md`.** A session that only builds does not read the review's page, and `CLAUDE.md` sends what it finds to a known issue, the plan or a commit message. One sentence in *The work* now stops it and points at the page. Moving the whole rule there was not taken, since its detail matters only once there is a hole. Ernest's session read each wording and found the same gap in Ernest's own `CLAUDE.md`.
