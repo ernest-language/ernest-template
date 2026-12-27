@@ -12,10 +12,10 @@ The applications are where the language is used in anger. Each keeps `language_f
 
 ## 2. What an application needs of the toolchain
 
-The toolchain builds, tests, runs, lays out and documents a program and unpacks its packages. The template chooses the roots, names them once, and does what no job of `ern` does: it lays out the program's Erlang, writes the archive and installs an application.
+The toolchain builds, tests, runs, formats and documents a program and unpacks its packages. The template chooses the roots, names them once, and does what no job of `ern` does: it gathers the program's Erlang as a package holds it, writes the archive and installs an application.
 
 - A directory that holds `package.conf` is a package, and the root package of every job started there (report §11.9). `ern build src` compiles every module under its `src/`, mirroring the tree into `build/`, in dependency order, and does nothing for a module whose source and dependencies have not changed (§11.1). Another source root, `tools/`, `test/` or `examples/`, compiles beside its source without `--build-root`, so the Makefile names its two roots.
-- `package.conf` names the least release of `ern` the program is written for, which every job that reads it holds the running `ern` to, and every package the program loads, by its name, its version, the URL of its archive and its digest. `ern unpack` unpacks each archive put under `lib/` there, `ern build` builds each package before the program, and every job started in the package puts each on the load path (§11.9). Neither job reads the network.
+- `package.conf` names the least release of `ern` the program is written for, which every job that reads it holds the running `ern` to, and every package the program loads, by its name, its version, the URL of its archive and its digest. `ern unpack` unpacks each archive put under `lib/` there, `ern build` builds each package before the program, and every job started in the package puts each on the load path (§11.9). Neither `ern unpack` nor `ern build` reads the network.
 - A module's namespace is its path under the source root (§4.2). Each directory between a load-path root and a module is lowercase words joined by `_`; the root's own name is not checked (§11.1, §11.2).
 - A test is a top-level `let` of type `Test.Case(m)` in the module it tests (Appendix E.24), and `ern test build` runs the tests of every module under the build root (§11.2), so unit tests live in their modules.
 - `ern format --check` names each module not in the layout (§11.6); `ern doc` writes a module's documentation (§11.4).
@@ -48,7 +48,7 @@ The log is `docs/log.md`, and `docs/log/` once a copy's session has split it by 
 
 Also when needed: `THIRD_PARTY_LICENSES` with the first borrowed file, an Erlang application under `erl/` among them, since the archive carries its compiled code, and `ACKNOWLEDGMENTS.md` with the first name; `deploy/`, which `docs/build.md`'s *The archive* defines; and for a library, `examples/`, programs that use it, which `docs/build.md`'s *The examples* runs.
 
-Not committed: `build/`, each root's `build/`, `lib/`, the packages' archives among it, `stage/`, where a release stages its archive, the `ebin/` and `priv/` that `make lib` lays out at the top from `erl/`, and a node's key, `private-key.pem`.
+Not committed is what `.gitignore` names, each group under a comment that says what writes it.
 
 ## 4. The Makefile, the launcher and the archive
 
@@ -92,4 +92,4 @@ It does not let the rules live in two places: an application is a copy, and what
 
 ## 9. How it is used
 
-The repository is a GitHub template repository: *Use this template* makes the copy, and `README.md`'s last section says the six steps a copy takes. The last step removes `template/` and the template's own issue form. The template is tagged when the way of working changes, and the copy's first log entry names the tag. A copy takes the newest tag at its own release, over the tag its log last names, as `docs/release.md` says. A tag's message says what a copy changes in its own files, and `template/release.md` says what a tag runs.
+The repository is a GitHub template repository: *Use this template* makes the copy, and `README.md`'s last section says the six steps a copy takes. The last step removes what is the template's own. The template is tagged when the way of working changes, and the copy's first log entry names the tag. A copy takes the newest tag at its own release, over the tag its log last names, as `docs/release.md` says. A tag's message says what a copy changes in its own files, and `template/release.md` says what a tag runs.

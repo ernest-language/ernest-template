@@ -46,7 +46,7 @@ A sentence that belongs to another kind of document goes there, and a link point
 - **`docs/log/README.md`** holds what stood above the entries, then `## Index`: a paragraph of one line for each day, newest first, `**2026-11-13.** [Title](2026-11-13.md#anchor); [Title](…)`.
 - **`docs/log/<date>.md`** holds the entries whose first paragraph opens with that date, as they stood and in their order, under the heading `# <the log's title>, <date>`.
 
-`make test` holds both forms.
+`make test` holds both forms, but for the heading of a day's file.
 
 ## Rereading
 

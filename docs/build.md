@@ -26,10 +26,10 @@ In a checkout the program's Erlang applications stand under `erl/`, each built t
 
 Where `ERL_DEPS` names an application, the dependent's module calls `module_info/0` of each module of each application's `ebin`, the modules `lib` lays out in the top `ebin/`, and `test` runs the dependent by `ern run`. So a module that a dependent cannot load through `lib/<name>` fails `test` in the words of the run's fault (§12.3): one missing from the top `ebin/`, or a NIF's module whose library is not laid out in the top `priv/`. The run takes no `--libs-dir`, since the applications under `erl/` would then stand before `lib/<name>` on the load path and load in its place (§11.2). Where one has the name of a package the dependent names, `ern run` refuses the run instead (§11.9). Elsewhere the module is empty, and the dependent is only built.
 
-**The tracked files.** In a checkout, `test`, `release` and `install` ask git which files it tracks, and refuse before they build or write anything:
+**The tracked files.** In a checkout, `test`, `release` and `install` ask git which files it tracks. `test` and `release` refuse each case below before they build, and `install` before it stages or writes anything under `PREFIX`:
 
 - where git does not answer;
-- a symbolic link git tracks, since a recipe that copies it would follow it out of the checkout;
+- a symbolic link git tracks, since it could lead a recipe that copies it out of the checkout;
 - a file under `src/`, `examples/`, `deploy/` or `assets/` whose name holds anything but ASCII letters, digits and `/ . _ - + @ = ,`, since `make` writes each name into its recipes.
 
 **The examples.** A program of `examples/` is an `.ern` file at its top. An `.ern` file in a directory under it is a module, built and laid out with the programs and not run, and any other file is data. `examples` builds each program into `examples/build/` with the program on its load path, and runs it with one argument, `build/examples/<program>` followed by `EXAMPLE_SUFFIX`, the path it writes; a status other than 0 fails it. Where `examples/` holds no program, or does not stand, `examples` says so and succeeds. `test` runs `examples`, where there is a program, before its check of the documents. `EXAMPLES_MADE`, among the variables an application edits, names each directory the build writes under `examples/`, `examples/build/` and any a copy adds; `clean` removes each, and the documents an unpacked archive carries leave each out.
@@ -55,11 +55,11 @@ It forwards a leading `--config-dir dir`, the one option an operator gives, and 
 3. a development build of `ern`, whose version text has `-dev` or `+<commit>` after the version (§11.7);
 4. a `PATH` that finds no `sha256sum`, which writes the archive's checksum, and one that finds no `strip`, where `ERL_PRIV` names anything;
 5. each case of *The tracked files*;
-6. a tracked file not committed, and a file git does not track, ignored or not, under `src/` or among the documents, `package.conf`, `VERSION`, the `Makefile` and the launcher, or in the top `ebin/` and `priv/` where `ERL_DEPS` is empty;
+6. a tracked file not committed, and a file git does not track, ignored or not, under `src/` or among `package.conf`, `VERSION`, the `Makefile`, the launcher and the documents at the top and `docs/design.md`, or in the top `ebin/` and `priv/` where `ERL_DEPS` is empty;
 7. another application's `priv/`;
-8. a path `ERL_PRIV` names that leaves `priv/`, absolute or through `..`.
+8. a path `ERL_PRIV` names that leaves `priv/`, absolute or through `..`, or that holds a name that begins with a dot.
 
-It checks neither the packages under `lib/` against `package.conf` nor what is built under `erl/` against git, and carries both as they stand. In a fresh clone they hold what `package.conf` and the commit name, and an archive to publish is made there (`docs/release.md`).
+An untracked file under `examples/`, `deploy/` or `assets/` is left out. `lib/` and what is built under `erl/` are carried as they stand: `release` finds neither a package there that no entry names, nor one whose files were changed at its entry's version, nor Erlang whose source git does not hold. In a fresh clone they hold what `package.conf` and the commit name, and an archive to publish is made there (`docs/release.md`).
 
 Once `test` has built `erl/`, and before it stages, `release` refuses an empty `ERL_PRIV` where the application of the program's name has a `priv/`, one that names a path where it has none, and a path it names that the build did not make.
 
@@ -81,19 +81,19 @@ A library's archive also carries its pages, which `ern doc` writes from the comm
 
 An application's `install`, from a checkout or an unpacked archive, builds and then puts what stands built under `PREFIX`, `/usr/local` by default, as Ernest's own `make install` does: the launcher in `bin/`; the compiled modules, `package.conf` and `VERSION`, the packages under `lib/` and the program's Erlang under `lib/<name>/`, laid out as the archive lays them; and the documents under `share/doc/<name>/`, each at its path in the archive, so that the README's links resolve there. It puts no manual page. Each file it writes belongs to whoever runs it, root under `sudo`, whoever owns the tree it copies from, and is readable by every user and writable by its owner alone, whatever the mask.
 
-Under the `ern` that built the modules, `install`'s build compiles nothing again, so that an archive installs as it was compiled; under another, it builds them again from the sources the archive carries (§11.1). Before anything under `PREFIX` is removed or written, it refuses, in this order:
+Under the `ern` that built the modules, `install`'s build compiles nothing again, so that an archive installs as it was compiled; under another, it builds them again from the sources the archive carries (§11.1). Before anything under `PREFIX` is removed or written, it refuses:
 
-1. in a checkout, each case of *The tracked files*;
-2. a program with no `build/<name>.erc`, as where no `src/<name>.ern` stands;
-3. another application's `priv/` and `ERL_PRIV`, as `release` does;
-4. a `lib/<name>` there that is no installation: one neither empty nor holding `package.conf`, or `build/<name>.erc`, which an install of a release before `package.conf` came holds;
-5. where there is no `lib/<name>`, a launcher or a `share/doc/<name>` of another program's.
+- in a checkout, each case of *The tracked files*;
+- a program with no `build/<name>.erc`, as where no `src/<name>.ern` stands;
+- another application's `priv/` and `ERL_PRIV`, as `release` does;
+- a `lib/<name>` there that is no installation, one that is not empty and holds neither `package.conf` nor `build/<name>.erc`; an install of a release before `package.conf` came holds the second alone;
+- where there is no `lib/<name>`, a launcher or a `share/doc/<name>` of another program's.
 
-It replaces an installation already there whole. Into one that holds `build/<name>.erc` and no `package.conf`, it copies `package.conf` before anything there is removed. It removes the launcher first, then the documents, and `package.conf` last, and copies `package.conf` first, so that an install cut short leaves an installation the next one replaces.
+It replaces an installation already there whole. Into one that holds `build/<name>.erc` and no `package.conf`, it copies `package.conf` before anything there is removed. It removes the launcher first, then what `lib/<name>` holds but `package.conf`, then the documents, and `package.conf` last, and copies `package.conf` first, so that an install cut short leaves an installation the next one replaces.
 
 `uninstall` refuses the same `lib/<name>`, copies `package.conf` into one that holds none as `install` does, removes exactly what `install` put there, then `share/doc`, `share`, `lib` and `bin` under `PREFIX`, each where it is empty, and never `PREFIX` itself.
 
-A library's `install` builds it, then enters it into the installation of the `ern` that runs, by `ern install` (§11.9): from an unpacked archive, the archive's directory; from a checkout, a tree staged under `stage/` as `release` stages one, `package.conf`, `VERSION`, the files git tracks under `src/` and the Erlang's `ebin/` and `priv/`, with `LICENSE` and `THIRD_PARTY_LICENSES` where each exists, removed once installed. `ern install` copies those notices with the package, from the stage as from an archive's directory (§11.9).
+A library's `install` builds it, then enters it into the installation of the `ern` that runs, by `ern install` (§11.9). It gives `ern install` a tree staged under `stage/` as `release` stages one, removed once installed: `package.conf`, `VERSION`, `src/`, in a checkout the files git tracks there, and the Erlang's `ebin/` and `priv/`, with `LICENSE` and `THIRD_PARTY_LICENSES` where each exists, which `ern install` copies with the package (§11.9). The tree is made readable, since of a file that not every user may read, `ern install` refuses one under `src/` and leaves out one at the top.
 
 From a checkout, a library's `install` refuses each case of *The tracked files* before anything is staged or installed. `ern install` writes the manual page of each of its modules into the installation's `share/man/man3`, where `man` finds it. Its `uninstall` takes it out, by `ern uninstall <name>`, which removes the pages too (§11.9). Neither takes `PREFIX`, and each refuses one given: a package goes into the tree of the `ern` that installs it.
 

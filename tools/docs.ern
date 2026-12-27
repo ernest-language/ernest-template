@@ -2,139 +2,153 @@
 // Docs: the documents held to what they name
 //
 // The documents, the tracked files whose names end in .md, and the modules,
-// those that end in .ern, are the files git tracks, each name read as
-// written, whoever owns the checkout. A byte-order mark at a file's start is
-// passed over. Where git cannot list them, in git's own words too, or tracks
-// none, and where a tracked file the program reads cannot be read, is not
-// UTF-8 or holds a line that ends in a carriage return alone, the program
-// says so on standard error and ends with status 1.
+// those that end in .ern, are the files git tracks, each name read as written,
+// whoever owns the checkout. A byte-order mark at a file's start is passed
+// over. Where git cannot list them, in git's own words too, or tracks none,
+// the program says so on standard error and ends with status 1. It does so too
+// where a tracked file it reads cannot be read, is not UTF-8 or holds a line
+// that ends in a carriage return alone.
+//
+// Each break of a rule below is a line on standard error, naming the file and,
+// where there is one, the line, and the program ends with status 1.
 //
 // A document's blocks, their lines and their code spans are Ernest's
-// Markdown.located's (report Appendix G.2), and a block's line is its first.
-// A heading is a heading block whose line, as written, opens with one to six
-// `#` and a space, and its text is the line's after them, trimmed; one in a
-// block quote or a list item, an indented one and an underlined one are none.
-// A code block's language is the first word of its info string, empty where
-// there is none, and an Ernest block is a code block whose language is
-// `ernest`.
+// Markdown.located's (report Appendix G.2), and a block's line is its first. A
+// heading is a heading block whose line, as written, opens with one to six `#`
+// and a space, and its text is the line's after them, trimmed. One in a block
+// quote or a list item, an indented one and an underlined one are none. A code
+// block's language is the first word of its info string, empty where there is
+// none, and an Ernest block is a code block whose language is `ernest`.
+//
+// A comment is a line of a module that begins with `//`, its indentation
+// aside, and a doc line is a comment that begins with `//!`, or with `///` and
+// no fourth `/`.
 //
 // The log is docs/log.md, or, once split by day, the files under docs/log/,
 // and git tracks one form, not both. No file of the log holds more than
-// 262,144 bytes. Under docs/log/, every file but README.md is named for a day,
-// YYYY-MM-DD.md, and each entry in it, a heading `## `, opens the first line
-// after it that is not blank with `*` and the file's day, then a period or a
-// comma. README.md holds the heading `## Index`, and under it nothing but a
-// paragraph a day of one line, `**YYYY-MM-DD.**` and its links, each
-// `[Title](YYYY-MM-DD.md#anchor)` and the next after `; `, the days newest
-// first, each once and a blank line apart: every entry of a day's file is
-// linked on its day's line once, by its heading's text and its anchor, and
-// every link names an entry of its line's day. An anchor is GitHub's: the
-// heading's text as Markdown reads it, its markup, a link's URL and closing
-// `#`s gone, in lower case, every character dropped but a letter, a combining
-// mark, a digit, `_`, `-` and a space, and each space a hyphen; a heading
-// whose anchor an earlier heading of the file took gets it with the first of
-// `-1`, `-2` and on that no heading took. A backticked docs/log.md or
-// docs/log/README.md names the log in either form. Each that does not hold is
-// a line on standard error naming the file and, where there is one, the line,
-// and the program ends with status 1.
+// 262,144 bytes. A backticked docs/log.md or docs/log/README.md names the log
+// in either form.
+//
+// Under docs/log/, every file but README.md is named for a day, YYYY-MM-DD.md.
+// Each entry in it, a heading `## `, opens the first line after it that is not
+// blank with `*` and the file's day, then a period or a comma. The README.md
+// there holds the heading `## Index`, and under it nothing but a paragraph a
+// day of one line, `**YYYY-MM-DD.**` and its links. Each link is
+// `[Title](YYYY-MM-DD.md#anchor)`, and the next comes after `; `. The days
+// stand newest first, each once and a blank line apart. Every entry of a day's
+// file is linked on its day's line once, by its heading's text and its anchor,
+// and every link names an entry of its line's day.
+//
+// An anchor is GitHub's: the heading's text as Markdown reads it, its markup,
+// a link's URL and closing `#`s gone, in lower case. Every character is
+// dropped but a letter, a combining mark, a digit, `_`, `-` and a space, and
+// each space is a hyphen. A heading whose anchor an earlier heading of the
+// file took gets it with the first of `-1`, `-2` and on that no heading took.
 //
 // Every backticked path in a tracked document that begins with a directory
 // holding a tracked file, or with examples/, deploy/, erl/ or test/, names a
-// tracked file or a directory that holds one, or a line on standard error
-// names the file, the line and the path, once, and the program ends with
-// status 1. A backticked path is the text of a code span of a paragraph, a
-// table or a heading block, within emphasis, strong emphasis or a link's text
-// too, and its line is its block's. A path with a wildcard or a metavariable,
-// `*` or `<name>`, one holding a space, which is a command line, one that ends
-// in "/", and one under docs/man/ or docs/modules/, which a library's archive
-// alone holds, are passed over; the plan, the findings, the log, the
-// template's own template/log.md, which a copy removes, and the proposals are
-// left out. Of CHANGES.md, the lines above its first release section, a
-// heading `## version, date`, or `## version, unreleased` before the release
-// dates it, are held, and the first section's only while its version is not
-// the tracked VERSION's, trimmed, a `-dev` kept; every other section is left
-// out. Where git does not track VERSION, the first section is held. Every
-// paragraph past 150 words, which no reader takes in whole, its words those
-// of its text, a link's URL aside, is listed on standard error for its writer
-// to split at its turn, and the program ends with status 1; the log and the
-// proposals are left out. A paragraph of a list item is a paragraph of its
-// own; a heading block, a table, an HTML block and a code block are none.
+// tracked file or a directory that holds one. The line for one that does not
+// names the path too, and comes once. A backticked path is the text of a code
+// span of a paragraph, a table or a heading block, within emphasis, strong
+// emphasis or a link's text too, and its line is its block's. A path with a
+// wildcard or a metavariable, `*` or `<name>`, and one that ends in "/" are
+// passed over. So are one holding a space, which is a command line, and one
+// under docs/man/ or docs/modules/, which a library's archive alone holds. The
+// plan, the findings, the log, the template's own template/log.md, which a
+// copy removes, and the proposals are left out.
 //
-// Every sentence of a first reader's page past 45 words is listed on
-// standard error for its writer to cut at its joint, and the program ends
-// with status 1. A first reader's pages are README.md, the tracked documents
-// under examples/ and deploy/, and, in a library, the doc blocks of the
-// modules under src/, which `make doc` makes its pages from, as Ernest reads
-// them from each module's compiled form under build/ (report §2.2, Appendix
-// E.28); one that cannot be read ends the program as such a tracked file
-// does. A library is a repository where git tracks no file under bin/, since
-// an application's launcher stands there. A sentence ends at a `.`, `?` or
-// `!` outside a code span, after any closing quote, parenthesis or bracket,
-// where whitespace or the paragraph's end follows. A colon, a semicolon and a
-// dash end none, and nor does a stop inside a word, a version's or a file
-// name's. Its words are counted as its paragraph's, and a doc block's last
-// line is left out where it is `since` and a version.
+// A release section of CHANGES.md begins at a heading `## version, date`, or
+// `## version, unreleased` before the release dates it. The paths above the
+// first section are held. The first section's are held only while its version
+// is not the tracked VERSION's, trimmed, a `-dev` kept, or where git does not
+// track VERSION. Every other section is left out.
+//
+// Every paragraph past 150 words, which no reader takes in whole, is listed
+// for its writer to split at its turn. Its words are those of its text, a
+// link's URL aside. A paragraph of a list item is a paragraph of its own; a
+// heading block, a table, an HTML block and a code block are none. The log and
+// the proposals are left out.
+//
+// Every sentence of a first reader's page past 45 words is listed for its
+// writer to cut at its joint. A first reader's pages are README.md, the
+// tracked documents under examples/ and deploy/, and, in a library, the doc
+// blocks of the modules under src/, which `make doc` makes its pages from.
+// Ernest reads those from each module's compiled form under build/ (report
+// §2.2, Appendix E.28), and one that cannot be read ends the program as such a
+// tracked file does. A launcher is a tracked file bin/x beside a tracked
+// src/x.ern, and a library is a repository that has none.
+//
+// A sentence ends at a `.`, `?` or `!` outside a code span, after any closing
+// quote, parenthesis or bracket, where whitespace or the paragraph's end
+// follows. A colon, a semicolon and a dash end none, and nor does a stop
+// inside a word, a version's or a file name's. Its words are counted as its
+// paragraph's, and a doc block's last line is left out where it is `since` and
+// a version.
 //
 // A command in a code block, an Ernest block aside, gives its description
-// after `#`, so that the block pastes as shell: a line that begins with make,
-// or with ern or a launcher under bin/, `./` before it or not, and a word,
-// after any sudo, env and words VAR=value, holds no two spaces and no tab
-// within the command, its text before its first `#` after a space or a tab,
-// or the whole line where it has none, and a line indented under it, or under
-// another such line, begins with `#`; the spaces and tabs before that `#` are
-// let through. A command that ends in `\` runs on to the next line
-// of its block. Each line that does not is a line on standard error naming
-// the file and the line, and the program ends with status 1; the log and the
-// proposals are left out.
+// after `#`, so that the block pastes as shell. The log and the proposals are
+// left out.
 //
-// An Ernest block of the README is quoted from the program and never written
-// for the page. Each part of an Ernest block of README.md, a run of the
-// block's lines with no blank one, stands as consecutive lines in one
-// tracked module under src/, test/ or examples/, as the module is written,
-// once its comment lines, each that begins with `//`, its indentation aside,
-// are taken out, or as its doc lines, each without its `///` or `//!` and one
-// space after it; lines are compared whole, indentation and all. Each part
-// that does not is a line on standard error naming the file and the line the
-// part begins on, and the program ends with status 1. Where the README is not
-// tracked, nothing is held.
+//   - A command is a line that begins with make, or with ern or a program
+//     under bin/ and a word after it. The program is written `bin/x` or
+//     `./bin/x`, and any sudo, env and words VAR=value before the command are
+//     read past.
+//   - It ends before its first `#` after a space or a tab, or at the line's
+//     end where it has none. No two spaces and no tab stand within it, those
+//     before that `#` aside.
+//   - A command that ends in `\` runs on to the next line of its block.
+//   - A line indented under a command, or under another such line, begins with
+//     `#`.
 //
-// The design's sections are held both ways, as CLAUDE.md's *The work* asks. A
-// section is a heading of docs/design.md, `## n. Title`; a citation is a `§n`
-// in a comment of a tracked module under src/, test/ or examples/ that
-// follows the word design on its line or the next, `design §9`, the word
-// lowercase or capitalized, its punctuation and a trailing 's aside, or
-// follows a citation and its comma, or the word and, on its line or the next,
-// `design §11, §12 and §13`, and `§n.m` cites section n. A comment is a line
-// that begins with `//`, its indentation aside. Every citation names a
-// section, and every section is cited by a test's comment, the `//` lines
-// directly above a top-level `let` of a `Test.Case`, exported or not, the
-// `Test.Case` on the let's line or, where the let ends in `=`, on the next, a
-// doc line, `///` or `//!`, not among them; a line on standard error names
-// each that does not, and the program ends with status 1. Where no design is
-// tracked, nothing is held.
+// An Ernest block of README.md is quoted from the program and never written
+// for the page. Each part of one, a run of its lines with no blank one, stands
+// as consecutive lines in one tracked module under src/, test/ or examples/.
+// It stands there as the module is written, once the module's comments are
+// taken out, or as its doc lines, each without its `///` or `//!` and one
+// space after it. Lines are compared whole, indentation and all, and a part's
+// line is the one it begins on. Where the README is not tracked, nothing is
+// held.
 //
-// The project's history stays out of the code and of what a user reads, read
-// by the project's own forms, a bare word let through, each form through the
-// punctuation around its words, a link's text and its URL too. A comment, a
-// line of a tracked module under src/, test/, examples/ or tools/ that begins
-// with `//`, names no milestone of the plan by the word, lowercase or
-// capitalized and singular or plural, or by MVP, and a word after it, no
-// comma, colon, semicolon or period between, that begins with a digit, MVP's
-// number written with the space or without; no finding by its name after the
-// word finding, one capital or two, a dash or none, and a number; neither the
-// plan's file nor the findings', at the top or under a directory; and no date
-// of this century, four digits, two and two joined by dashes. A log entry's
-// title, `the log's *Title*`, is cut out first, and a comment after code or a
-// block comment is not read. A line of the README, of CHANGES.md or of a
-// module under src/, a comment aside, names no milestone with its number. A
-// line of CHANGES.md from its first `## ` heading on, each such heading aside,
-// holds no date; names no log entry, by `; *Title*`, by `the log's *Title*`,
-// any case of the, or by a file of the log, log.md or a file under a directory
-// log/, at the top or under a directory; and names no finding by its name,
-// neither the plan's file nor the findings', and no reader of a review by its
-// kind, a cold, code, document, documents, independent or security reader.
-// Each kind a line names is a line on standard error naming the file and the
-// line, once, and the program ends with status 1.
+// The design's sections are held both ways, as CLAUDE.md's *The work* asks:
+// every citation names a section, and a test's comment cites every section.
+// Where no design is tracked, nothing is held.
+//
+//   - A section is a heading of docs/design.md, `## n. Title`.
+//   - A citation is a `§n` in a comment of a tracked module under src/, test/
+//     or examples/, and `§n.m` cites section n. It follows the word design,
+//     `design §9`, the word lowercase or capitalized, its punctuation and a
+//     trailing 's aside. Or it follows a citation and its comma, or a citation
+//     and the word and, `design §11, §12 and §13`. What it follows stands on
+//     its line or the one before.
+//   - A test's comment is the comments directly above a top-level `let` of a
+//     `Test.Case`, exported or not, a doc line not among them. The `Test.Case`
+//     stands on the let's line or, where the let ends in `=`, on the next.
+//
+// The project's history stays out of the code and of what a user reads. It is
+// read by the project's own forms, a bare word let through, each form through
+// the punctuation around its words, a link's text and its URL too:
+//
+//   - a milestone of the plan, by the word, lowercase or capitalized and
+//     singular or plural, or by MVP, and a word after it that begins with a
+//     digit, no comma, colon, semicolon or period between; MVP's number is
+//     written with the space or without;
+//   - a finding, by the word, written as a milestone's is, and its name after
+//     it, one capital or two, a dash or none, and a number;
+//   - the plan's file or the findings', at the top or under a directory;
+//   - a date of this century, four digits, two and two joined by dashes;
+//   - a log entry, by `; *Title*`, by `the log's *Title*`, any case of the, or
+//     by a file of the log, log.md or a file under a directory log/, at the
+//     top or under a directory;
+//   - a reader of a review by its kind, a cold, code, document, documents,
+//     independent or security reader.
+//
+// A comment of a tracked module under src/, test/, examples/ or tools/ names
+// none of the first four, a log entry's title, `the log's *Title*`, cut out
+// first. A line of README.md, of CHANGES.md or of a module under src/, a
+// comment aside, names no milestone. A comment after code and a block comment
+// are no comment here, and are read as their line's code is. A line of
+// CHANGES.md from its first `## ` heading on, each such heading aside, names
+// none of the last five. Each kind a line names is said once.
 //
 //     make test    runs it, as ern run tools/build/docs.erc
 //
@@ -630,10 +644,13 @@ fn compiledOf(name : String) : Option(String) = {
 fn isFirstReadersPage(file : String) : Bool =
     file == readme || String.startsWith(file, "examples/") || String.startsWith(file, "deploy/")
 
-// Whether the repository is a library: git tracks no file under bin/, where
-// an application's launcher stands.
+// Whether the repository is a library: git tracks no launcher, a file bin/x
+// beside src/x.ern; another program under bin/ makes it no application.
 fn isLibrary(names : List(String)) : Bool =
-    !List.any(names, fn(name) = String.startsWith(name, "bin/"))
+    !List.any(names, fn(name) = match String.stripPrefix(name, "bin/") {
+        Some(program) -> List.contains(names, "src/\{program}.ern")
+      | None -> false
+    })
 
 // The sentences of the blocks' paragraphs past their measure, each at its
 // paragraph's line, since a paragraph's inlines tell no line of their own.
@@ -804,7 +821,7 @@ fn indentation(line : String) : Int =
 fn isErnest(block : CodeBlock) : Bool =
     block.language == "ernest"
 
-// A command: make and its words, or ern or a launcher under bin/ and a word
+// A command: make and its words, or ern or a program under bin/ and a word
 // at least, after any sudo, env and words VAR=value.
 fn isCommand(trimmed : String) : Bool = {
     let #(_, words) =
@@ -1235,13 +1252,15 @@ fn beginsWithDigit(word : String) : Bool =
 
 // What the log's checks find, as lines for standard error: a file of the
 // log past the ceiling, both forms tracked, and what the files under
-// docs/log/ break of the split.
+// docs/log/ break of the split. docs/log.md is read as text only so that one
+// that is none ends the program, as the index and a day's file do.
 fn findLog(names : List(String)) : List(String) = {
     let logs = List.map(List.filter(names, isLog), fn(file) = #(file, readBytes(file)));
     let texts =
         List.filterMap(logs,
                        fn(#(file, bytes)) =
-                           if file == logIndex || Option.isSome(dayOf(file)) then
+                           if List.contains([logFile, logIndex], file)
+                               || Option.isSome(dayOf(file)) then
                                Some(#(file, textOf(file, bytes)))
                            else
                                None);
@@ -1722,14 +1741,14 @@ let namesTheCompiled = Test.Case(name = "names a module's compiled form", run = 
 })
 
 // A first reader's pages are README.md and the documents under examples/
-// and deploy/; a library is a repository where git tracks nothing under
-// bin/.
+// and deploy/; a library is a repository where git tracks no bin/x beside
+// a src/x.ern, another program under bin/ or not.
 let readsFirstReadersPages = Test.Case(name = "reads a first reader's pages", run = fn() = {
     let files =
         ["README.md", "docs/design.md", "examples/README.md", "deploy/x.md", "src/README.md"];
     Test.equal(#(List.filter(files, isFirstReadersPage),
-                 isLibrary(["bin/name", "src/a.ern"]),
-                 isLibrary(["src/a.ern", "binary/x"])),
+                 isLibrary(["bin/helper", "bin/name", "src/name.ern"]),
+                 isLibrary(["bin/helper", "src/a.ern"])),
                #(["README.md", "examples/README.md", "deploy/x.md"], false, true))
 })
 
@@ -2173,9 +2192,9 @@ let findsNotes = Test.Case(name = "finds what a release's note leaves out", run 
 // A command in a code block gives its description after "#", and a line
 // indented under it begins with "#"; a "VAR=value", a sudo or an env before
 // the command and a "./" before bin/ are read past, a tab counts as two
-// spaces, a "\" runs the command on to the next line, and a
-// launcher with no word, a line outside a code block and an Ernest block are
-// not read as commands.
+// spaces, a "\" runs the command on to the next line, and a program under bin/
+// with no word, a line outside a code block and an Ernest block are not read
+// as commands.
 let findsCommands = Test.Case(name = "finds a command's description not after #", run = fn() = {
     let text =
         "```\n"
@@ -2618,8 +2637,8 @@ fn inTemporary(run : (Path) -> Test.Result) : Test.Result = {
 // The first bytes shown of a passage of the word word.
 let shownWords : String = String.repeat("word ", 12)
 
-// A library with its log whole, holding a break of each rule but the split
-// log's, beside what each rule lets through.
+// A library with its log whole and a program under bin/, holding a break of
+// each rule but the split log's, beside what each rule lets through.
 let brokenLibrary : List(#(String, String)) =
     [#("README.md",
        "# Name\n\n"
@@ -2648,6 +2667,7 @@ let brokenLibrary : List(#(String, String)) =
            <> "// design §6, 2026-01-02\n"
            <> "```\n"),
      #("VERSION", "0.1.0\n"),
+     #("bin/helper", "#!/bin/sh\n"),
      #("CHANGES.md",
        "# Changes\n\n"
            <> "`docs/g.md`, 2026-01-02\n\n"
@@ -2743,7 +2763,7 @@ let findsEachBreak =
 let brokenSplit : List(#(String, String)) =
     [#("bin/name", "#!/bin/sh\n"),
      #("CHANGES.md", "# Changes\n\n## 0.1.0, 2026-01-01\n\n`docs/gone.md`\n"),
-     #("src/m.ern", "//! \{words45} more.\n\n// design §9\n"),
+     #("src/name.ern", "//! \{words45} more.\n\n// design §9\n"),
      #("docs/log.md", "# Log\n"),
      #("docs/log/README.md",
        "# Log\n\n"
@@ -2788,7 +2808,8 @@ let findsTheSplitsBreaks =
 // checkout too, as git's own test variable has it. A paragraph past its
 // measure, or a sentence, is status 1 with nothing else wrong, and so is what
 // ends the program: a repository git does not find, in git's words, one that
-// tracks nothing, a lone carriage return and a tracked file removed.
+// tracks nothing, a lone carriage return, in docs/log.md too, and a tracked
+// file removed.
 let endsWithItsStatus =
     Test.Case(name = "ends with the status of what it finds",
               run = fn() = inTemporary(fn(directory) = {
@@ -2804,6 +2825,8 @@ let endsWithItsStatus =
                   let sentence = ofReadme("\{words45} more.\n");
                   let returned = ofReadme("a\rb\n");
                   let paragraph = ofReadme(String.repeat("\{words45}. ", 4));
+                  trackIn(directory, [#("README.md", "# Name\n"), #("docs/log.md", "a\rb\n")]);
+                  let logged = checkedIn(directory, []);
                   prepared(directory, "rm", ["README.md"]);
                   Test.equal([lost,
                               untracked,
@@ -2812,6 +2835,7 @@ let endsWithItsStatus =
                               sentence,
                               returned,
                               paragraph,
+                              logged,
                               checkedIn(directory, [])],
                              [#(1,
                                 ["docs: git ls-files failed",
@@ -2824,5 +2848,8 @@ let endsWithItsStatus =
                                 ["docs: README.md: a line ends in a carriage return alone; "
                                      <> "end it with a line feed"]),
                               #(1, [paragraphNotice, "README.md:1: 180 words  \{shownWords}"]),
+                              #(1,
+                                ["docs: docs/log.md: a line ends in a carriage return alone; "
+                                     <> "end it with a line feed"]),
                               #(1, ["docs: cannot read README.md: no such file or directory"])])
               }))

@@ -613,8 +613,8 @@ prefixed = test -z "$(PREFIX_GIVEN)" || \
 # Where .git stands, git asked for the files it tracks, which DOCS and
 # SOURCES read, and make $(1) refused where git does not answer, before
 # anything is tested, staged or written, the shell's or git's words standing
-# above its line. Refused too are a symbolic link git tracks, which make
-# release and make install would follow out of the checkout, and a file they
+# above its line. Refused too are a symbolic link git tracks, which could
+# lead make release and make install out of the checkout, and a file they
 # take whose name holds a character that the shell may read as its own, since
 # make writes each name into the recipe as it stands.
 listed = test ! -e .git || { \
@@ -623,7 +623,7 @@ listed = test ! -e .git || { \
 	    exit 1; }; \
 	links=$$($(GIT) ls-files -s | grep '^120000 ' | cut -f2-); \
 	test -z "$$links" || \
-	    { echo "git tracks these symbolic links, which an archive would follow out of the checkout;" \
+	    { echo "git tracks these symbolic links, which could lead make $(1) out of the checkout;" \
 	        "track the files themselves:"; \
 	    printf '%s\n' "$$links"; exit 1; }; \
 	names=$$($(GIT) ls-files src examples deploy assets | LC_ALL=C grep '[^A-Za-z0-9._/+@=,-]'); \
@@ -641,9 +641,10 @@ listed = test ! -e .git || { \
 # there is no lib/NAME, a launcher or a share/doc/NAME of another program's.
 # Into one that holds build/NAME.erc and no package.conf, it copies
 # package.conf before anything there is removed. It removes the launcher
-# first, then share/doc/NAME, and package.conf last, and copies package.conf
-# first, so that lib/NAME is an installation at every step and an install cut
-# short leaves one the next install replaces. What it wrote it makes readable,
+# first, then what lib/NAME holds but package.conf, then share/doc/NAME, and
+# package.conf last, and copies package.conf first, so that lib/NAME is an
+# installation at every step and an install cut short leaves one the next
+# install replaces. What it wrote it makes readable,
 # whatever mask it runs under. The installation is a package, as the archive
 # is, which the launcher names its root package. It depends on
 # all: under the ern that built the modules, ern build compiles nothing again,
@@ -653,38 +654,36 @@ listed = test ! -e .git || { \
 # A library's install builds it too, then enters it into the installation of
 # the ern that runs, by ern install (report §11.9). It refuses a PREFIX given
 # first, then what listed refuses, and then another application's priv/ and
-# ERL_PRIV as make release does. From a checkout it gives ern install a tree
-# staged in stage/NAME-VERSION/ as make release stages one: package.conf,
-# VERSION, the sources of SOURCES and the program's Erlang, with LICENSE and
-# THIRD_PARTY_LICENSES where each exists, which ern install copies with the
-# package (report §11.9). The tree is made readable, since ern install refuses
-# a file that not every user may read, emptied first and removed however the
-# step ends, with stage/ where nothing else stands in it.
-# From an unpacked archive it gives the archive's own directory, which holds
-# those at its top.
+# ERL_PRIV as make release does. From a checkout and from an unpacked archive
+# it gives ern install a tree staged in stage/NAME-VERSION/ as make release
+# stages one: package.conf, VERSION, the sources of SOURCES, or an archive's
+# whole src/, and the program's Erlang, with LICENSE and THIRD_PARTY_LICENSES
+# where each exists, which ern install copies with the package (report §11.9).
+# The tree is made readable, since of a file that not every user may read ern
+# install refuses one under src/ and leaves out one at the top, a license too,
+# without a word. It is emptied first and removed however the step ends, with
+# stage/ where nothing else stands in it.
 install: $(if $(PREFIX_GIVEN),,all)
 ifeq ($(LIBRARY),yes)
 	@$(prefixed)
 	@$(call listed,install)
 	@$(privs)
 	@$(carried)
-	@if test -e .git; then \
-	    trap 'rm -rf stage/$(NAME)-$(VERSION); rmdir stage 2>/dev/null' EXIT; \
-	    trap 'exit 1' HUP INT TERM; \
-	    rm -rf stage/$(NAME)-$(VERSION) && mkdir -p stage/$(NAME)-$(VERSION) && \
-	    find $(SOURCES) VERSION package.conf $(wildcard LICENSE THIRD_PARTY_LICENSES) \
-	        $(call copy,.,stage/$(NAME)-$(VERSION)) && \
-	    $(call erlang,stage/$(NAME)-$(VERSION)) && \
-	    $(readable) stage/$(NAME)-$(VERSION) && \
-	    echo "$(ERN) install stage/$(NAME)-$(VERSION)" && \
-	    $(ERN) install stage/$(NAME)-$(VERSION); \
-	else \
-	    echo "$(ERN) install ." && $(ERN) install .; \
-	fi
+	@trap 'rm -rf stage/$(NAME)-$(VERSION); rmdir stage 2>/dev/null' EXIT; \
+	trap 'exit 1' HUP INT TERM; \
+	rm -rf stage/$(NAME)-$(VERSION) && mkdir -p stage/$(NAME)-$(VERSION) && \
+	find $(or $(SOURCES),src) VERSION package.conf $(wildcard LICENSE THIRD_PARTY_LICENSES) \
+	    $(call copy,.,stage/$(NAME)-$(VERSION)) && \
+	$(call erlang,stage/$(NAME)-$(VERSION)) && \
+	$(readable) stage/$(NAME)-$(VERSION) && \
+	echo "$(ERN) install stage/$(NAME)-$(VERSION)" && \
+	$(ERN) install stage/$(NAME)-$(VERSION)
 else
 	@$(call listed,install)
 	@test -f build/$(NAME).erc || \
 	    { echo "build/$(NAME).erc is not there: make builds it from src/$(NAME).ern"; exit 1; }
+	@$(privs)
+	@$(carried)
 	@if test -e $(TREE) || test -L $(TREE); then \
 	    $(installation) || \
 	        { echo "$(TREE) is there already and holds no installation of $(NAME)"; exit 1; }; \
@@ -694,8 +693,6 @@ else
 	            { echo "$$path is there already and is not this program's"; exit 1; }; \
 	    done; \
 	fi
-	@$(privs)
-	@$(carried)
 	@$(adopted)
 	rm -f $(PREFIX)/bin/$(NAME)
 	@$(emptied)
@@ -715,10 +712,10 @@ endif
 # share/doc/NAME, once lib/NAME is found an installation, empty or holding
 # package.conf or build/NAME.erc, and nothing of a lib/NAME that is not one.
 # Into one that holds build/NAME.erc and no package.conf, package.conf is
-# copied first, as make install copies it. The launcher goes first, then
-# share/doc/NAME, and package.conf last. Then share/doc, share,
-# lib and bin under PREFIX go, deepest first, each where it is empty,
-# whoever made it; PREFIX itself stays.
+# copied first, as make install copies it. They go in make install's order,
+# package.conf last. Then share/doc, share, lib and bin under PREFIX go,
+# deepest first, each where it is empty, whoever made it; PREFIX itself
+# stays.
 #
 # A library's uninstall refuses a PREFIX given, and then takes the package out
 # of the installation of the ern that runs, by ern uninstall NAME.
