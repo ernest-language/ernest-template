@@ -1154,3 +1154,15 @@ ernest-http departed from two of the README's sentences when it took v0.16.3 and
 A copy that reworded either sentence may keep its own words.
 
 `docs/full_review.md`'s fresh clone said `--recursive` where there is an `erl/` too, and was left out of v0.16.6. It now names a submodule under `erl/`, as the README does.
+
+## The review pages after Ernest's full review, 2026-12-27
+
+The template's issue #68, from Ernest's session, lists the rules by which Ernest's full review of 2026-12-25 ran and which the template's review pages lacked. Seven are taken, in the template's words, each read by Ernest's session first.
+
+**The security reader at a release.** S ran only in a full review, so a release could change how a program reads its input with no security reading. Ernest's S at 0.16.1, a patch, found three exposures that no other reader found. One stood in a function the patch had not changed, beside a leak it had just mended. So S now runs at each release and patch over what changed of the code that outside input reaches, and where a change mends such code, over the other paths to the same thing. What changed is counted from the same base as C's.
+
+**How a full review runs.** The session searches the log for what an entry left to the review. An area too large for one reader is read in parts, as ernest-libsodium's review did with its code. The findings that agents fix are grouped by the area of the code, a group to a build, and an agent hands back a line that needs a decision its brief does not hold. A finding may end as a known issue, which `CLAUDE.md` now says too.
+
+**A machine is mended before the push.** The push of a held fix says what was open, and a machine that still runs the last release is open to it. The issue named a runbook's or a server's configuration alone. The rule names any machine the user runs the program on. A server that installs the published archive by its URL is first built from the local tag.
+
+**Not taken.** A cold reader of `docs/design.md`: the evidence was of readings before a build, Ernest's full review had none, and an agent that builds from a section now hands back what the section leaves open. An area that a release's reader read whole, read again only where it changed: the full review is where everything is read, and the rule saves little for a program. A reader's list of what an earlier milestone's reason left: C's brief asks for code that no section states and code that could be shorter and clearer. A reader of costs, which suits a toolchain, and which a copy may add. The mended cleanup of a named pipe, which no copy uses. The issue's lesson on a light check does not hold here, since `make test` is the whole suite (`docs/build.md`).
