@@ -1174,3 +1174,9 @@ The template's issue #69, from ernest-libsodium, with ernest-httpd's cases in it
 Each reader now reads from the commit that the last reader of its kind read. The issue's wording, the tag of the last release whose C or S read, was not taken. A patch's C reads only parts, so its tag would have left the rest of the patch unread. And a tag stands after the review's own fixes: in ernest-httpd's releases 0.2.0 to 0.6.0 those were 33 to 1,625 lines added after C had read, and no later C had them in its diff. The cost is that the next release's C and S read those fixes once more.
 
 The log entry of a release therefore names the commit, and a reader whose last commit no entry names reads its whole area. Two points came from ernest-libsodium: S reads the code that a change newly lets outside input reach, which stood outside every earlier S's area, and counts as changed what C does, a moved pin under `erl/` among it. K stands as it was, since it reads its whole area at every release but a patch, and the round reads the review's fixes. ernest-libsodium, ernest-httpd and Ernest's session read the wording before it was written, and Ernest's own review page has the same gap.
+
+## The floor rises to 0.17.0, 2026-12-27
+
+Ernest 0.17.0 came out on 2026-12-27, and its session sent the news. `package.conf`'s `ernest` and the defect form's placeholder rise to 0.17.0, since a new minor release is a new floor (*The floor rises to 0.12.0*). The template's `make test` passed under 0.17.0 unchanged, on a fresh clone, and `ern format --check` finds its modules already in 0.17.0's layout. The installed `guide/style.md` gains the whole form of a qualified name, for a value pasted as Ernest printed it, which no module of the template holds. Its other changes cut long sentences.
+
+`docs/known_issues.md`'s line on a table directly under a paragraph's line goes, since it was bound to `ern` 0.16.0 (*Ernest 0.16.1 answers #141 and #145*).
