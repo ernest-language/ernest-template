@@ -26,10 +26,11 @@ In a checkout the program's Erlang applications stand under `erl/`, each built t
 
 Where `ERL_DEPS` names an application, the dependent's module calls `module_info/0` of each module of each application's `ebin`, the modules `lib` lays out in the top `ebin/`, and `test` runs the dependent by `ern run`. So a module that a dependent cannot load through `lib/<name>` fails `test` in the words of the run's fault (§12.3): one missing from the top `ebin/`, or a NIF's module whose library is not laid out in the top `priv/`. The run takes no `--libs-dir`, since the applications under `erl/` would then stand before `lib/<name>` on the load path and load in its place (§11.2). Where one has the name of a package the dependent names, `ern run` refuses the run instead (§11.9). Elsewhere the module is empty, and the dependent is only built.
 
-**The tracked files.** In a checkout, `test`, `release` and `install` ask git which files it tracks. `test` and `release` refuse each case below before they build, and `install` before it stages or writes anything under `PREFIX`:
+**The tracked files.** In a checkout, `test`, `release`, `install` and `format` ask git which files it tracks. `test`, `release` and `format` refuse each case below before they build or write, and `install` before it stages or writes anything under `PREFIX`:
 
-- where git does not answer;
+- where git does not answer, or tracks no file;
 - a symbolic link git tracks, since a recipe that copies it could follow it out of the checkout;
+- a submodule outside `erl/`, whose own links git does not list;
 - a file under `src/`, `examples/`, `deploy/` or `assets/` whose name holds anything but ASCII letters, digits and `/ . _ - + @ = ,`, since `make` writes each name into its recipes.
 
 **The examples.** A program of `examples/` is an `.ern` file at its top. An `.ern` file in a directory under it is a module, built and laid out with the programs and not run, and any other file is data. An `.ern` file that is data stands in a directory whose name begins with a dot, which `ern` passes over.

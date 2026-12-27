@@ -320,7 +320,10 @@ doc: all
 	$(ERN) doc --doc-root build/doc src
 	$(ERN) doc --man --doc-root build/man src
 
+# The modules laid out in place, in a checkout once listed has passed, since
+# ern format writes a module through a link.
 format:
+	@$(call listed,format)
 	$(strip $(ERN) format src $(wildcard tools test) $(if $(EXAMPLES),examples))
 
 # What find selects under the directory $(1) copied into the directory $(2)
@@ -611,22 +614,35 @@ prefixed = test -z "$(PREFIX_GIVEN)" || \
 	    "of the ern that runs: PREFIX is not taken"; exit 1; }
 
 # Where .git stands, git asked for the files it tracks, which DOCS and
-# SOURCES read, and make $(1) refused where git does not answer, before
-# anything is tested, staged or written, the shell's or git's words standing
-# above its line. Refused too are a symbolic link git tracks, which could
-# lead make release and make install out of the checkout, and a file they
-# take whose name holds a character that the shell may read as its own, since
-# make writes each name into the recipe as it stands.
+# SOURCES read, and make $(1) refused where git does not answer or tracks
+# none, before anything is tested, staged, laid out or written, the shell's or
+# git's words standing above its line. Refused too are what could lead make
+# $(1) out of the checkout, a symbolic link git tracks and a submodule outside
+# erl/, whose own links git does not list here, and a file make release or
+# make install takes whose name holds a character that the shell may read as
+# its own, since make writes each name into the recipe as it stands. sed ends
+# each pipe, so that a PATH without it is refused and not read as no finding.
 listed = test ! -e .git || { \
-	$(GIT) ls-files >/dev/null || \
+	tracked=$$($(GIT) ls-files -s) || \
 	    { echo "make $(1) in a checkout asks git which files it tracks, and git did not answer"; \
 	    exit 1; }; \
-	links=$$($(GIT) ls-files -s | grep '^120000 ' | cut -f2-); \
+	test -n "$$tracked" || \
+	    { echo "git tracks no file here; git add the repository's files first"; exit 1; }; \
+	links=$$(printf '%s\n' "$$tracked" | \
+	    sed -n 's|^120000 [0-9a-f]* [0-3][[:space:]]||p') || exit 1; \
 	test -z "$$links" || \
 	    { echo "git tracks these symbolic links, which could lead make $(1) out of the checkout;" \
 	        "track the files themselves:"; \
 	    printf '%s\n' "$$links"; exit 1; }; \
-	names=$$($(GIT) ls-files src examples deploy assets | LC_ALL=C grep '[^A-Za-z0-9._/+@=,-]'); \
+	modules=$$(printf '%s\n' "$$tracked" | \
+	    sed -n -e '\|^160000 [0-9a-f]* [0-3][[:space:]]erl/|d' \
+	        -e 's|^160000 [0-9a-f]* [0-3][[:space:]]||p') || exit 1; \
+	test -z "$$modules" || \
+	    { echo "git tracks these submodules outside erl/, whose links could lead make $(1) out of" \
+	        "the checkout; a submodule stands under erl/:"; \
+	    printf '%s\n' "$$modules"; exit 1; }; \
+	names=$$($(GIT) ls-files src examples deploy assets | \
+	    LC_ALL=C sed -n '\|[^A-Za-z0-9._/+@=,-]|p') || exit 1; \
 	test -z "$$names" || \
 	    { echo "a file under src/, examples/, deploy/ or assets/ is named with ASCII letters, digits" \
 	        "and . _ - + @ = , alone; rename these:"; \

@@ -1205,9 +1205,9 @@ The answer in *VERSION between releases* was that `VERSION` still named the last
 
 The full review of commit `760436e` found three ways that `make release` could be used against whoever takes an archive, or whoever makes one. Each was reproduced before it was fixed.
 
-**A symbolic link** that git tracks was followed. One link under `examples/` put a file or a whole directory from outside the checkout into the archive, and `make release` said nothing. `test`, `release` and `install` now refuse every link git tracks. Refusing only a link that leads out of the checkout was not taken: no copy tracks a link, and `ern unpack` holds no member that is one, so the narrow promise costs nothing.
+**A symbolic link** that git tracks was followed. One link under `examples/` put a file or a whole directory from outside the checkout into the archive, and `make release` said nothing. `test`, `release` and `install` now refuse every link git tracks. Refusing only a link that leads out of the checkout was not taken: no copy tracks a link, and `ern unpack` holds no member that is one, so the narrow promise costs nothing. A submodule is refused too, but under `erl/`: its files go into the archive under `examples/`, `deploy/` or `assets/`, and git lists none of its links here. Ernest's 0.17.1 has the same refusals, and its session named the case.
 
-**The owner** of each member was whoever ran `make release`, with the group's right to write where that user's mask gave it. Where root unpacks an archive with `tar`, the files belong to that number, so another machine's user 1000 could change the program. Each member is now root's by number, readable by all and writable by its owner alone. `ern unpack` and `make install` set owners of their own and were not open.
+**The owner** of each member was whoever ran `make release`, with the group's right to write where that user's mask gave it. Where root unpacks an archive with `tar`, the files go to the machine's user of the name the archive holds, or where there is none to its number, 1000, so another user could change the program. Each member is now root's by number, readable by all and writable by its owner alone. `ern unpack` and `make install` set owners of their own and were not open.
 
 **A file's name** reached the shell as make wrote it into a recipe, so that a tracked file with a `;` in its name ran as a command at `make release` and `make install`. `test`, `release` and `install` now refuse a name under `src/`, `examples/`, `deploy/` or `assets/` that holds anything but ASCII letters, digits and `/ . _ - + @ = ,`. A name with a space, which the review found dropped from the archive without a word, is refused by the same line. Quoting the names was not taken, since make splits its lists at spaces before any quote is read.
 
@@ -1266,3 +1266,9 @@ Ernest's session answered the ten lines the same day. Eight are planned: #147 to
 Two are dropped, and their lines go, since both verdicts hold. Of 1,716 tests that write a name in the case, 19 repeat the binding, so the string of #153 is a sentence that the binding cannot hold. A job that builds a program's own Erlang, #154, would choose the compiler's options and paths, which is the work of the host's tools.
 
 A directory whose name begins with a dot is passed over by `ern build` and `ern format`, so an `.ern` file that is data has a place under `examples/` today. `docs/build.md` says so.
+
+## Ernest 0.17.1, 2026-12-27
+
+Ernest 0.17.1 answers the owner of its own archive's files, which this review found, and refuses links, submodules and unsafe names as the Makefile does. The floor stays 0.17.0, since an `ern` of 0.17.0 builds every copy the same. The template's checks pass under both.
+
+Its session named three more cases, each tried here. A checkout whose git index is gone lists no file, and `install` went on; it is refused. A check that ends in `grep` reads a missing `grep` as nothing found; each now ends in `sed`, whose failure stops the target. `make format` wrote a module through a link git tracks, outside the checkout; it is refused as the others are.
