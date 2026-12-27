@@ -32,7 +32,7 @@ A file is in the template only where it has content on the first day. `README.md
 
 An Ernest block of the README is quoted and never written for the page: each of its parts, cut at its blank lines, stands in a tracked module once the module's comment lines are taken out, which `tools/docs.ern` holds. Under its title stands the epigraph, *The Importance of Being Ernest*, the line every application begun from the template keeps. The template's own README names the template in a line under the epigraph, since its top is the form a copy fills, and a copy removes that line.
 
-`docs/README.md` says what each document is. `SECURITY.md` says where a security hole goes, and GitHub shows it in the repository's *Security* tab; the setting that takes such a report is not copied with the template, so a copy turns it on.
+`docs/README.md` says what each document is. `SECURITY.md` says where a security hole goes, and GitHub shows it in the repository's *Security* tab; the setting that takes such a report is not copied with the template, so a copy turns it on. The README's *The documents* says it too, with the repository's address, for whoever has the archive alone. A copy changes the address.
 
 `.github/ISSUE_TEMPLATE/` holds a defect's issue form and a `config.yml`. The `config.yml` turns blank issues off and sends a security hole to private reporting. A copy changes the repository's address in it. The template's own `rule.yml` is the form a rule comes by, from a copy or from Ernest's session, and a copy removes it.
 

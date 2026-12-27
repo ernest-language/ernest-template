@@ -1272,3 +1272,9 @@ A directory whose name begins with a dot is passed over by `ern build` and `ern 
 Ernest 0.17.1 answers the owner of its own archive's files, which this review found, and refuses links, submodules and unsafe names as the Makefile does. The floor stays 0.17.0, since an `ern` of 0.17.0 builds every copy the same. The template's checks pass under both.
 
 Its session named three more cases, each tried here. A checkout whose git index is gone lists no file, and `install` went on; it is refused. A check that ends in `grep` reads a missing `grep` as nothing found; each now ends in `sed`, whose failure stops the target. `make format` wrote a module through a link git tracks, outside the checkout; it is refused as the others are.
+
+## The README says where a security hole goes, 2026-12-28
+
+The archive carries the README and not `SECURITY.md`, so whoever had the archive or the installation alone was not told where a security hole is reported. ernest-http's full review found it (the template's issue #70). The README's *The documents* now says it, with the repository's address, which a copy changes at the step that turns private reporting on. The template is tagged `v0.17.1`.
+
+`SECURITY.md` in the archive was set aside. It names the repository's *Security* tab without an address, and with one it would say what the README says in one sentence.

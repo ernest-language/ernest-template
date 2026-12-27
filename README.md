@@ -55,6 +55,8 @@ Everything the program loads beyond the standard library and Ernest's own librar
 
 The tests live in the modules they test, which `make test` runs. `test/`, where it exists, holds tests run end to end, modules of tests that run the program with the checkout as their working directory, and `make test` runs them too. `tools/` holds the checker of the documents, which `make test` runs last.
 
+Report a security hole privately, through the *Security* tab of [the repository](https://github.com/ernest-language/ernest-template), *Report a vulnerability*, and not in an issue.
+
 ## License
 
 NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE`](LICENSE). Third-party code, where there is any, is listed with its licenses in `THIRD_PARTY_LICENSES`.
@@ -103,7 +105,7 @@ NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE
    Where `ERL_PRIV` names a NIF, an application's *Building* writes the first sentence of the paragraph below, and then that on another machine, where the C builds, `make install` from a checkout of the release's tag builds the NIF there. A library writes the paragraph whole after the entry its README gives, its facts filled in. The clause on libraries stands only where the NIF links more than the C library. The clause `with <instructions>` and the sentence on `<processor>` without them stand only where the C is compiled for an instruction set beyond the processor's base, as SSE3 on x86-64. Where the C builds on one processor alone, a sentence says so: The C builds on `<processor>` alone, so `<name>` runs on no other processor. It stands before an application's sentence on another machine, or before a library's that begins *Where the C builds*.
 
    > The archive's NIF loads on `<system>` on `<processor>` with `<instructions>`, with `<C library>` `<version>` or later and `<libraries>`, on Debian and Ubuntu the packages `<packages>`. Neither `ern unpack` nor `ern install` checks the machine. On `<processor>` without `<instructions>`, the NIF loads, and the node ends when the NIF first runs an instruction of `<instructions>`. On any other machine, `ern unpack`, `ern build` and `ern install` succeed without a word. When the program runs, the host warns that the NIF did not load, and the first call that reaches the C faults. Where the C builds, a checkout of the release's tag serves that machine. There `make install` enters the library into the installation, or `make release` writes an archive for that machine, which a program names in its `package.conf` by that archive's own digest.
-5. Turn on private vulnerability reporting in the repository's settings, where `SECURITY.md` sends a reporter, and name the repository in `.github/ISSUE_TEMPLATE/config.yml`, which sends a security hole there.
+5. Turn on private vulnerability reporting in the repository's settings, where `SECURITY.md` sends a reporter. Name the repository in *The documents* above and in `.github/ISSUE_TEMPLATE/config.yml`, which send a security hole there too.
 6. Remove what is the template's own:
 
    - this section, and the quoted line under the epigraph;
