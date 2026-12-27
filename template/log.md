@@ -1216,3 +1216,13 @@ The full review of commit `760436e` found three ways that `make release` could b
 **The licenses of packages.** The archive and the installation dropped the `LICENSE` of each package they carried. Both now carry it with `THIRD_PARTY_LICENSES`, as `ern install` keeps them.
 
 **The rest of the Makefile.** A checkout made under a mask of 077 installed files that only their owner could read, and a library's `install` failed there; what is staged and installed is now made readable. `install` refuses another program's `share/doc/<name>`, which it removed before. A launcher that is not executable is refused, where the program was taken for a library. `make -j run` builds the program before what `RUN_NEEDS` names. A checkout at a path with a space tests, releases and installs. `.gitignore` names the build directories by their places, since `build/` and `lib/` hid a module's directory of that name under `src/`, and names the `ebin/` of each application under `erl/`.
+
+## The pages after the full review of `760436e`, 2026-12-27
+
+**One sentence on older releases of `ern`.** The README's paragraphs on them grew a release at a time (*Libsodium's cold reader on 0.1.0* and later entries), five cold readers have stumbled there, and one claim held only where two layouts differ. The README keeps the sentence that an older `ern` stops with a line that names both releases. `make format` under an `ern` before 0.16.0 is a known issue.
+
+**The order of a release.** The round stood fifth in `docs/release.md` and ran after the sixth step and half of the seventh. The steps now stand as they run: the note, the release's commit, the round, the tag and the archive. A new module's declarations take its `since` (report Appendix E.0), at any release and not at the first alone.
+
+**What a copy keeps.** How the log is split by day stood only in `template/design.md`, which a copy removes; `docs/writing.md` says it now. `docs/build.md` says what `deploy/` is. The template's own known issue stands in a section of its own, so that the last step of the README names it.
+
+**The steps of a copy.** The log's first entry names the template's newest tag that day, since *Use this template* copies `main`, which may stand past it. A later release takes each file whole from a newer tag, so nothing is lost by the difference. The program's own Erlang is compiled only where its source is newer, so that `make install` under `sudo` writes nothing in the checkout. A library's README says how a program takes it. The sentence on `test/` in *Libsodium's cold reader on 0.1.0* goes, since both places it named say "where it exists".
