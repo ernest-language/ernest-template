@@ -218,8 +218,10 @@ checkout = test -d tools || \
 # does, its package.conf names too each directory under lib/ that holds a
 # package.conf, a link put there by hand among them, by its name and its
 # VERSION, after the program's entry, and its lib/ links each to the
-# checkout's; an archive and the lock are passed over. Each ern job of the
-# step runs in the dependent, which takes ERN by its absolute path.
+# checkout's; an archive and the lock are passed over. An entry leaves out
+# the -dev that a VERSION between releases ends in, which no entry holds
+# (report §11.9). Each ern job of the step runs in the dependent, which
+# takes ERN by its absolute path.
 #
 # Where ERL_DEPS names an application, ern run runs the dependent too. Its
 # module holds, for each .beam of each application's ebin, the modules lib
@@ -254,13 +256,13 @@ test:
 	trap 'rm -rf "$$dependent"' EXIT; trap 'exit 1' HUP INT TERM; \
 	mkdir "$$dependent/src" "$$dependent/lib" && \
 	ln -s "$(CURDIR)" "$$dependent/lib/$(NAME)" || exit 1; \
-	entries='{"name": "$(NAME)", "version": "$(VERSION)"}'; \
+	entries='{"name": "$(NAME)", "version": "$(patsubst %-dev,%,$(VERSION))"}'; \
 	for dir in lib/*/; do \
 	    dir=$${dir%/}; \
 	    test -f "$$dir/package.conf" || continue; \
 	    version=$$(tr -d '[:space:]' < "$$dir/VERSION") && \
 	    ln -s "$(CURDIR)/$$dir" "$$dependent/$$dir" || exit 1; \
-	    entries="$$entries, {\"name\": \"$${dir#lib/}\", \"version\": \"$$version\"}"; \
+	    entries="$$entries, {\"name\": \"$${dir#lib/}\", \"version\": \"$${version%-dev}\"}"; \
 	done; \
 	printf '{"ernest": "%s", "packages": [%s]}\n' \
 	    "$$(sed -n 's/.*"ernest" *: *"\([^"]*\)".*/\1/p' package.conf)" "$$entries" \
@@ -468,21 +470,22 @@ stripped = erl -noshell -eval \
 #
 # Its refusals come first, before make test runs, under make -j too: outside a
 # checkout, where tools/ or .git does not stand, before anything else; a
-# development build of ern, whose version text has -dev or +commit after the
-# version (report §11.7); a PATH that finds no sha256sum, which writes the
-# archive's checksum, and then, where ERL_PRIV names anything, one that finds
-# no strip; a checkout where git does not list the files it tracks, by listed;
-# a tracked file changed and not committed, or a file the archive would carry
-# that git does not track, ignored or not: one under src/, whose module ern
-# build would compile, a document of DOCS, package.conf, VERSION, the
-# Makefile, the launcher, and the ebin/ and priv/ at the top where ERL_DEPS is
-# empty; another application's priv/ under erl/; and a path ERL_PRIV names
-# that leaves priv/, absolute or through a .. component, or that holds a name
-# that begins with a dot. Once make test has built erl/, and before the stage
-# is written, it refuses an empty ERL_PRIV where erl/NAME has a priv/, one
-# that names a path where it has none or where ERL_DEPS names no application
-# NAME, ERL_DEPS empty among them, and a path it names that the build did not
-# make.
+# VERSION that ends in -dev, a version between releases, whose archive no
+# package.conf can name (report §11.9); a development build of ern, whose
+# version text has -dev or +commit after the version (report §11.7); a PATH
+# that finds no sha256sum, which writes the archive's checksum, and then,
+# where ERL_PRIV names anything, one that finds no strip; a checkout where git
+# does not list the files it tracks, by listed; a tracked file changed and not
+# committed, or a file the archive would carry that git does not track,
+# ignored or not: one under src/, whose module ern build would compile, a
+# document of DOCS, package.conf, VERSION, the Makefile, the launcher, and the
+# ebin/ and priv/ at the top where ERL_DEPS is empty; another application's
+# priv/ under erl/; and a path ERL_PRIV names that leaves priv/, absolute or
+# through a .. component, or that holds a name that begins with a dot. Once
+# make test has built erl/, and before the stage is written, it refuses an
+# empty ERL_PRIV where erl/NAME has a priv/, one that names a path where it has
+# none or where ERL_DEPS names no application NAME, ERL_DEPS empty among them,
+# and a path it names that the build did not make.
 #
 # Where ERL_DEPS names an application, stripped strips each .beam of the
 # stage's ebin/ to what the loader reads and the module's attributes, by
@@ -501,6 +504,11 @@ stripped = erl -noshell -eval \
 # application's archive carries neither.
 release:
 	@$(call checkout,release)
+	@case "$(VERSION)" in *-dev) \
+	    echo "a release is not made of a version between releases," \
+	        "and VERSION holds $(VERSION)"; \
+	    exit 1 ;; \
+	esac
 	@version=$$($(ERN) --version) || exit 1; \
 	case $$version in *-dev|*+*) \
 	    echo "a release is not made with a development build of ern," \
