@@ -2,9 +2,9 @@
 
 *The Importance of Being Ernest, a Trivial Comedy for Serious People*
 
-> This is `ernest-template`, the repository an Ernest application is begun from. *Beginning from the template*, the last section, says how, and its last step removes this line.
+> This is `ernest-template`, the repository an Ernest program is begun from, an application or a library. *Beginning from the template*, the last section, says how, and its last step removes this line.
 
-What the program is, in a sentence a stranger can read, and what it does. Then one showing, before *Building*: a picture, a session, or a few lines quoted from the program's own source. Then where to begin. Nothing here argues what the program's documents argue. This repository was begun from [`ernest-template`](https://github.com/ernest-language/ernest-template), whose last section says how.
+What the program is, in a sentence a stranger can read, and what it does. Then one showing, before *Building*: a picture, a session, or a few lines quoted from the program's own source, a doc block's example among it. Then the one or two links a reader follows next. Nothing here argues what the program's documents argue. This repository was begun from [`ernest-template`](https://github.com/ernest-language/ernest-template), whose last section says how.
 
 ## Building
 
@@ -14,7 +14,7 @@ Where only root may write, as under `/usr/local`, run `make` as yourself first, 
 
 ```
 make            # builds: lib/ filled, each package and then the program compiled
-make lib        # lib/ filled by ern unpack, and each Erlang application under erl/ built by its own make
+make lib        # lib/ filled by ern unpack, and each application ERL_DEPS names built by its own make
 make test       # in a checkout: the check of the layout, every module's tests, test/ and the examples
                 # where they exist, a build of a program that depends on this one, and the check
                 # of the documents
@@ -24,7 +24,7 @@ make doc        # the module pages under build/doc/, and the manual pages under 
 make format     # lays every module out, as make test checks
 make release    # in a checkout: make test, then the archive, build/<name>-<version>.tar.gz, and its
                 # checksum beside it; needs an ern from a release, not a development build, and every
-                # file it carries committed
+                # file of the program's own committed
 make install    # builds, then installs under PREFIX, /usr/local by default, from a
                 # checkout or an unpacked archive: make install PREFIX=/home/me/opt/local
 make uninstall  # removes from PREFIX what make install put there, then share/doc, share,
@@ -32,21 +32,21 @@ make uninstall  # removes from PREFIX what make install put there, then share/do
 make clean      # removes what the build wrote, and leaves the archives under lib/
 ```
 
-Each target that builds the program stops under an `ern` older than the release `package.conf` names, with a line that names both releases. An `ern` before 0.11.0 stops with `ern: no job unpack`.
+Each target that builds the program stops under an `ern` older than the release `package.conf` names, with a line that names both releases.
 
-`make format` does not stop under an `ern` before 0.16.0. It lays out each module it can parse in that `ern`'s layout, and `make test` then fails its check of the layout. `make format` under the release `package.conf` names lays the modules out again in that release's layout, and `make test` then passes. An `ern` before 0.16.0 leaves a module it cannot parse, such as one that writes a `use`, as it stands, writes the error, and `make format` fails.
+In a checkout between releases, `VERSION` names the release the checkout works toward, with `-dev` after it, `0.3.0-dev`. `make install` there installs the build as that version. `make release` refuses there, since a `package.conf` can name only a release.
 
-In a checkout between releases, `VERSION` names the release the checkout works toward, with `-dev` after it, `0.3.0-dev`. `make install` there enters the build under that version. `make release` refuses it, since a `package.conf` can name a release alone.
+`make release` carries the packages under `lib/` and what is built under `erl/` as they stand, and checks neither against `package.conf` or git. An archive to publish is therefore made in a fresh clone.
 
-A package the program loads is an entry of `package.conf`, its name, version, URL and digest, as the report's §11.9 says. `make lib` runs `ern unpack`, which unpacks each package from its archive under `lib/`, `lib/<package>-<version>.tar.gz`, and says which archive to download where one is not there. It then builds each Erlang application under `erl/` with that application's own `make`. `make` builds each package before the program.
+A package the program loads is an entry of `package.conf`, its name, version, URL and digest, as the report's §11.9 says. `make lib` runs `ern unpack`, which unpacks each package from its archive under `lib/`, `lib/<package>-<version>.tar.gz`, and says which archive to download where one is not there. It then builds each Erlang application the Makefile's `ERL_DEPS` names, with that application's own `make`. `make` builds each package before the program.
 
-Everything the program loads beyond the standard library and Ernest's own libraries is a package under `lib/` or an Erlang application under `erl/`. `--libs-dir erl` puts each application's `ebin` on the load path of the tests and of the launcher, where there is one. `make examples` runs each program of `examples/` with one argument, the path it writes. That path is `build/examples/<program>` followed by the Makefile's `EXAMPLE_SUFFIX`.
+Everything the program loads beyond the standard library and Ernest's own libraries is a package under `lib/` or an Erlang application under `erl/`. In a checkout that holds `erl/`, the tests and the launcher, where there is one, run `ern` with `--libs-dir erl`, which puts each application's `ebin` on the load path. `make examples` runs each program of `examples/` with one argument, the path it writes. That path is `build/examples/<program>` followed by the Makefile's `EXAMPLE_SUFFIX`.
 
 `make doc` writes the module pages, CommonMark, under `build/doc/`, and the manual pages, roff, under `build/man/`, where `man -M build/man Ernest.<Module>` shows a module's page. A library's archive carries the module pages under `docs/modules/` and the manual pages under `docs/man/man3/`, which `man -M docs/man` reads in the unpacked archive. `make clean` also removes each package `ern unpack` wrote beside its archive, and leaves a package linked under `lib/` by hand and what each Erlang application built.
 
 ## Running
 
-`bin/<name> [--config-dir dir] [argument]...` runs the program from the checkout and from an unpacked release alike, with the packages its `package.conf` names on the load path, and its Erlang. It runs the `ern` on `PATH`, or the one `ERN` names, and an `ern` before 0.11.0 answers that `--package-dir` is not an option of `ern run`. Once `make install` has put it under a prefix, the installed `<name>` runs the same way, by its path or by a link to it, with the packages under its own `lib/`. An installed program runs under the `ern` that built it, and once that `ern` changes, `make install` from the program's archive builds it again. `--config-dir dir` makes the run a node, as *Running Ernest*, the deployment guide of the installation, says; everything else goes to the program.
+`bin/<name> [--config-dir dir] [argument]...` runs the program from the checkout and from an unpacked release alike, with the packages its `package.conf` names on the load path, and its Erlang. It runs the `ern` on `PATH`, or the one `ERN` names. Once `make install` has put it under a prefix, the installed `<name>` runs the same way, by its path or by a link to it, with the packages under its own `lib/`. An installed program runs only under the `ern` that built it. After a change of `ern`, run `make install` again from the program's archive, which builds the program for the new one. `--config-dir dir` makes the run a node, as *Running Ernest*, the deployment guide of the installation, says; everything else goes to the program.
 
 ## The documents
 
@@ -62,7 +62,7 @@ NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE
 
 `template/design.md` says why the template is as it is, and `template/log.md` how it came to be. Make a repository from the template, *Use this template* on GitHub, or a clone with its `.git` removed and `git init` run in it, and then:
 
-1. Set the Makefile's `NAME` to the program's name, one lowercase word or words joined by `_`. Replace `NAME` and `<name>` with it in `CLAUDE.md`, and `<name>` in this file, and rename `bin/name` and `src/name.ern` to it. This file's `NAME`, its title and its license's line, is the name a user writes, and its first sentence writes it so: a library's namespace, `Http`, and a program's command, its name. A library has no launcher, and removes `bin/name`, *Running* and the `make run` line. It writes its `make install` and `make uninstall` lines so:
+1. Set the Makefile's `NAME` to the program's name, one lowercase word or words joined by `_`. Replace `NAME` in `CLAUDE.md` and `<name>` in this file with it, and rename `bin/name` and `src/name.ern` to it. Replace `NAME` in this file, in its title and in its license's line, with the name a user writes: a library's namespace, `Http`, or an application's command. An application cuts what this file says of a library alone, and a library what it says of an application alone. A library has no launcher, and removes `bin/name`, *Running* and the `make run` line. It writes its `make install` and `make uninstall` lines so:
 
    ```
    make install    # builds, then enters the library, its manual pages and its license notices
@@ -70,15 +70,19 @@ NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE
    make uninstall  # takes the library and its pages out of that installation, by ern uninstall
    ```
 
-2. Write `src/<name>.ern`, the module `Name`, with its first test: a program's `main` is its entry point, and a library's module exports what it offers. Every module stands at `src/<name>.ern` or under `src/<name>/`, so that the archive can be a dependency, as `docs/build.md` says. A test cites the design's section it holds in the comment above it, `// design §1: …`, and every section is cited. A program with no `test/` leaves it out of *Building*'s `make test` line and of *The documents*, and writes it back with its first test there.
-3. Say what the program does above and in `docs/design.md`, and begin `docs/plan.md`. `docs/log.md`'s first entry names the template's tag, the newest under *Tags* on its GitHub page, which the files `CLAUDE.md` calls the template's are refreshed from.
+   Before *Building* it says how a program takes it: the entry of the program's `package.conf`, with the archive's URL and the digest `make release` writes beside the archive. A program that has a `package.conf` does not find a library that `make install` entered into the installation.
+
+2. Write `src/<name>.ern`, the module `Name`, with its first test: a program's `main` is its entry point, and a library's module exports what it offers. Every module stands at `src/<name>.ern` or under `src/<name>/`, so that the archive can be a dependency, as `docs/build.md` says. A test cites the design's section it holds in the comment above it, `// design §1: …`, and every section is cited.
+3. Say what the program does above and in `docs/design.md`, and begin `docs/plan.md`. `docs/log.md`'s first entry names the template's newest tag that day, the newest under *Tags* on its GitHub page. A release of the program takes what the template changed since that tag, as `docs/release.md` says.
 4. Set `LICENSE`, 0BSD as the template has it, with its year and holder, or another, with the README's sentence to match. Set the entries of `package.conf` and the Makefile's `ERL_DEPS` and `ERL_PRIV` as the program needs them, and where `ERL_PRIV` names anything, *Building* says that `make release` needs `sha256sum` and `strip`. `VERSION` stays `0.0.0` until the first release sets it.
 
-   An Erlang application the program stands on is a submodule under `erl/` of the application's name, read-only and pinned, never a copy. The program's own Erlang, a module its `foreign fn`s name, is the application of the program's name, `erl/<name>/`, tracked with the program. It holds its modules under `src/`, and a `Makefile` whose default target compiles them into its `ebin/`, which `.gitignore` names. `ERL_DEPS` names it as it names any other. Only the application of the program's name, a submodule or the program's own, carries a `priv/`: another is a package of its own. The archive carries what `ERL_PRIV` names of that `priv/`, `.` for all of it. `THIRD_PARTY_LICENSES` appears with the first borrowed file, and `ACKNOWLEDGMENTS.md` with the first name.
+   An Erlang application the program stands on is a submodule under `erl/` of the application's name, read-only and pinned, never a copy. The archive carries its compiled code, so `THIRD_PARTY_LICENSES` appears with the first of them, or with another borrowed file, and `ACKNOWLEDGMENTS.md` with the first name. A package under `lib/` is carried with its own license and notices.
+
+   The program's own Erlang, a module its `foreign fn`s name, is the application of the program's name, `erl/<name>/`, tracked with the program. It holds its modules under `src/`, and a `Makefile` whose default target compiles them into its `ebin/`, which `.gitignore` names. The target compiles a module only where its source is newer, so that `sudo make install` writes nothing in the checkout. What it builds into its `priv/`, the copy adds to `.gitignore`. `ERL_DEPS` names it as it names any other. Only the application of the program's name may hold a `priv/`. Another application that needs one becomes a package of its own. The archive carries what `ERL_PRIV` names of that `priv/`, `.` for all of it.
 
    The host names the root package's application after its directory, up to the first `-` (report §11.9), so a clone named `ernest-<name>` holds the application `ernest`. An application of the program's own that finds its `priv/` by `code:priv_dir` takes, where that answers `{error, bad_name}`, the `priv/` beside its module's `ebin/`: `filename:join([filename:dirname(filename:dirname(code:which(?MODULE))), "priv"])`.
 
-   A library whose `ERL_PRIV` names a NIF writes the paragraph below where its README names its archive, or in *Building* where it names none, its facts filled in. The clause on libraries stands only where the NIF links more than the C library. The clause `with <instructions>` and the sentence on `<processor>` without them stand only where the C is compiled for an instruction set beyond the processor's base, as SSE3 on x86-64. A C that builds on one processor alone says so in a sentence before the last: The C builds on `<processor>` alone, so `<library>` runs on no other processor.
+   Where `ERL_PRIV` names a NIF, an application's README writes the first sentence of the paragraph below. It adds that on another machine, where the C builds, `make install` from a checkout of the release's tag builds the NIF there. A library writes the paragraph whole where its README names its archive, or in *Building* where it names none, its facts filled in. The clause on libraries stands only where the NIF links more than the C library. The clause `with <instructions>` and the sentence on `<processor>` without them stand only where the C is compiled for an instruction set beyond the processor's base, as SSE3 on x86-64. A C that builds on one processor alone says so before the sentence that begins *Where the C builds*: The C builds on `<processor>` alone, so `<library>` runs on no other processor.
 
    > The archive's NIF loads on `<system>` on `<processor>` with `<instructions>`, with `<C library>` `<version>` or later and `<libraries>`, on Debian and Ubuntu the packages `<packages>`. Neither `ern unpack` nor `ern install` checks the machine. On `<processor>` without `<instructions>`, the NIF loads, and the node ends when the NIF first runs an instruction of `<instructions>`. On any other machine, `ern unpack`, `ern build` and `ern install` succeed without a word. When the program runs, the host warns that the NIF did not load, and the first call that reaches the C faults. Where the C builds, a checkout of the release's tag serves that machine. There `make install` enters the library into the installation, or `make release` writes an archive for that machine, which a program names in its `package.conf` by that archive's own digest.
 5. Turn on private vulnerability reporting in the repository's settings, where `SECURITY.md` sends a reporter, and name the repository in `.github/ISSUE_TEMPLATE/config.yml`, which sends a security hole there.
@@ -88,6 +92,6 @@ NAME is released under the Zero-Clause BSD license, 0BSD, the terms in [`LICENSE
    - `template/`, the template's design note, log and tag steps;
    - its issue form, `.github/ISSUE_TEMPLATE/rule.yml`;
    - its `findings.md` and `language_feedback.md` under `docs/`, where they stand;
-   - its own lines of `docs/known_issues.md`, and a heading they leave empty.
+   - the section *The template's own tests* of `docs/known_issues.md`.
 
    Replace the two pictures under `assets/` with the program's own, and upload its social preview in the repository's settings. Then `git add -A` and `make test`, which reads the files git tracks; until this section and `template/` are gone, it names the paths the first step renamed.
