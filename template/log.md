@@ -1226,3 +1226,9 @@ The full review of commit `760436e` found three ways that `make release` could b
 **What a copy keeps.** How the log is split by day stood only in `template/design.md`, which a copy removes; `docs/writing.md` says it now. `docs/build.md` says what `deploy/` is. The template's own known issue stands in a section of its own, so that the last step of the README names it.
 
 **The steps of a copy.** The log's first entry names the template's newest tag that day, since *Use this template* copies `main`, which may stand past it. A later release takes each file whole from a newer tag, so nothing is lost by the difference. The program's own Erlang is compiled only where its source is newer, so that `make install` under `sudo` writes nothing in the checkout. A library's README says how a program takes it. The sentence on `test/` in *Libsodium's cold reader on 0.1.0* goes, since both places it named say "where it exists".
+
+## Nine lines for Ernest from the full review, 2026-12-27
+
+The readers of `760436e` named fourteen things of Ernest's 0.17.0. Nine are lines of `docs/language_feedback.md`, and issues #147 to #155 of ernest-language/ernest.
+
+Five are dropped. A hole that takes a name or a field alone is the report's rule, and its error says to bind the value first (§2). A line on standard error before `Os.exit`, and a prefix taken off where it is there, are each two calls of the library's, and principle 2 keeps out a spelling that only shortens. `ern unpack` refuses a package of another version under `lib/` and says to remove it, since a person may have put it there (§11.9). `ern install` of a directory copies the files at its top by the report's own rule (§11.9).
