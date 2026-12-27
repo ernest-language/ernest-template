@@ -1180,3 +1180,9 @@ The log entry of a release therefore names the commit, and a reader whose last c
 Ernest 0.17.0 came out on 2026-12-27, and its session sent the news. `package.conf`'s `ernest` and the defect form's placeholder rise to 0.17.0, since a new minor release is a new floor (*The floor rises to 0.12.0*). The template's `make test` passed under 0.17.0 unchanged, on a fresh clone, and `ern format --check` finds its modules already in 0.17.0's layout. The installed `guide/style.md` gains the whole form of a qualified name, for a value pasted as Ernest printed it, which no module of the template holds. Its other changes cut long sentences.
 
 `docs/known_issues.md`'s line on a table directly under a paragraph's line goes, since it was bound to `ern` 0.16.0 (*Ernest 0.16.1 answers #141 and #145*).
+
+## The checker reads doc blocks by `Code.docBlocks`, 2026-12-27
+
+Ernest 0.17.0 answers ernest-language/ernest#144: `Code.docBlocks` gives a compiled module's doc blocks, each line with its number in the source (report Appendix E.28). `tools/docs.ern` now reads a library's doc blocks by it, from each module's compiled form under `build/`, and its own reader of §2.2 goes. The two parted at a block comment between two `///` runs, where the checker ended the block and Ernest joins the runs. A sentence that runs across such a comment is now counted whole. The known issue and the line of `docs/language_feedback.md` go.
+
+`make test` has built the modules before the checker runs. Run by hand without a build, the checker names the compiled form it cannot read and ends with status 1. The tests of the reader went with it, since Ernest holds those rules. What stays the checker's own keeps its tests: the last line left out where it is `since` and a version, and the line a sentence is numbered at.
