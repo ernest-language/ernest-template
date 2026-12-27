@@ -1256,3 +1256,13 @@ The user decided three of them: *What an archive carries, and whose it is* has t
 - **An untracked file under `examples/`, `deploy/` or `assets/` is left out of an archive**, and `docs/build.md` said it was refused. The page says so now, and no refusal is built, since the archive is made in a fresh clone, which holds none.
 - **A library is one thing.** The checker took a repository for a library where git tracks no file under `bin/`, and the Makefile where nothing stands at `bin/NAME`. A launcher is now, to the checker, a file `bin/x` beside `src/x.ern`, so another script under `bin/` changes nothing. `docs/log.md` is now read as text, so that one that is not UTF-8 is refused as any other file is.
 - **The checker's opening comment** held 21 sentences past 45 words, which no check reads. Its rules for commands, citations and the history are lists, and no rule changed.
+
+**The second round** read the lines of the first round's fixes, at `61def34`, and found 7 and 12 things, all fixed. One was a defect the first round's fix brought: a library's `make install` took a checkout where git tracks nothing under `src/` for an unpacked archive, and installed the sources untracked. The README's sample `Makefile` gained a `clean`, since a deleted source left its `.beam` to be loaded. Two rules of the checker's opening comment, on a line that ends in `\` and on an indented command, now say what the code does. Two more lines went to Ernest, #157 and #158.
+
+## Ernest's verdicts on #147 to #156, 2026-12-27
+
+Ernest's session answered the ten lines the same day. Eight are planned: #147 to #150, #152 and #156 for 0.17.2, and #151 and #155 for 0.18.0, each with a question still open. Their lines stay in `docs/language_feedback.md` until a release answers them.
+
+Two are dropped, and their lines go, since both verdicts hold. Of 1,716 tests that write a name in the case, 19 repeat the binding, so the string of #153 is a sentence that the binding cannot hold. A job that builds a program's own Erlang, #154, would choose the compiler's options and paths, which is the work of the host's tools.
+
+A directory whose name begins with a dot is passed over by `ern build` and `ern format`, so an `.ern` file that is data has a place under `examples/` today. `docs/build.md` says so.

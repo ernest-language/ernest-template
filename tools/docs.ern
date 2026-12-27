@@ -96,22 +96,23 @@
 //   - It ends before its first `#` after a space or a tab, or at the line's
 //     end where it has none. No two spaces and no tab stand within it, those
 //     before that `#` aside.
-//   - A command that ends in `\` runs on to the next line of its block.
-//   - A line indented under a command, or under another such line, begins with
-//     `#`.
+//   - A line of a command that ends in `\`, its comment among it, runs on to
+//     the next line of its block.
+//   - A line indented under a command, or under another such line, and no
+//     command itself, begins with `#`.
 //
 // An Ernest block of README.md is quoted from the program and never written
 // for the page. Each part of one, a run of its lines with no blank one, stands
 // as consecutive lines in one tracked module under src/, test/ or examples/.
-// It stands there as the module is written, once the module's comments are
+// It stands there as the module is written, or with the module's comments
 // taken out, or as its doc lines, each without its `///` or `//!` and one
 // space after it. Lines are compared whole, indentation and all, and a part's
 // line is the one it begins on. Where the README is not tracked, nothing is
 // held.
 //
 // The design's sections are held both ways, as CLAUDE.md's *The work* asks:
-// every citation names a section, and a test's comment cites every section.
-// Where no design is tracked, nothing is held.
+// every citation names a section, and every section is cited by a test's
+// comment. Where no design is tracked, nothing is held.
 //
 //   - A section is a heading of docs/design.md, `## n. Title`.
 //   - A citation is a `§n` in a comment of a tracked module under src/, test/
@@ -132,8 +133,8 @@
 //     singular or plural, or by MVP, and a word after it that begins with a
 //     digit, no comma, colon, semicolon or period between; MVP's number is
 //     written with the space or without;
-//   - a finding, by the word, written as a milestone's is, and its name after
-//     it, one capital or two, a dash or none, and a number;
+//   - a finding, by the word, lowercase or capitalized and singular or plural,
+//     and its name after it, one capital or two, a dash or none, and a number;
 //   - the plan's file or the findings', at the top or under a directory;
 //   - a date of this century, four digits, two and two joined by dashes;
 //   - a log entry, by `; *Title*`, by `the log's *Title*`, any case of the, or
@@ -143,12 +144,12 @@
 //     independent or security reader.
 //
 // A comment of a tracked module under src/, test/, examples/ or tools/ names
-// none of the first four, a log entry's title, `the log's *Title*`, cut out
-// first. A line of README.md, of CHANGES.md or of a module under src/, a
-// comment aside, names no milestone. A comment after code and a block comment
-// are no comment here, and are read as their line's code is. A line of
-// CHANGES.md from its first `## ` heading on, each such heading aside, names
-// none of the last five. Each kind a line names is said once.
+// none of the first four. A log entry's title, `the log's *Title*`, is cut out
+// before the comment is read. A line of README.md, of CHANGES.md or of a
+// module under src/, a comment aside, names no milestone. A comment after code
+// and a block comment are no comment here, and are read as their line's code
+// is. A line of CHANGES.md from its first `## ` heading on, each such heading
+// aside, names none of the last five. Each kind a line names is said once.
 //
 //     make test    runs it, as ern run tools/build/docs.erc
 //

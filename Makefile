@@ -659,9 +659,9 @@ listed = test ! -e .git || { \
 # stages one: package.conf, VERSION, the sources of SOURCES, or an archive's
 # whole src/, and the program's Erlang, with LICENSE and THIRD_PARTY_LICENSES
 # where each exists, which ern install copies with the package (report §11.9).
-# The tree is made readable, since of a file that not every user may read ern
-# install refuses one under src/ and leaves out one at the top, a license too,
-# without a word. It is emptied first and removed however the step ends, with
+# The tree is made readable, since ern install refuses a file under src/,
+# ebin/ or priv/ that not every user may read, and says nothing of a license
+# it leaves out for that. It is emptied first and removed however the step ends, with
 # stage/ where nothing else stands in it.
 install: $(if $(PREFIX_GIVEN),,all)
 ifeq ($(LIBRARY),yes)
@@ -672,7 +672,7 @@ ifeq ($(LIBRARY),yes)
 	@trap 'rm -rf stage/$(NAME)-$(VERSION); rmdir stage 2>/dev/null' EXIT; \
 	trap 'exit 1' HUP INT TERM; \
 	rm -rf stage/$(NAME)-$(VERSION) && mkdir -p stage/$(NAME)-$(VERSION) && \
-	find $(or $(SOURCES),src) VERSION package.conf $(wildcard LICENSE THIRD_PARTY_LICENSES) \
+	find $(if $(wildcard .git),$(SOURCES),src) VERSION package.conf $(wildcard LICENSE THIRD_PARTY_LICENSES) \
 	    $(call copy,.,stage/$(NAME)-$(VERSION)) && \
 	$(call erlang,stage/$(NAME)-$(VERSION)) && \
 	$(readable) stage/$(NAME)-$(VERSION) && \

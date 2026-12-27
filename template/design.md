@@ -48,7 +48,7 @@ The log is `docs/log.md`, and `docs/log/` once a copy's session has split it by 
 
 Also when needed: `THIRD_PARTY_LICENSES` with the first borrowed file, an Erlang application under `erl/` among them, since the archive carries its compiled code, and `ACKNOWLEDGMENTS.md` with the first name; `deploy/`, which `docs/build.md`'s *The archive* defines; and for a library, `examples/`, programs that use it, which `docs/build.md`'s *The examples* runs.
 
-Not committed is what `.gitignore` names, each group under a comment that says what writes it.
+Not committed is what `.gitignore` names, each group under a comment that says what it is.
 
 ## 4. The Makefile, the launcher and the archive
 
