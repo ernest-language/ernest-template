@@ -1288,3 +1288,17 @@ A library's `install` and `uninstall` refuse it, as they refuse a `PREFIX`, sinc
 One `/` stands between the two directories, whether `PREFIX` begins with one or not. The usual `$(DESTDIR)$(PREFIX)` would make `stageusr` of `stage` and `usr`, and a relative `PREFIX` is taken here.
 
 Two other answers were set aside. A sentence in `docs/build.md` alone, which the issue offered, would leave `DESTDIR` accepted silently. A refusal that names `PREFIX=stage/usr/local`, which stages the same tree, keeps one way (principle 2), but principle 2 lets in a second spelling that the reader predicts.
+
+## Two copies' reviews of the build's documents, 2026-12-28
+
+ernest-matrix's and ernest-epx's full reviews found four things (the template's issues #72 and #73).
+
+**`make` with no `ern` on `PATH`** ended in `make: ern: No such file or directory`, which names nothing to install. Whoever skips the README meets it at the first command. A target that runs `ern` now refuses one that cannot be run, and names the release `package.conf` names, where Ernest is found, and `ERN=` (principle 3: an error names what to write). The launcher refuses its missing `ern` so too. The Makefile's earlier line for this went with the `version` target that held it, and nothing was argued against the line. `make clean` and an application's `make uninstall` run no `ern` and refuse nothing.
+
+The refusal stands in each target that runs an `ern` first, and not where the Makefile is read, as the launcher's mode is, since `make clean` would then need an `ern`.
+
+**`make format` needs git** in a checkout since it refuses what git tracks as a link, and *Building* now names it with the others.
+
+**`make format` under an old `ern` can stop.** The known issue said that it does not. `ern` 0.13.0 rewrites each module it can read and ends with an error where it cannot read one, and the line now says so. To name 0.14.0 and 0.15.0 alone was not taken, since a copy whose modules 0.13.0 can read meets it there too.
+
+**`make test` runs the dependent** where `ERL_DEPS` names an application, and only builds it elsewhere. The README's row and the Makefile's opening comment named the build alone.

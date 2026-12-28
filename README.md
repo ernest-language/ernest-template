@@ -8,7 +8,7 @@ What the program is, in a sentence a stranger can read, and what it does. Then o
 
 ## Building
 
-It needs [Ernest](https://ernest-lang.org) on your `PATH`: the release this repository's `package.conf` names, or a later one. Before Ernest's 1.0 a later release may refuse the program: use the release `package.conf` names until a release of the program names the later one. `ERN=path/to/ern make` names another `ern`, and its directory stands first on `PATH` for everything the build starts. In a checkout, `make test`, `make install` and `make release` need git too, and `make release` needs `sha256sum`. A repository with a submodule under `erl/` is cloned with `--recursive`.
+It needs [Ernest](https://ernest-lang.org) on your `PATH`: the release this repository's `package.conf` names, or a later one. Before Ernest's 1.0 a later release may refuse the program: use the release `package.conf` names until a release of the program names the later one. `ERN=path/to/ern make` names another `ern`, and its directory stands first on `PATH` for everything the build starts. In a checkout, `make test`, `make install`, `make format` and `make release` need git too, and `make release` needs `sha256sum`. A repository with a submodule under `erl/` is cloned with `--recursive`.
 
 Where only root may write, as under `/usr/local`, run `make` as yourself first, then `sudo env PATH="$PATH" make install`, so that nothing in the checkout is compiled again and its files stay yours. Run `make uninstall` as `sudo env PATH="$PATH" make uninstall`. `env PATH="$PATH"` gives root your `ern` and `erl`, which its own `PATH` may lack. Where you built with `ERN=path/to/ern`, each `sudo` line ends with the same `ERN=path/to/ern`.
 
@@ -17,8 +17,8 @@ make            # builds: lib/ filled, each package and then the program compile
 make lib        # lib/ filled by ern unpack, and each Erlang application ERL_DEPS names built by its
                 # own make
 make test       # in a checkout: the check of the layout, every module's tests, test/ and the examples
-                # where they exist, a build of a program that depends on this one, and the check
-                # of the documents
+                # where they exist, a build of a program that depends on this one, with a run of it
+                # where ERL_DEPS names an application, and the check of the documents
 make examples   # each program of examples/ built and run, what it writes under build/examples/
 make run        # runs the program through its launcher with the arguments RUN_ARGS names
 make doc        # the module pages under build/doc/, and the manual pages under build/man/man3/
