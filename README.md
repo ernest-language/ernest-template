@@ -27,9 +27,11 @@ make release    # in a checkout: make test, then the archive, build/<name>-<vers
                 # checksum beside it; needs an ern from a release, not a development build, and every
                 # change committed
 make install    # builds, then installs under PREFIX, /usr/local by default, from a
-                # checkout or an unpacked archive: make install PREFIX=/home/me/opt/local
+                # checkout or an unpacked archive: make install PREFIX=/home/me/opt/local;
+                # DESTDIR=dir stages the installation under dir, for a packager
 make uninstall  # removes from PREFIX what make install put there, then share/doc, share,
-                # lib and bin under it, each where it is empty, and nothing else
+                # lib and bin under it, each where it is empty, and nothing else; it is
+                # given the PREFIX and the DESTDIR the install was given
 make clean      # removes what the build wrote, and leaves the archives under lib/
 ```
 

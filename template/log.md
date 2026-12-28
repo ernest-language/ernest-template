@@ -1278,3 +1278,13 @@ Its session named three more cases, each tried here. A checkout whose git index 
 The archive carries the README and not `SECURITY.md`, so whoever had the archive or the installation alone was not told where a security hole is reported. ernest-http's full review found it (the template's issue #70). The README's *The documents* now says it, with the repository's address, which a copy changes at the step that turns private reporting on. The template is tagged `v0.17.1`.
 
 `SECURITY.md` in the archive was set aside. It names the repository's *Security* tab without an address, and with one it would say what the README says in one sentence.
+
+## `make install` takes a `DESTDIR`, 2026-12-28
+
+`make install DESTDIR=stage` was accepted without a word and installed under `PREFIX`, `/usr/local` by default. ernest-httpd's full review found it (the template's issue #71). An application's `install` and `uninstall` now take `DESTDIR` and work under `PREFIX` inside it. Whoever knows make predicts that (principle 1), and packaging tools pass `DESTDIR` on their own.
+
+A library's `install` and `uninstall` refuse it, as they refuse a `PREFIX`, since the package goes into the installation of the `ern` that runs. One refusal names both.
+
+One `/` stands between the two directories, whether `PREFIX` begins with one or not. The usual `$(DESTDIR)$(PREFIX)` would make `stageusr` of `stage` and `usr`, and a relative `PREFIX` is taken here.
+
+Two other answers were set aside. A sentence in `docs/build.md` alone, which the issue offered, would leave `DESTDIR` accepted silently. A refusal that names `PREFIX=stage/usr/local`, which stages the same tree, keeps one way (principle 2), but principle 2 lets in a second spelling that the reader predicts.

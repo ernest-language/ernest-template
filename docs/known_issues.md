@@ -16,7 +16,7 @@ The lines stand under headings by what meets them, and a new line goes in its fa
 
 ## A checkout's path
 
-- **Some target fails where the path of a checkout or of an unpacked archive holds a `'`, a `"`, a backtick or a `$`.** The recipes write the path between quotes, so the shell stops with a syntax error or reads another path. A `PREFIX` that holds a space, a quote or a backtick stops `make install`, and one that holds a `$` installs under another path.
+- **Some target fails where the path of a checkout or of an unpacked archive holds a `'`, a `"`, a backtick or a `$`.** The recipes write the path between quotes, so the shell stops with a syntax error or reads another path. A `PREFIX` or a `DESTDIR` that holds a space, a quote or a backtick stops `make install`, and one that holds a `$` installs under another path.
 - **A checkout whose path holds a space cannot build C under `erl/` through `CC`.** The option that keeps the path out of what the compiler writes, `-ffile-prefix-map`, is split at the space. A program with no C builds, tests, releases and installs there.
 
 ## A run by hand
