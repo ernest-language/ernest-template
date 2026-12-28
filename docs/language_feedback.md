@@ -1,6 +1,6 @@
 # Language feedback
 
-What writing Ernest felt against the principles, a line each, carried to Ernest as `CLAUDE.md`'s *The work* says. Each says which reader or which work found it. The lines here are from the full review of `760436e`, on Ernest 0.17.0.
+What writing Ernest felt against the principles, a line each, carried to Ernest as `CLAUDE.md`'s *The work* says. Each says which reader or which work found it. The lines here are from the full review of `760436e`, on Ernest 0.17.0, but for the last, on 0.17.1.
 
 - **`List.each` draws no help that names `List.forEach`**, where `List.length` draws one that names `List.size`. Found by K; ernest-language/ernest#147.
 - **The refusal of a compiled module not at the path of its namespace names no remedy.** Found by C; ernest-language/ernest#148.
@@ -12,3 +12,4 @@ What writing Ernest felt against the principles, a line each, carried to Ernest 
 - **The guide has a package's README give its archive's own digest**, which the README in that archive cannot hold. Found by the round's K; ernest-language/ernest#156.
 - **In a test with two checks, the help of `discarded-value` leads to a test that passes where its first check fails.** Found by the second round's K; ernest-language/ernest#157.
 - **`ern install` of a directory with no `src` says that its own installed modules are another package's.** Found by the second round's D; ernest-language/ernest#158.
+- **`ern` does not start where its `bin` directory is reached through a link**, though it does through a link to `ern` itself or to the whole installation. Found by the build of the template's issue #73; ernest-language/ernest#199.
