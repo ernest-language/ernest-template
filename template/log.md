@@ -1310,3 +1310,11 @@ Ernest 0.17.2 answers nine of the eleven lines of `docs/language_feedback.md`, e
 The floor stays 0.17.0, since an `ern` of 0.17.0 builds every copy the same. The three holes that 0.17.2 closes are in `Fs` and `Tcp`, and a program is rid of them once it is built with 0.17.2 and started again. The template's checks pass under 0.17.2, and `guide/style.md` is as it was.
 
 `ern install` of a directory now names a license that it leaves out since not every user may read it. The Makefile still makes the tree it stages readable, since the license would be left out all the same.
+
+## `make release` tries its archive, 2026-12-29
+
+Ernest dropped ernest-language/ernest#155, the ask for a job that writes a package's archive. Such a job knows no git, so it would pack a stray file with the rest, and a package with Erlang or C needs a build of its own whatever `ern` does. The verdict is agreed with, and the line goes from `docs/language_feedback.md`.
+
+The line's other reason stood: a package learned that its archive broke a rule from its first user's `ern unpack`. `make release` now runs `ern unpack` on the archive it wrote, so Ernest's rules are held by Ernest and written a second time nowhere (principle 2). An archive that is refused is removed with its checksum, so that neither is published.
+
+Ernest proposed `ern install` of the archive as a step of a release. It was not taken. It holds the archive to every rule but the digest's, needs an installation that the maker may write, and leaves the package there, where `ern unpack` in a temporary directory needs and leaves nothing. A step of `docs/release.md` was not taken either, since a person can pass it over.

@@ -35,7 +35,8 @@
 #                 its ebin/ stripped to what the loader reads and the
 #                 module's attributes; each .so of its priv/ stripped of its
 #                 debug information; and a file of its ebin/ or priv/ that
-#                 names the checkout's path refused
+#                 names the checkout's path refused; and last the archive
+#                 tried by ern unpack, and removed where that refuses it
 #                 a library: the archive also carries the module pages under
 #                 docs/modules/ and the manual pages under docs/man/man3/
 #   make install  builds, then installs under PREFIX, /usr/local by default,
@@ -152,12 +153,16 @@ PLACE_GIVEN   = $(and $(LIBRARY),$(filter command line environment%,$(origin PRE
 
 all: lib build
 
+# The release package.conf names, the least the program builds with.
+FLOOR = $$(sed -n 's/.*"ernest" *: *"\([^"]*\)".*/\1/p' package.conf)
+# ERN as a job started in another directory names it.
+ERN_THERE = $(if $(findstring /,$(ERN)),$(abspath $(ERN)),$(ERN))
+
 # An ern that cannot be run refused by a target, before that target runs one:
 # the file ERN names where it holds a /, and otherwise the one on PATH. Its line
 # names the release package.conf names and the remedy, as the launcher's does.
 found = $(if $(findstring /,$(ERN)),test -f $(ERN) && test -x $(ERN),command -v "$(ERN)" >/dev/null) || \
-	{ echo "cannot run $(ERN): make needs Ernest" \
-	    "$$(sed -n 's/.*"ernest" *: *"\([^"]*\)".*/\1/p' package.conf) or later," \
+	{ echo "cannot run $(ERN): make needs Ernest $(FLOOR) or later," \
 	    "from https://ernest-lang.org; put ern on PATH, or name it with ERN=path/to/ern"; exit 1; }
 
 # An ern that cannot be run is refused first, for every target that builds.
@@ -290,7 +295,7 @@ test:
 	    entries="$$entries, {\"name\": \"$${dir#lib/}\", \"version\": \"$${version%-dev}\"}"; \
 	done; \
 	printf '{"ernest": "%s", "packages": [%s]}\n' \
-	    "$$(sed -n 's/.*"ernest" *: *"\([^"]*\)".*/\1/p' package.conf)" "$$entries" \
+	    "$(FLOOR)" "$$entries" \
 	    > "$$dependent/package.conf" && \
 	{ calls=; count=0; \
 	for beam in $(patsubst %,erl/%/ebin/*.beam,$(ERL_DEPS)); do \
@@ -302,9 +307,8 @@ test:
 	done; \
 	$(if $(strip $(ERL_DEPS)),printf 'export fn main() : Unit = {%s Unit }\n' "$$calls";) \
 	} > "$$dependent/src/$(NAME)_dependent.ern" && \
-	ern=$(if $(findstring /,$(ERN)),$(abspath $(ERN)),$(ERN)) && \
-	cd "$$dependent" && $$ern build src \
-	    $(if $(strip $(ERL_DEPS)),&& $$ern run build/$(NAME)_dependent.erc)
+	cd "$$dependent" && $(ERN_THERE) build src \
+	    $(if $(strip $(ERL_DEPS)),&& $(ERN_THERE) run build/$(NAME)_dependent.erc)
 	$(ERN) run tools/build/docs.erc
 
 # Each program of examples/ built with the program on its load path, then run
@@ -537,6 +541,13 @@ readable = chmod -R u+rwX,go+rX,go-w
 # in the stage, and leaves the stage as it is. It reads each file through
 # gzip, since beam_lib compresses the .beam it strips.
 #
+# Once the archive and its checksum are written, ern unpack takes the archive
+# in a directory of mktemp's, removed however the step ends, whose
+# package.conf names it with the digest, so that an archive that breaks a rule
+# of Ernest's (report §11.9) is found here and not by its first user. Where
+# ern unpack refuses it, the archive and its checksum are removed, so that
+# neither is published, and the stage is left as it is.
+#
 # A library's archive carries its pages too, which ern doc writes from the
 # committed sources into the stage, so that no page an earlier ern left under
 # build/ is carried: the module pages under docs/modules/ at their paths, with
@@ -608,6 +619,18 @@ release:
 	tar --owner=0 --group=0 --numeric-owner -czf build/$(NAME)-$(VERSION).tar.gz \
 	    -C stage $(NAME)-$(VERSION)
 	cd build && sha256sum $(NAME)-$(VERSION).tar.gz > $(NAME)-$(VERSION).tar.gz.sha256
+	@echo "$(ERN) unpack of build/$(NAME)-$(VERSION).tar.gz, in a directory of its own"
+	@dependent=$$(mktemp -d) || exit 1; \
+	trap 'rm -rf "$$dependent"' EXIT; trap 'exit 1' HUP INT TERM; \
+	mkdir "$$dependent/lib" && cp build/$(NAME)-$(VERSION).tar.gz "$$dependent/lib/" && \
+	printf '{"ernest": "%s", "packages": [{"name": "%s", "version": "%s", "sha256": "%s"}]}\n' \
+	    "$(FLOOR)" "$(NAME)" "$(VERSION)" \
+	    "$$(cut -d ' ' -f 1 build/$(NAME)-$(VERSION).tar.gz.sha256)" \
+	    > "$$dependent/package.conf" || exit 1; \
+	(cd "$$dependent" && $(ERN_THERE) unpack) || \
+	    { rm -f build/$(NAME)-$(VERSION).tar.gz build/$(NAME)-$(VERSION).tar.gz.sha256; \
+	    echo "the archive is removed, since a program could not take it;" \
+	        "its tree stands in stage/$(NAME)-$(VERSION)/"; exit 1; }
 	rm -rf stage/$(NAME)-$(VERSION)
 	@rmdir stage 2>/dev/null || true
 
