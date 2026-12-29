@@ -1302,3 +1302,11 @@ The refusal stands in each target that runs an `ern` first, and not where the Ma
 **`make format` under an old `ern` can stop.** The known issue said that it does not. `ern` 0.13.0 rewrites each module it can read and ends with an error where it cannot read one, and the line now says so. To name 0.14.0 and 0.15.0 alone was not taken, since a copy whose modules 0.13.0 can read meets it there too.
 
 **`make test` runs the dependent** where `ERL_DEPS` names an application, and only builds it elsewhere. The README's row and the Makefile's opening comment named the build alone.
+
+## Ernest 0.17.2, 2026-12-29
+
+Ernest 0.17.2 answers nine of the eleven lines of `docs/language_feedback.md`, ernest-language/ernest#147 to #150, #152, #156 to #158 and #199, and they go. Each was tried on the release. #151 and #155 stay, planned for 0.18.0.
+
+The floor stays 0.17.0, since an `ern` of 0.17.0 builds every copy the same. The three holes that 0.17.2 closes are in `Fs` and `Tcp`, and a program is rid of them once it is built with 0.17.2 and started again. The template's checks pass under 0.17.2, and `guide/style.md` is as it was.
+
+`ern install` of a directory now names a license that it leaves out since not every user may read it. The Makefile still makes the tree it stages readable, since the license would be left out all the same.

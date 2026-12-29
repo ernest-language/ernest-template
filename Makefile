@@ -701,9 +701,9 @@ listed = test ! -e .git || { \
 # with LICENSE and THIRD_PARTY_LICENSES where each exists, which ern install
 # copies with the package (report §11.9). The tree is made readable, since ern
 # install refuses a file under src/, ebin/ or priv/ that not every user may
-# read, and says nothing of a license it leaves out for that. It is emptied
-# first and removed however the step ends, with stage/ where nothing else
-# stands in it.
+# read, and leaves out a license for that, an ern before 0.17.2 without a
+# word. It is emptied first and removed however the step ends, with stage/
+# where nothing else stands in it.
 install: $(if $(PLACE_GIVEN),,all)
 ifeq ($(LIBRARY),yes)
 	@$(placed)
