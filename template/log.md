@@ -1318,3 +1318,15 @@ Ernest dropped ernest-language/ernest#155, the ask for a job that writes a packa
 The line's other reason stood: a package learned that its archive broke a rule from its first user's `ern unpack`. `make release` now runs `ern unpack` on the archive it wrote, so Ernest's rules are held by Ernest and written a second time nowhere (principle 2). An archive that is refused is removed with its checksum, so that neither is published.
 
 Ernest proposed `ern install` of the archive as a step of a release. It was not taken. It holds the archive to every rule but the digest's, needs an installation that the maker may write, and leaves the package there, where `ern unpack` in a temporary directory needs and leaves nothing. A step of `docs/release.md` was not taken either, since a person can pass it over.
+
+## The floor rises to 1.0.0, 2026-12-31
+
+Ernest 1.0.0 came out on 2026-12-31, after 0.17.2, and there is no 0.18.0. `package.conf`'s `ernest` and the defect form's placeholder rise to it. This time the floor rises by need: `tools/docs.ern` as it stood does not build under 1.0.0, and as it stands now does not build under an earlier release.
+
+**What the release promises.** From 1.0.0 on, a release of Ernest that refuses a program the last one accepted, or changes what it does, steps the major number (report §11.9). The README and the design's section 2 said that any later release may refuse the program until 1.0. They now say that a release with a higher major number may.
+
+**The checker.** Its characters are written `$a`, and it reads the `Markdown.Located` that `Markdown.located` now answers, which was ernest-language/ernest#151. The answer's `within` says which block quotes and list items a block stands in. The checker does not read it: a heading's line, as written, already leaves out a heading in a quote or a list item. The line must be read all the same, for the headings that are indented or underlined, which stand in nothing. #151 was the last line of `docs/language_feedback.md`, and the file goes with it.
+
+**The style guide.** A hole now holds any expression, so what was joined by `<>` to a string stands in a hole of it, and a value bound only to be read in a hole stands there too (principle 2). This ends the two forms that *The interpolation rule carried to Ernest* named. A string that holds a `"` and no `'` stands between single quotes.
+
+**The template's version.** A tag takes its major number from Ernest, as it took its minor.

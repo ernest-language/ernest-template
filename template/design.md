@@ -22,7 +22,7 @@ The toolchain builds, tests, runs, formats and documents a program and unpacks i
 - `--load-path dir` is a root under which modules are found by namespace (§11.2), and `--libs-dir dir`, of `ern run`, `ern test` and `ern shell`, puts the `ebin` of each application under `dir` on the load path, so an Erlang module a `foreign fn` names is found there as a `.beam`, and, by the host's rule, a NIF's library from `priv/` beside `ebin/` (§8.4, §11.2). `--package-dir dir`, of the same three, names the root package where the job is not started in it (§11.9).
 - A compiled module is tied to the `ern` that built it, and one compiled against another interface or another standard library is refused before anything runs (§11.1, §11.2); two patch levels stand on one floor (§8.7).
 - A program becomes a node by being started with `--config-dir dir` (§8.3, §11.3), a directory that holds the node's private key, `private-key.pem`, which `.gitignore` keeps out of a commit. The operator's side is the deployment guide's, and the template restates none of it.
-- Until 1.0 a release of `ern` may refuse a program the previous release accepted, so `package.conf` names the least release the program is written for, a later release may refuse it until the program rises to it, and the program rises by its own session.
+- A release of Ernest that refuses a program the last one accepted, or changes what it does, steps the major number, and one that mends a defect to do as the report says does not (§11.9). `package.conf` names the least release the program is written for, and the program rises to a later one by its own session.
 
 ## 3. The tree
 
