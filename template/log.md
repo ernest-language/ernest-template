@@ -1350,3 +1350,13 @@ The Makefile now expands it where it reads `ERN`, by the shell its recipes run, 
 ## The line on a missing `ern` names the README's range, 2026-12-31
 
 Where no `ern` can be run, `make` said that it needs the release `package.conf` names "or later". The README had come to say "a later one with the same major number" (*The floor rises to 1.0.0*), so the line let a user install a release that may refuse the program. ernest-http's cold reader found it (the template's issue #74). The line now says the README's range in the README's words. "1.0.0 or a later 1.x" is shorter, and was set aside as a second way to say one rule (principle 2).
+
+## A cold reader of a copy on v1.0.2, 2026-12-31
+
+ernest-libsodium's cold reader read two sentences of the README twice, and missed a word at the end of `make test` (the template's issue #75).
+
+**Whose release.** *Building* said "use it once a release of the program names it" of a release of Ernest with a higher major number, so `it` and `release` each stood for two things. The sentence now names Ernest's release and the program's.
+
+**Whose `package.conf`.** The paragraph on `-dev` said that "a `package.conf`" can name only a release, and the reader took it for the repository's own. It is that of another program, which names this one.
+
+**`make test` says that it passed.** It ended with the command that checks the documents, which writes nothing where it finds nothing. The last line is now `make test passed`. Make stops at the first failure, so nothing else has to be judged to write it. The checker's silence stays, since a line of its own would say only that the documents hold, and not that the rest did.
