@@ -1360,3 +1360,7 @@ ernest-libsodium's cold reader read two sentences of the README twice, and misse
 **Whose `package.conf`.** The paragraph on `-dev` said that "a `package.conf`" can name only a release, and the reader took it for the repository's own. It is that of another program, which names this one.
 
 **`make test` says that it passed.** It ended with the command that checks the documents, which writes nothing where it finds nothing. The last line is now `make test passed`. Make stops at the first failure, so nothing else has to be judged to write it. The checker's silence stays, since a line of its own would say only that the documents hold, and not that the rest did.
+
+## Five strings of the checker on one line again, 2026-12-31
+
+The move to 1.0.0 wrote each value read once in a hole into the hole (*The floor rises to 1.0.0*), and five strings of `tools/docs.ern` then no longer fitted their line and were split. The style guide did not say which form it wants, and ernest-httpd asked (ernest-language/ernest#208). Ernest decided that where a string fits its line with the names in its holes and not with the values, the `let`s stay. The five are written so. The sentence comes in the style guide of Ernest 1.1.0, and was not waited for, since `ern` 1.0.0 takes the form and its guide allows it.
