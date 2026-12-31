@@ -1346,3 +1346,7 @@ A new minor release of Ernest was a new floor (*The floor rises to 0.12.0*), and
 `make test ERN=~/opt/ernest/bin/ern` works where the shell expands the `~`, as bash does. zsh and dash leave it in the argument. The shell of each recipe then expanded it, so `make` built, but `abspath` and the launcher read it as a directory of that name. `make test`, `make run` and `make release` ended in errors such as `ern: no such file or directory`, which name nothing to mend (principle 3).
 
 The Makefile now expands it where it reads `ERN`, by the shell its recipes run, so that `~name/` is read too. A refusal was set aside, since `make` and `make format` took the same value and `PREFIX` and `DESTDIR` take a `~` as well (principle 1).
+
+## The line on a missing `ern` names the README's range, 2026-12-31
+
+Where no `ern` can be run, `make` said that it needs the release `package.conf` names "or later". The README had come to say "a later one with the same major number" (*The floor rises to 1.0.0*), so the line let a user install a release that may refuse the program. ernest-http's cold reader found it (the template's issue #74). The line now says the README's range in the README's words. "1.0.0 or a later 1.x" is shorter, and was set aside as a second way to say one rule (principle 2).
