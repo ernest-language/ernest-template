@@ -84,7 +84,10 @@ RUN_NEEDS   =
 # The ern on PATH, or ERN=path/to/ern, whose directory then stands first on
 # PATH for every target, so that whatever names ern by its name, a test or an
 # example's shell, runs that one too; a file not called ern is not reached so.
+# A ~ at its start, which a shell such as zsh leaves in make ERN=~/bin/ern, is
+# expanded once here, by make's shell, since abspath and the launcher read none.
 ERN        ?= ern
+override ERN := $(if $(filter ~%,$(ERN)),$(shell echo $(ERN)),$(ERN))
 export PATH := $(if $(findstring /,$(ERN)),$(abspath $(dir $(ERN))):)$(PATH)
 # Where an application's make install puts the program and make uninstall
 # removes it from; a library's refuses one given.

@@ -1340,3 +1340,9 @@ A new minor release of Ernest was a new floor (*The floor rises to 0.12.0*), and
 **A needless rise costs.** From 1.0.0 on, a program written for one minor release builds under the next. `ern build` refuses a root package whose `ernest` is earlier than that of a package it names, so a library that rises makes every program that names it rise.
 
 **What follows.** `make test` runs before a tag under the release `package.conf` names and under the newest one, since nothing else shows that the least release still builds the checkout. A tag's major and minor are those of `package.conf`'s `ernest`, so that the tag still names the Ernest it is for (principle 1), and a new minor release of Ernest is no reason for a tag by itself.
+
+## `ERN` takes a `~`, 2026-12-31
+
+`make test ERN=~/opt/ernest/bin/ern` works where the shell expands the `~`, as bash does. zsh and dash leave it in the argument. The shell of each recipe then expanded it, so `make` built, but `abspath` and the launcher read it as a directory of that name. `make test`, `make run` and `make release` ended in errors such as `ern: no such file or directory`, which name nothing to mend (principle 3).
+
+The Makefile now expands it where it reads `ERN`, by the shell its recipes run, so that `~name/` is read too. A refusal was set aside, since `make` and `make format` took the same value and `PREFIX` and `DESTDIR` take a `~` as well (principle 1).
