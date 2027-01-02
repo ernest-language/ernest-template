@@ -1364,3 +1364,13 @@ ernest-libsodium's cold reader read two sentences of the README twice, and misse
 ## Five strings of the checker on one line again, 2026-12-31
 
 The move to 1.0.0 wrote each value read once in a hole into the hole (*The floor rises to 1.0.0*), and five strings of `tools/docs.ern` then no longer fitted their line and were split. The style guide did not say which form it wants, and ernest-httpd asked (ernest-language/ernest#208). Ernest decided that where a string fits its line with the names in its holes and not with the values, the `let`s stay. The five are written so. The sentence comes in the style guide of Ernest 1.1.0, and was not waited for, since `ern` 1.0.0 takes the form and its guide allows it.
+
+## Three rules from Ernest, 2027-01-02
+
+Ernest's session filed three rules that Ernest already followed (the template's issues #76, #77 and #78).
+
+**A short sentence can hold too much, and steps stand in order.** Only a sentence past 35 words was read again. A sentence of 17 words in Ernest's README held four ideas, and the first thing to do came last. No check goes with the rules, since a program cannot tell which comma hangs an idea on.
+
+**A run that fuzzes has a cap.** A defect put into Ernest's checker on purpose filled the machine's memory until the kernel killed the run. A program begun here meets the same where it parses input from outside or calls C. The command was tried with small limits: a run past its memory ended with 137, one past its time with 124, and no node was left. It is for Linux with systemd, and the text says so.
+
+**The tracker is listed as an item opens.** A session says by a message that it filed an issue, and a stranger says nothing. The opening of an item is a moment that every session has. The issue asked that a new one be read and its program run. A stranger's program may be made to harm, and the text may be written to steer a session, so the program is read before it is run and the text is a report. Ernest's session agreed.
